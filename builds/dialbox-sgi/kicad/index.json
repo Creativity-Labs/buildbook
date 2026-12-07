@@ -1,12 +1,18 @@
 {
   "project": "dialbox",
-  "rev": "D",
+  "rev": "A",
   "files": [
     {
-      "name": "Schematic — SGI Dial Box (rev D)",
-      "src": "dialbox.kicad_sch",
+      "name": "Schematic — ESP32 carrier (rev A)",
+      "src": "SGI-Carrier.kicad_sch",
       "type": "schematic",
-      "note": "8× PEC11R · ESP32 · PCF8574 · MAX3232 (DCE) · 8× WS2812B"
+      "note": "8× PEC11R · ESP32 headers · PCF8574 · MAX3232 (DCE) · 74AHCT125"
+    },
+    {
+      "name": "Board — ESP32 carrier, 2 layers (rev A)",
+      "src": "SGI-Carrier.kicad_pcb",
+      "type": "board",
+      "note": "FR4 1.6 mm · top and bottom copper · silkscreen"
     }
   ]
 }

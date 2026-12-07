@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { STLLoader } from 'three/addons/STLLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const $ = s => document.querySelector(s);
 const BUILD_ID = new URLSearchParams(location.search).get('build') || 'dialbox-sgi';
@@ -934,14 +935,15 @@ async function showKicad(i) {
      final size, otherwise it fits the sheet to a stale viewport and the drawing
      lands off-centre. */
   void $('#kicad-pane').getBoundingClientRect();
-  /* KiCanvas only reads src when the element is connected: mount a fresh node
-     on every change instead of mutating the existing one. */
-  const old = $('#kc-embed');
+  /* KiCanvas reads src when the element connects and fits the drawing to the
+     box it finds: mount a fresh node into the plain holder, which is laid out
+     and sized, instead of replacing a node that was born hidden. */
+  const holder = $('#kc-holder');
+  holder.replaceChildren();
   const el = document.createElement('kicanvas-embed');
-  el.id = 'kc-embed';
   el.setAttribute('controls', 'full');
   el.setAttribute('src', src);
-  old.replaceWith(el);
+  holder.appendChild(el);
 }
 
 function setSchMode(mode) {
@@ -1059,39 +1061,72 @@ const stlView = {
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
   },
+  clear() {
+    if (!this.obj) return;
+    this.scene.remove(this.obj);
+    this.obj.traverse(o => {
+      if (!o.isMesh) return;
+      o.geometry.dispose();
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m && m.dispose());
+    });
+    this.obj = null;
+    this.mat = null;
+  },
+  setWireframe(on) {
+    if (this.mat) { this.mat.wireframe = on; return; }
+    this.obj && this.obj.traverse(o => {
+      if (!o.isMesh) return;
+      (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m) m.wireframe = on; });
+    });
+  },
   async load(file, name) {
     this.ensure();
     const token = (this.token = (this.token || 0) + 1);
     this.file = file; this.name = name;
     const url = `${BASE}${file}`;
     const dl = $('#stl-dl');
-    dl.href = url; dl.setAttribute('download', name);
+    dl.href = url; dl.setAttribute('download', file.split('/').pop());
     $('#stl-title').textContent = name;
     $('#stl-meta').textContent = 'loading…';
     let buf;
     try { buf = await (await fetch(url)).arrayBuffer(); }
     catch (err) { $('#stl-meta').textContent = 'load failed'; throw err; }
     if (token !== this.token) return;            /* another part opened meanwhile */
-    const geo = new STLLoader().parse(buf);
-    geo.center();
-    geo.computeVertexNormals();
-    if (this.mesh) { this.scene.remove(this.mesh); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
-    this.mat = new THREE.MeshStandardMaterial({ color: 0xb9c7bd, metalness: 0.22, roughness: 0.55 });
-    this.mesh = new THREE.Mesh(geo, this.mat);
-    this.scene.add(this.mesh);
-    const s = geo.boundingBox.getSize(new THREE.Vector3());
+
+    this.clear();
+    let obj, tris = 0;
+    if (/\.(glb|gltf)$/i.test(file)) {
+      const gltf = await new GLTFLoader().parseAsync(buf, '');
+      obj = gltf.scene;
+      obj.traverse(o => {
+        if (!o.isMesh) return;
+        tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+        if (o.material) o.material.side = THREE.DoubleSide;
+      });
+      const bb0 = new THREE.Box3().setFromObject(obj);
+      obj.position.sub(bb0.getCenter(new THREE.Vector3()));   /* centre on origin */
+    } else {
+      const geo = new STLLoader().parse(buf);
+      geo.center();
+      geo.computeVertexNormals();
+      this.mat = new THREE.MeshStandardMaterial({ color: 0xb9c7bd, metalness: 0.22, roughness: 0.55 });
+      obj = new THREE.Mesh(geo, this.mat);
+      tris = (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
+    }
+    this.obj = obj;
+    this.scene.add(obj);
+    const bb = new THREE.Box3().setFromObject(obj);
+    const s = bb.getSize(new THREE.Vector3());
     const max = Math.max(s.x, s.y, s.z) || 100;
-    const k = (max * 1.5) / 400;
-    this.grid.scale.setScalar(k);
-    this.grid.position.set(0, 0, -s.z / 2);
-    const tris = (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
+    this.grid.scale.setScalar((max * 1.5) / 400);
+    this.grid.position.set(0, 0, bb.min.z);
     $('#stl-meta').textContent =
       `${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)} mm · ` +
       `${Math.round(tris).toLocaleString()} triangles · ${(buf.byteLength / 1024).toFixed(0)} KB`;
   },
   fit() {
-    if (!this.mesh) return;
-    const s = this.mesh.geometry.boundingBox.getSize(new THREE.Vector3());
+    if (!this.obj) return;
+    const s = new THREE.Box3().setFromObject(this.obj).getSize(new THREE.Vector3());
     const max = Math.max(s.x, s.y, s.z) || 100;
     const d = (max / 2) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2) * 1.35;
     this.camera.position.set(d * 0.72, -d * 0.88, d * 0.55);
@@ -1233,9 +1268,10 @@ function bindUI() {
   $('#stl-x').onclick = () => $('#stl-dlg').close();
   $('#stl-fit').onclick = () => stlView.fit();
   $('#stl-wire').onclick = e => {
-    if (!stlView.mat) return;
-    stlView.mat.wireframe = !stlView.mat.wireframe;
-    e.currentTarget.classList.toggle('on', stlView.mat.wireframe);
+    if (!stlView.obj) return;
+    const on = !e.currentTarget.classList.contains('on');
+    stlView.setWireframe(on);
+    e.currentTarget.classList.toggle('on', on);
   };
   $('#stl-spin').onclick = e => {
     if (!stlView.controls) return;

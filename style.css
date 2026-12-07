@@ -384,9 +384,14 @@ button.bom-view:hover { border-color: var(--accent); color: var(--accent); }
   border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12.5px;
 }
 .kicad-bar #kc-hint { margin-left: auto; }
-kicanvas-embed {
-  flex: 1; min-height: 0; display: block; overflow: hidden;
+/* KiCanvas sizes itself from the box it is mounted in: give it a plain,
+   always-laid-out holder and never mount it inside a hidden element. */
+#kc-holder {
+  flex: 1; min-height: 0; display: flex; overflow: hidden; position: relative;
   border: 1px solid var(--line); border-radius: 12px; background: #0d1117;
+}
+#kc-holder kicanvas-embed {
+  flex: 1; min-width: 0; min-height: 0; display: block; overflow: hidden; position: relative;
 }
 #bom { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
 .bom-sec h3 {
