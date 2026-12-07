@@ -32,6 +32,12 @@ const store = {
 };
 let marks = store.read();          // { checks: {...}, bom: {...} }
 
+/* The 360°/explode overview is this app's showcase, so it runs even when the OS
+   asks for reduced motion; the operator gets an explicit motion toggle (the
+   choice is remembered). */
+const MOTION_KEY = 'buildbook:motion';
+const motionOn = () => { try { return localStorage.getItem(MOTION_KEY) !== 'off'; } catch { return true; } };
+
 /* ---------------------------------------------------------------- three */
 const canvas = $('#view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -403,7 +409,7 @@ function flyTo(cam) {
 }
 
 /* ---------------------------------------------------------------- overview */
-const INTRO = { phi: 64, speed: 0.32, ramp: 0.16 };
+const INTRO = { phi: 64, speed: 0.42, ramp: 0.16 };
 /* One full 360° turn per level, in this order: assembled, 50%, exploded,
    50%, assembled — then it repeats. `ramp` is the fraction of a turn used to
    ease the explosion between two levels. */
@@ -488,27 +494,32 @@ function startIntro() {
   controls.target.copy(state.intro.center);
   controls.enabled = false;
 
-  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    state.intro.active = false;
-    camera.position.set(...state.build.view.pos);
-    controls.target.set(...state.build.view.target);
-    controls.update();
-    controls.enabled = true;
-  }
+  if (!motionOn()) settleOverview();
 
   $('#intro').hidden = false;
   $('#intro small').textContent = `overview · ${state.steps.length} steps`;
   $('#btn-next').textContent = 'Start building →';
   $('#btn-next').disabled = false;
   $('#btn-next').style.display = 'none';
-  $('#tools').classList.toggle('dim', !reduced);
+  $('#tools').classList.toggle('dim', motionOn());
   $('#hud-step').textContent = 'Overview';
   $('#hud-parts').textContent = state.build.subtitle || '';
   $('#rail-tag').textContent = 'overview';
   railHead(true);
   renderChain();
   renderRail();
+}
+
+/* Static overview: assembled model framed like the build view, no animation. */
+function settleOverview() {
+  state.intro.active = false;
+  state.intro.ex = 0;
+  state.exf = 0;
+  camera.position.set(...state.build.view.pos);
+  controls.target.set(...state.build.view.target);
+  controls.update();
+  controls.enabled = true;
+  $('#tools').classList.remove('dim');
 }
 
 function stopIntro() {
@@ -1149,6 +1160,21 @@ function bindUI() {
   $('#btn-next').onclick = () => setStep(state.overview ? 0 : state.step + 1);
   $('#btn-fit').onclick = () => { if (!state.overview) flyTo(state.steps[state.step].camera || state.build.view); };
   $('#btn-start').onclick = () => setStep(0);
+
+  const syncMotion = () => {
+    const on = motionOn();
+    const b = $('#btn-motion');
+    b.classList.toggle('on', on);
+    b.textContent = `motion: ${on ? 'on' : 'off'}`;
+  };
+  $('#btn-motion').onclick = e => {
+    e.stopPropagation();
+    const on = !motionOn();
+    try { localStorage.setItem(MOTION_KEY, on ? 'on' : 'off'); } catch {}
+    syncMotion();
+    startIntro();
+  };
+  syncMotion();
   $('#btn-xray').onclick = e => {
     state.xray = !state.xray;
     e.currentTarget.classList.toggle('on', state.xray);

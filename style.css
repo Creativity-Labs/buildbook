@@ -260,6 +260,12 @@ main { flex: 1 1 auto; min-height: 0; position: relative; }
   background: rgba(8, 14, 10, .74); border: 1px solid var(--line);
   border-radius: 20px; padding: 3px 9px;
 }
+#intro .mini {
+  padding: 4px 11px; font-size: 10.5px; border-radius: 999px;
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: .06em;
+  color: var(--muted); background: rgba(8, 14, 10, .74);
+}
+#intro .mini.on { color: var(--accent); border-color: #2f7a44; }
 #tools.dim { opacity: .35; pointer-events: none; }
 
 #pick[hidden] { display: none; }

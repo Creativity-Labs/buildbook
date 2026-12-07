@@ -34,6 +34,13 @@ server is required (`file://` will not load modules or STLs).
   `https://3dfx.drkz.org/?url=<encoded stl url>` link (GitHub Pages or any
   `*.drkz.org` host; other hosts are refused).
 
+## Overview animation
+
+The planner opens with a looping overview: one full 360° turn at 0 %, 50 %,
+100 %, 50 % and back to 0 % explosion. The **motion: on/off** button under the
+stage overrides the OS "reduce motion" setting (the choice is remembered in
+`localStorage`); with motion off the model is shown assembled and static.
+
 ## Project covers
 
 Home cards use `build.json.cover` when present, otherwise
