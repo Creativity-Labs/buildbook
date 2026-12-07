@@ -438,17 +438,23 @@ const INTRO = { phi: 64, speed: 0.42, ramp: 0.16 };
    50%, assembled — then it repeats. `ramp` is the fraction of a turn used to
    ease the explosion between two levels. */
 const INTRO_LEVELS = [0, 0.5, 1, 0.5, 0];
+/* Shell transparency follows the same turns: opaque, half, fully see-through,
+   half, opaque. */
+const INTRO_XRAY = [0, 0.6, 1, 0.6, 0];
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-function introExplodeAt(turns) {
-  const n = INTRO_LEVELS.length;
+function introLevelAt(turns, levels) {
+  const n = levels.length;
   const t = Math.floor(turns);
   const u = turns - t;
   const i = ((t % n) + n) % n;
-  const from = INTRO_LEVELS[(i - 1 + n) % n];
-  const to = INTRO_LEVELS[i];
+  const from = levels[(i - 1 + n) % n];
+  const to = levels[i];
   return from + (to - from) * ease(Math.min(1, u / INTRO.ramp));
 }
+
+const introExplodeAt = turns => introLevelAt(turns, INTRO_LEVELS);
+const introXrayAt = turns => introLevelAt(turns, INTRO_XRAY);
 
 /* Distance that keeps every bounding-box corner inside the frustum for any
    azimuth at the overview elevation: no cropping while it turns. */
@@ -577,9 +583,10 @@ function loop() {
   if (state.intro.active) {
     const it = Math.min(raw, 0.25);
     state.intro.theta += it * INTRO.speed;
-    state.intro.ex = introExplodeAt((state.intro.theta - state.intro.theta0) / (Math.PI * 2));
-    const want = introFitAt(state.intro.corners, state.intro.theta, camera.aspect, camera.fov);
-    state.intro.radius += (want - state.intro.radius) * (1 - Math.exp(-it * 1.6));
+    const turns = (state.intro.theta - state.intro.theta0) / (Math.PI * 2);
+    state.intro.ex = introExplodeAt(turns);
+    state.intro.xray = introXrayAt(turns);
+    /* Fixed distance: the camera never zooms while the model turns and explodes. */
     const r = state.intro.radius;
     const phi = THREE.MathUtils.degToRad(INTRO.phi);
     const th = state.intro.theta;
@@ -603,9 +610,10 @@ function loop() {
 
     const a = node.alpha;
     const fade = a < 0.995;
-    const xrayOn = node.isShell && state.xray;
+    const xf = node.isShell ? (state.intro.active ? (state.intro.xray || 0) : (state.xray ? 1 : 0)) : 0;
+    const xrayOn = xf > 0.002;
     const trans = fade || xrayOn;
-    const op = a * (xrayOn ? 0.2 : 1);
+    const op = a * (1 - 0.8 * xf);
 
     for (const m of node.mats) {
       if (m.opacity !== op) m.opacity = op;

@@ -37,9 +37,13 @@ server is required (`file://` will not load modules or STLs).
 ## Overview animation
 
 The planner opens with a looping overview: one full 360° turn at 0 %, 50 %,
-100 %, 50 % and back to 0 % explosion. The **motion: on/off** button under the
-stage overrides the OS "reduce motion" setting (the choice is remembered in
-`localStorage`); with motion off the model is shown assembled and static.
+100 %, 50 % and back to 0 % explosion, with the shell transparency following
+the same turns (opaque → half → see-through → half → opaque). The camera
+distance is fixed: the model turns and explodes, it never zooms.
+
+The **motion: on/off** button under the stage overrides the OS "reduce motion"
+setting (the choice is remembered in `localStorage`); with motion off the model
+is shown assembled and static.
 
 ## BOM 3D models
 
