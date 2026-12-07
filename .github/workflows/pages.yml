@@ -1,6 +1,6 @@
 name: Deploy Buildbook
 
-# Pubblica la cartella così com'è: nessun build step, il sito è già statico.
+# Publish the folder as-is: no build step, the site is already static.
 on:
   push:
     branches: [main]

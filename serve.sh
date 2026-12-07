@@ -1,6 +1,6 @@
 #!/bin/sh
-# Buildbook — server statico minimo
+# Buildbook — minimal static server
 cd "$(dirname "$0")" || exit 1
-PORT="${1:-8791}"
-echo "Buildbook su http://localhost:$PORT/"
+PORT="${1:-${PORT:-8791}}"
+echo "Buildbook on http://localhost:$PORT/"
 exec python3 -m http.server "$PORT"

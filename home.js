@@ -1,5 +1,5 @@
-/* Home: legge builds/index.json e monta le schede dei progetti.
-   Tutto statico, nessuna API: funziona identico su GitHub Pages. */
+/* Home: reads builds/index.json and builds the project cards.
+   Fully static, no API: works the same on GitHub Pages. */
 
 const $ = s => document.querySelector(s);
 const grid = $('#projects');
@@ -44,13 +44,13 @@ function card(build, meta) {
       <span class="proj-badge">${esc(build.rev || 'rev')}</span>
     </a>
     <div class="proj-body">
-      <div class="proj-kicker">${escapeTags(build.tags)}<span>${total} passi</span></div>
+      <div class="proj-kicker">${escapeTags(build.tags)}<span>${total} steps</span></div>
       <h2><a href="planner.html?build=${encodeURIComponent(build.id)}">${esc(build.title)}</a></h2>
       <p>${esc(build.subtitle || build.blurb || '')}</p>
       <div class="proj-foot">
         <span class="proj-prog"><i style="width:${pct}%"></i></span>
         <span class="mono">${done}/${total}</span>
-        <span class="go">Apri →</span>
+        <span class="go">Open →</span>
       </div>
     </div>`;
   const img = el.querySelector('img');
@@ -71,13 +71,13 @@ async function boot() {
     if (!r.ok) throw new Error(`builds/index.json: HTTP ${r.status}`);
     index = await r.json();
   } catch (err) {
-    grid.innerHTML = `<div class="home-empty">Impossibile leggere <code>builds/index.json</code>.<br><span class="mono">${esc(err.message)}</span></div>`;
+    grid.innerHTML = `<div class="home-empty">Cannot read <code>builds/index.json</code>.<br><span class="mono">${esc(err.message)}</span></div>`;
     return;
   }
 
   const list = index.projects || [];
   if (!list.length) {
-    grid.innerHTML = '<div class="home-empty">Nessun progetto: aggiungi un id a <code>builds/index.json</code>.</div>';
+    grid.innerHTML = '<div class="home-empty">No projects: add an id to <code>builds/index.json</code>.</div>';
     return;
   }
 
@@ -93,7 +93,7 @@ async function boot() {
       return { build, meta: { ...meta, coverBase: base } };
     } catch (err) {
       return {
-        build: { id, title: id, subtitle: `build.json non leggibile (${err.message})`, steps: [], tags: [] },
+        build: { id, title: id, subtitle: `build.json unreadable (${err.message})`, steps: [], tags: [] },
         meta: { coverBase: base }
       };
     }
