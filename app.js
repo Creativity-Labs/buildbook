@@ -1343,6 +1343,10 @@ function bindUI() {
   $('#pick-3dfx').onclick = () => state.selected?.file && openIn3dfx(state.selected.file, state.selected.name);
 
   $('#stl-x').onclick = () => $('#stl-dlg').close();
+  /* click on the backdrop (outside the preview) closes it */
+  $('#stl-dlg').addEventListener('click', e => {
+    if (e.target === e.currentTarget) e.currentTarget.close();
+  });
   $('#stl-fit').onclick = () => stlView.fit();
   $('#stl-wire').onclick = e => {
     if (!stlView.obj) return;
