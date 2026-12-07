@@ -15,12 +15,6 @@ const ZERO = new THREE.Vector3();
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 const X_AXIS = new THREE.Vector3(1, 0, 0);
 
-const EXPLODE = {
-  body_left: [-60, 0, 0], body_right: [60, 0, 0],
-  lid: [0, 0, 85], knob: [0, 0, 150],
-  elec: [0, 0, -25], body: [0, 0, 0], fit: [0, 0, 0]
-};
-
 const state = {
   build: null, nodes: [], steps: [], step: 0,
   xray: false, explode: 0, tween: null,
@@ -63,7 +57,7 @@ controls.maxPolarAngle = Math.PI * 0.495;
 controls.target.set(132, 18, 34);
 
 /* luci */
-scene.add(new THREE.HemisphereLight(0xffffff, 0x9b9384, 1.45));
+scene.add(new THREE.HemisphereLight(0xd8ffe6, 0x16241b, 1.15));
 const key = new THREE.DirectionalLight(0xfff6e8, 2.1);
 key.position.set(330, -420, 560);
 key.castShadow = true;
@@ -83,13 +77,13 @@ scene.add(rim);
 /* piano */
 const floor = new THREE.Mesh(
   new THREE.PlaneGeometry(1600, 1600),
-  new THREE.ShadowMaterial({ color: 0x3a3226, opacity: 0.16 })
+  new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.5 })
 );
 floor.position.z = -3;
 floor.receiveShadow = true;
 scene.add(floor);
 
-const grid = new THREE.GridHelper(700, 28, 0xd2c9b8, 0xe4ddd0);
+const grid = new THREE.GridHelper(700, 28, 0x2a5a3c, 0x16301f);
 grid.rotation.x = Math.PI / 2;
 grid.position.z = -2.98;
 grid.material.transparent = true;
@@ -208,12 +202,15 @@ async function boot() {
 
   await addParts(build);
   addHardware(build);
+  computeExplode();
 
   state.total = state.nodes.length;
   $('#loading').classList.add('gone');
   state.ready = true;
 
   renderRail();
+  renderChain();
+  initProjectPicker();
   renderBom();
   renderSchematics();
   renderPrint();
@@ -269,7 +266,8 @@ async function addParts(build) {
         from: p.from ?? 1, to: p.to ?? 999,
         objs, base: bases, mats,
         cur: ZERO.clone(), tgt: ZERO.clone(), enter: new THREE.Vector3(...(p.enter || [0, 0, 0])),
-        ex: ZERO.clone(), explode: new THREE.Vector3(...(EXPLODE[p.group] || [0, 0, 0])),
+        ex: ZERO.clone(), explode: new THREE.Vector3(),
+        explodeOverride: p.explode ? new THREE.Vector3(...p.explode) : null,
         alpha: 0, visTarget: 0, wasVis: false, isShell: !positions,
         ...spinFields(objs, p.group)
       };
@@ -321,7 +319,8 @@ function addHardware(build) {
       from: h.from ?? 1, to: h.to ?? 999,
       objs, base: bases, mats,
       cur: ZERO.clone(), tgt: ZERO.clone(), enter: new THREE.Vector3(...(h.enter || [0, 0, 0])),
-      ex: ZERO.clone(), explode: new THREE.Vector3(...(EXPLODE[h.group] || [0, 0, 0])),
+      ex: ZERO.clone(), explode: new THREE.Vector3(),
+      explodeOverride: h.explode ? new THREE.Vector3(...h.explode) : null,
       alpha: 0, visTarget: 0, wasVis: false, isShell: false,
       ...spinFields(objs, h.group)
     };
@@ -453,7 +452,7 @@ function introFit(corners, aspect, fov) {
 function startIntro() {
   const box = new THREE.Box3();
   for (const n of state.nodes) {
-    const inFinal = n.from <= state.steps.length && n.to >= state.steps.length;
+    const inFinal = n.from <= state.steps.length && n.to >= state.steps.length && n.group !== 'fit';
     n.wasVis = inFinal;
     n.visTarget = inFinal ? 1 : 0;
     n.alpha = inFinal ? 1 : 0;
@@ -462,9 +461,8 @@ function startIntro() {
     for (let i = 0; i < n.q.length; i++) n.q[i].copy(n.q0[i]);
     for (let i = 0; i < n.qT.length; i++) n.qT[i].copy(n.q0[i]);
     if (inFinal) {
-      for (let i = 0; i < n.objs.length; i++) {
-        box.expandByPoint(new THREE.Vector3().copy(n.base[i]).add(n.explode));
-      }
+      const b = nodeBox(n).translate(n.explode);
+      box.union(b);
     }
   }
   state.intro.center.copy(box.getCenter(new THREE.Vector3()));
@@ -504,6 +502,7 @@ function startIntro() {
   $('#hud-parts').textContent = state.build.subtitle || '';
   $('#rail-tag').textContent = 'overview';
   railHead(true);
+  renderChain();
   renderRail();
 }
 
@@ -683,11 +682,90 @@ function isDone(i) {
 }
 
 function updateProgress() {
-  if (!state.steps.length) return;
-  const done = state.steps.filter((_, i) => isDone(i)).length;
-  const pct = Math.round((done / state.steps.length) * 100);
-  $('#head-prog-txt').textContent = `${done} / ${state.steps.length}`;
-  $('#head-prog-bar').style.width = pct + '%';
+  renderChain();
+}
+
+function renderChain() {
+  const el = $('#chain');
+  if (!el || !state.steps.length) return;
+  el.innerHTML = '';
+  state.steps.forEach((s, i) => {
+    if (i) {
+      const lnk = document.createElement('i');
+      lnk.className = 'lnk' + (i <= state.step && !state.overview ? ' past' : '');
+      el.appendChild(lnk);
+    }
+    const b = document.createElement('button');
+    b.className = 'node'
+      + (i === state.step && !state.overview ? ' cur' : '')
+      + (i < state.step && !state.overview ? ' past' : '')
+      + (isDone(i) ? ' done' : '');
+    b.textContent = String(i + 1);
+    b.title = `${i + 1}. ${s.title}`;
+    b.onclick = () => setStep(i);
+    el.appendChild(b);
+  });
+}
+
+async function initProjectPicker() {
+  const sel = $('#proj-select');
+  if (!sel) return;
+  sel.innerHTML = '';
+  const cur = document.createElement('option');
+  cur.value = BUILD_ID;
+  cur.textContent = state.build?.title || BUILD_ID;
+  cur.selected = true;
+  sel.appendChild(cur);
+  sel.addEventListener('change', () => {
+    if (sel.value && sel.value !== BUILD_ID) {
+      location.href = `planner.html?build=${encodeURIComponent(sel.value)}`;
+    }
+  });
+  try {
+    const r = await fetch('builds/index.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const idx = await r.json();
+    const list = (idx.projects || []).map(p => typeof p === 'string' ? { id: p } : p);
+    for (const p of list) {
+      if (p.id === BUILD_ID) continue;
+      const o = document.createElement('option');
+      o.value = p.id;
+      o.textContent = p.title || p.id;
+      sel.appendChild(o);
+    }
+  } catch { /* current project only */ }
+}
+
+/* Bounding box of a node in world space (geometry, not just its origin). */
+function nodeBox(n) {
+  const b = new THREE.Box3();
+  for (const o of n.objs) {
+    o.updateMatrixWorld(true);
+    b.expandByObject(o);
+  }
+  return b;
+}
+
+/* Exploded view vectors: every part moves away from the assembly centre,
+   computed from its own geometry so it works at any scale or orientation.
+   A part can override it in build.json with "explode": [x,y,z]. */
+function computeExplode() {
+  const finals = state.nodes.filter(n => n.to >= state.steps.length && n.group !== 'fit');
+  if (!finals.length) return;
+  const box = new THREE.Box3();
+  for (const n of finals) box.union(nodeBox(n));
+  if (box.isEmpty()) return;
+  const center = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const maxDim = Math.max(size.x, size.y, size.z);
+  const k = maxDim * 0.12;
+  for (const n of finals) {
+    if (n.explodeOverride) { n.explode.copy(n.explodeOverride); continue; }
+    const c = nodeBox(n).getCenter(new THREE.Vector3());
+    const dir = c.sub(center);
+    if (dir.length() < maxDim * 0.02) dir.set(0, 0, 1);
+    n.explode.copy(dir.normalize().multiplyScalar(k));
+  }
 }
 
 /* ---------------------------------------------------------------- BOM */
@@ -923,6 +1001,7 @@ function bindUI() {
 
 /* ---------------------------------------------------------------- go */
 window.__bb = state;
+window.__bb3 = { scene, camera, renderer, controls, THREE };
 bindUI();
 resize();
 boot().catch(err => {

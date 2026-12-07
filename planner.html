@@ -26,10 +26,10 @@
 <body>
 
 <header class="top">
-  <div class="brand">
+  <a class="brand" href="index.html" title="All projects">
     <span class="mark" aria-hidden="true"></span>
-    <span class="brand-txt"><b>Buildbook</b><small>3D assemblies</small></span>
-  </div>
+    <span class="brand-txt"><b>Buildbook</b><small>all projects</small></span>
+  </a>
 
   <nav class="tabs" id="tabs">
     <button data-tab="assembly" class="on">Assembly</button>
@@ -37,12 +37,13 @@
     <button data-tab="schematics">Schematics</button>
   </nav>
 
+  <div id="chain" class="chain" aria-label="Steps"></div>
+
   <div class="head-right">
-    <div class="head-prog" title="Completed steps">
-      <span id="head-prog-txt">0 / 9</span>
-      <i><b id="head-prog-bar"></b></i>
-    </div>
-    <button id="btn-print" class="ghost">Print sheet</button>
+    <label class="proj-pick" title="Switch project">
+      <select id="proj-select" aria-label="Project"></select>
+    </label>
+    <button id="btn-print" class="ghost">Print</button>
   </div>
 </header>
 
@@ -112,10 +113,10 @@
 <div id="diag-panel" class="diag-panel" hidden>
   <div class="diag-row"><span>FPS</span><b id="d-fps">—</b></div>
   <div class="diag-row"><span>Draw call</span><b id="d-draw">—</b></div>
-  <div class="diag-row"><span>Triangoli</span><b id="d-tris">—</b></div>
-  <div class="diag-row"><span>Mesh visibili</span><b id="d-mesh">—</b></div>
+  <div class="diag-row"><span>Triangles</span><b id="d-tris">—</b></div>
+  <div class="diag-row"><span>Visible meshes</span><b id="d-mesh">—</b></div>
   <div class="diag-row"><span>SpaceMouse</span><b id="d-sm">—</b></div>
-  <div class="diag-row"><span>Errori</span><b id="d-err">0</b></div>
+  <div class="diag-row"><span>Errors</span><b id="d-err">0</b></div>
   <pre id="d-log"></pre>
 </div>
 

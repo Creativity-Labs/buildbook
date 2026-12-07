@@ -66,7 +66,12 @@
         0,
         0
       ],
-      "info": "182 × 119 × 4 mm · 4 encoder holes, 4 LED pockets, 2 screws"
+      "info": "182 × 119 × 4 mm · 4 encoder holes, 4 LED pockets, 2 screws",
+      "explode": [
+        0,
+        -70,
+        0
+      ]
     },
     {
       "id": "panel_lower",
@@ -81,7 +86,12 @@
         0,
         0
       ],
-      "info": "182 × 186 × 4 mm · 4 encoder holes, 4 LED pockets, 2 screws"
+      "info": "182 × 186 × 4 mm · 4 encoder holes, 4 LED pockets, 2 screws",
+      "explode": [
+        0,
+        -70,
+        0
+      ]
     },
     {
       "id": "case_upper",
@@ -96,7 +106,12 @@
         0,
         0
       ],
-      "info": "182 × 110 × 119 mm · open front shell"
+      "info": "182 × 110 × 119 mm · open front shell",
+      "explode": [
+        0,
+        0,
+        70
+      ]
     },
     {
       "id": "case_lower",
@@ -111,7 +126,12 @@
         0,
         0
       ],
-      "info": "182 × 110 × 186 mm · DE-9, USB, vents"
+      "info": "182 × 110 × 186 mm · DE-9, USB, vents",
+      "explode": [
+        0,
+        0,
+        -45
+      ]
     },
     {
       "id": "stand",
@@ -126,7 +146,12 @@
         0,
         0
       ],
-      "info": "182 × 150 × 8 mm · locating base"
+      "info": "182 × 150 × 8 mm · locating base",
+      "explode": [
+        0,
+        0,
+        -85
+      ]
     },
     {
       "id": "knob_petg",
@@ -178,7 +203,12 @@
           102.0
         ]
       ],
-      "info": "Ø44 body + Ø30 lens · translucent PETG · M3 grub screw"
+      "info": "Ø44 body + Ø30 lens · translucent PETG · M3 grub screw",
+      "explode": [
+        0,
+        -140,
+        0
+      ]
     },
     {
       "id": "knob_tpu",
@@ -230,7 +260,12 @@
           102.0
         ]
       ],
-      "info": "Ø50 / 30 × 12 mm · TPU 95A · grip ring"
+      "info": "Ø50 / 30 × 12 mm · TPU 95A · grip ring",
+      "explode": [
+        0,
+        -140,
+        0
+      ]
     }
   ],
   "hardware": [
@@ -273,6 +308,11 @@
             293.0
           ]
         }
+      ],
+      "explode": [
+        0,
+        -60,
+        0
       ]
     },
     {
@@ -343,6 +383,11 @@
             102.0
           ]
         }
+      ],
+      "explode": [
+        0,
+        -60,
+        0
       ]
     },
     {
@@ -413,6 +458,11 @@
             93.5
           ]
         }
+      ],
+      "explode": [
+        0,
+        -110,
+        0
       ]
     },
     {
@@ -438,6 +488,11 @@
             3
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        0
       ]
     },
     {
@@ -462,6 +517,11 @@
             3
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        0
       ]
     },
     {
@@ -486,6 +546,11 @@
             3
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        0
       ]
     },
     {
@@ -511,6 +576,11 @@
             0
           ]
         }
+      ],
+      "explode": [
+        0,
+        50,
+        0
       ]
     },
     {
@@ -575,6 +645,11 @@
             0
           ]
         }
+      ],
+      "explode": [
+        0,
+        -75,
+        0
       ]
     },
     {
@@ -616,6 +691,11 @@
             -9.5
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        -85
       ]
     }
   ],
