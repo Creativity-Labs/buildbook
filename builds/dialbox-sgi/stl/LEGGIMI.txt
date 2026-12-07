@@ -1,0 +1,14 @@
+DIAL BOX SGI — STL (coordinate di assieme)
+==========================================
+panel_upper.stl   1   pannello superiore 182x119x4
+panel_lower.stl   1   pannello inferiore 182x186x4
+case_upper.stl    1   case superiore 182x110x119
+case_lower.stl    1   case inferiore 182x110x186
+stand.stl         1   base 182x150x8
+knob_petg.stl     8   corpo + lente PETG translucido
+knob_tpu.stl      8   anello TPU 95A
+fit_test.stl      1   provino: stampare per primo
+
+Orientamento in slicer: pannelli e manopole con la faccia frontale sul piatto,
+case con il fondo/retro sul piatto. Nessun supporto.
+Dettagli: https://creativity-labs.github.io/buildbook/planner.html?build=dialbox-sgi

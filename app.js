@@ -538,6 +538,14 @@ function updateProgress() {
 function renderBom() {
   const wrap = $('#bom');
   wrap.innerHTML = '';
+  const dls = state.build.downloads || [];
+  if (dls.length) {
+    const p = document.createElement('p');
+    p.className = 'downloads';
+    p.innerHTML = dls.map(d =>
+      `<a class="dl" href="${BASE}${encodeURI(d.href)}" download>⬇ ${esc(d.label)}</a>`).join(' ');
+    wrap.appendChild(p);
+  }
   state.build.bom.forEach((sec, si) => {
     const d = document.createElement('div');
     d.className = 'bom-sec';
@@ -547,7 +555,9 @@ function renderBom() {
       return `<tr class="${on ? 'done' : ''}">
         <td class="c"><input type="checkbox" data-key="${key}" ${on ? 'checked' : ''}></td>
         <td class="q">${it.qty}×</td>
-        <td class="n">${esc(it.name)}</td>
+        <td class="n">${it.name.endsWith('.stl')
+          ? `<a href="${BASE}stl/${encodeURIComponent(it.name)}" download>${esc(it.name)}</a>`
+          : esc(it.name)}</td>
         <td class="note">${esc(it.note || '')}</td>
       </tr>`;
     }).join('');

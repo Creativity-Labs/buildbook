@@ -30,6 +30,13 @@
       150
     ]
   },
+  "downloads": [
+    {
+      "label": "Tutti gli STL (ZIP)",
+      "href": "dialbox-sgi-stl.zip",
+      "note": "8 file, coordinate di assieme"
+    }
+  ],
   "parts": [
     {
       "id": "fit_test",
