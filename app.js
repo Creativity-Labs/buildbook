@@ -837,6 +837,58 @@ function renderSchematics() {
   $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') e.currentTarget.close(); };
 }
 
+/* ---------------------------------------------------------------- KiCad */
+/* KiCad sources live in builds/<id>/kicad/ with an index.json manifest.
+   The manifest keeps build.json untouched and lets a project ship just a
+   schematic, or schematic + board. */
+let kcReady = false, kcFiles = [];
+
+async function initKicad() {
+  if (kcReady) return;
+  kcReady = true;
+  try {
+    const r = await fetch(`${BASE}kicad/index.json`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    kcFiles = (await r.json()).files || [];
+  } catch { kcFiles = []; }
+  if (!kcFiles.length) {
+    $('#kc-hint').textContent = 'no KiCad sources for this project';
+    setSchMode('images');
+    return;
+  }
+  const sel = $('#kc-file');
+  sel.innerHTML = kcFiles.map((f, i) => `<option value="${i}">${esc(f.name)}</option>`).join('');
+  sel.onchange = () => showKicad(+sel.value);
+  showKicad(0);
+}
+
+async function showKicad(i) {
+  const f = kcFiles[i];
+  if (!f) return;
+  const src = new URL(`${BASE}kicad/${f.src}`, location.href).href;
+  const dl = $('#kc-dl');
+  dl.href = src;
+  dl.setAttribute('download', f.src.split('/').pop());
+  $('#kc-hint').textContent = f.note || 'zoom · pan · click a part';
+  await customElements.whenDefined('kicanvas-embed');
+  /* KiCanvas only reads src when the element is connected: mount a fresh node
+     on every change instead of mutating the existing one. */
+  const old = $('#kc-embed');
+  const el = document.createElement('kicanvas-embed');
+  el.id = 'kc-embed';
+  el.setAttribute('controls', 'full');
+  el.setAttribute('src', src);
+  old.replaceWith(el);
+}
+
+function setSchMode(mode) {
+  document.querySelectorAll('#sch-mode button')
+    .forEach(b => b.classList.toggle('on', b.dataset.mode === mode));
+  $('#kicad-pane').hidden = mode !== 'kicad';
+  $('#schematics').hidden = mode === 'kicad';
+  if (mode === 'kicad') initKicad();
+}
+
 /* ---------------------------------------------------------------- print */
 function renderPrint() {
   const b = state.build;
@@ -1082,6 +1134,12 @@ function bindUI() {
     document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
     document.querySelectorAll('.tabview').forEach(v => v.classList.toggle('on', v.id === 'tab-' + b.dataset.tab));
     if (b.dataset.tab === 'assembly') requestAnimationFrame(resize);
+    if (b.dataset.tab === 'schematics' && !$('#kicad-pane').hidden) initKicad();
+  });
+
+  $('#sch-mode').addEventListener('click', e => {
+    const b = e.target.closest('button[data-mode]');
+    if (b) setSchMode(b.dataset.mode);
   });
 
   $('#btn-next').onclick = () => setStep(state.overview ? 0 : state.step + 1);

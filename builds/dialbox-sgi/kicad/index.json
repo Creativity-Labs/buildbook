@@ -1,0 +1,12 @@
+{
+  "project": "dialbox",
+  "rev": "D",
+  "files": [
+    {
+      "name": "Schematic — SGI Dial Box (rev D)",
+      "src": "dialbox.kicad_sch",
+      "type": "schematic",
+      "note": "8× PEC11R · ESP32 · PCF8574 · MAX3232 (DCE) · 8× WS2812B"
+    }
+  ]
+}

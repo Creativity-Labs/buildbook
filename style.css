@@ -349,6 +349,31 @@ button.bom-view:hover { border-color: var(--accent); color: var(--accent); }
 .page-head { max-width: 980px; margin: 0 auto 20px; }
 .page-head h2 { margin: 0 0 4px; font-size: 17px; letter-spacing: -.01em; }
 .page-head p { margin: 0; color: var(--muted); font-size: 12.5px; }
+
+/* ---------- KiCad (KiCanvas) ---------- */
+.seg {
+  display: inline-flex; gap: 2px; margin-top: 12px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 9px; background: var(--card);
+}
+.seg button {
+  border: 0; background: transparent; color: var(--ink-2);
+  padding: 5px 12px; border-radius: 6px; cursor: pointer; font-size: 12px;
+}
+.seg button.on { background: var(--ink); color: #05100a; font-weight: 600; }
+.kicad-pane {
+  height: calc(100vh - 250px); min-height: 440px; max-width: 1500px;
+  margin: 0 auto; display: flex; flex-direction: column; gap: 8px;
+}
+.kicad-bar { display: flex; align-items: center; gap: 12px; }
+.kicad-bar select {
+  background: var(--card); color: var(--ink); border: 1px solid var(--line-2);
+  border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 12.5px;
+}
+.kicad-bar #kc-hint { margin-left: auto; }
+kicanvas-embed {
+  flex: 1; min-height: 0; display: block; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 12px; background: #0d1117;
+}
 #bom { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
 .bom-sec h3 {
   margin: 0 0 8px; font-family: var(--mono); font-size: 10.5px;

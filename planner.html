@@ -22,6 +22,7 @@
 } }
 </script>
 <script src="vendor/drkz-spacemouse.js" defer></script>
+<script type="module" src="vendor/kicanvas/kicanvas.js"></script>
 </head>
 <body>
 
@@ -104,9 +105,21 @@
   <section id="tab-schematics" class="tabview">
     <div class="page-head">
       <h2>Schematics and layout</h2>
-      <p>The repository files, loaded live.</p>
+      <p>KiCad sources rendered live; the exported sheets below.</p>
+      <div class="seg" id="sch-mode">
+        <button data-mode="kicad" class="on">KiCad</button>
+        <button data-mode="images">Images</button>
+      </div>
     </div>
-    <div id="schematics"></div>
+    <div id="kicad-pane" class="kicad-pane">
+      <div class="kicad-bar">
+        <select id="kc-file" aria-label="KiCad document"></select>
+        <span id="kc-hint" class="mono muted">zoom · pan · click a part</span>
+        <a id="kc-dl" class="dl-mini" download>⬇ .kicad_sch</a>
+      </div>
+      <kicanvas-embed id="kc-embed" controls="full"></kicanvas-embed>
+    </div>
+    <div id="schematics" hidden></div>
   </section>
 </main>
 
