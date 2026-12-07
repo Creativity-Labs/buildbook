@@ -434,27 +434,27 @@ function flyTo(cam) {
 
 /* ---------------------------------------------------------------- overview */
 const INTRO = { phi: 64, speed: 0.65, ramp: 0.16 };
-/* One full 360° turn per level, in this order: assembled, 50%, exploded,
-   50%, assembled — then it repeats. `ramp` is the fraction of a turn used to
-   ease the explosion between two levels. */
-const INTRO_LEVELS = [0, 0.5, 1, 0.5, 0];
-/* Shell transparency follows the same turns: opaque, half, fully see-through,
-   half, opaque. */
-const INTRO_XRAY = [0, 0.6, 1, 0.6, 0];
+/* The level changes every 90°: a full 360° is one complete cycle
+   0% → 50% → 100% → 50% → (back to 0). `ramp` is the fraction of a quarter
+   turn used to ease between two levels. */
+const INTRO_STEP = Math.PI / 2;
+const INTRO_LEVELS = [0, 0.5, 1, 0.5];
+/* Shell transparency follows the same quarters: opaque, half, see-through, half. */
+const INTRO_XRAY = [0, 0.6, 1, 0.6];
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-function introLevelAt(turns, levels) {
+function introLevelAt(angle, levels) {
   const n = levels.length;
-  const t = Math.floor(turns);
-  const u = turns - t;
+  const t = Math.floor(angle / INTRO_STEP);
+  const u = (angle - t * INTRO_STEP) / INTRO_STEP;
   const i = ((t % n) + n) % n;
-  const from = levels[(i - 1 + n) % n];
+  const from = t === 0 ? levels[0] : levels[(i - 1 + n) % n];
   const to = levels[i];
   return from + (to - from) * ease(Math.min(1, u / INTRO.ramp));
 }
 
-const introExplodeAt = turns => introLevelAt(turns, INTRO_LEVELS);
-const introXrayAt = turns => introLevelAt(turns, INTRO_XRAY);
+const introExplodeAt = angle => introLevelAt(angle, INTRO_LEVELS);
+const introXrayAt = angle => introLevelAt(angle, INTRO_XRAY);
 
 /* Distance that keeps every bounding-box corner inside the frustum for any
    azimuth at the overview elevation: no cropping while it turns. */
@@ -585,9 +585,9 @@ function loop() {
   if (state.intro.active) {
     const it = Math.min(raw, 0.25);
     state.intro.theta += it * INTRO.speed;
-    const turns = (state.intro.theta - state.intro.theta0) / (Math.PI * 2);
-    state.intro.ex = introExplodeAt(turns);
-    state.intro.xray = introXrayAt(turns);
+    const angle = state.intro.theta - state.intro.theta0;
+    state.intro.ex = introExplodeAt(angle);
+    state.intro.xray = introXrayAt(angle);
     /* live feedback: slider + HUD follow the overview */
     const exPct = Math.round(state.intro.ex * 100);
     const xrPct = Math.round(state.intro.xray * 100);
@@ -697,7 +697,7 @@ function renderRail() {
   const h0 = document.createElement('button');
   h0.className = 'step-head';
   h0.innerHTML = `<span class="num"><span>00</span></span>
-    <span class="step-title">Overview — 360° + explode</span>
+    <span class="step-title">Overview — explode cycle</span>
     <span class="tag">${state.overview && state.intro.active ? 'playing' : 'replay'}</span>`;
   h0.onclick = () => startIntro(true);
   li0.appendChild(h0);
@@ -766,7 +766,7 @@ function renderChain() {
   const home = document.createElement('button');
   home.className = 'node home' + (state.overview ? ' cur' : '');
   home.textContent = '⟳';
-  home.title = 'Overview: 360° + explode';
+  home.title = 'Overview: explode cycle';
   home.onclick = () => startIntro(true);
   el.appendChild(home);
 
