@@ -46,7 +46,12 @@
       "color": "#d6d6d6",
       "group": "case",
       "from": 1,
-      "info": "108 × 180 × 33 mm · front face at z = 35.4 in the assembly; 8 encoder tubes, recessed pockets, 10 mm side apertures"
+      "info": "108 × 180 × 33 mm · front face at z = 35.4 in the assembly; 8 encoder tubes, recessed pockets, 10 mm side apertures",
+      "explode": [
+        0,
+        0,
+        -18
+      ]
     },
     {
       "id": "cap",
@@ -61,7 +66,12 @@
         0,
         -40
       ],
-      "info": "108 × 180 × 4.8 mm · closes the back at z = 0; plate 2.4 mm + 2.4 mm rim"
+      "info": "108 × 180 × 4.8 mm · closes the back at z = 0; plate 2.4 mm + 2.4 mm rim",
+      "explode": [
+        0,
+        0,
+        -45
+      ]
     },
     {
       "id": "knob_boss",
@@ -118,7 +128,12 @@
         0,
         60
       ],
-      "info": "Ø20 × 7 mm · translucent PETG · lower hub inside the tube, bore Ø8"
+      "info": "Ø20 × 7 mm · translucent PETG · lower hub inside the tube, bore Ø8",
+      "explode": [
+        0,
+        0,
+        40
+      ]
     },
     {
       "id": "knob_grip",
@@ -175,7 +190,12 @@
         0,
         60
       ],
-      "info": "Ø40 × 10 mm · TPU 95A · sits flush with the front face"
+      "info": "Ø40 × 10 mm · TPU 95A · sits flush with the front face",
+      "explode": [
+        0,
+        0,
+        58
+      ]
     }
   ],
   "hardware": [
@@ -286,6 +306,11 @@
             -1
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        16
       ]
     },
     {
@@ -356,7 +381,12 @@
           ]
         }
       ],
-      "orient": "lid"
+      "orient": "lid",
+      "explode": [
+        0,
+        0,
+        30
+      ]
     },
     {
       "id": "esp32",
@@ -381,6 +411,11 @@
             7
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        -34
       ]
     },
     {
@@ -405,6 +440,11 @@
             7
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        -34
       ]
     },
     {
@@ -429,6 +469,11 @@
             7
           ]
         }
+      ],
+      "explode": [
+        0,
+        0,
+        -34
       ]
     },
     {
@@ -469,6 +514,11 @@
             25
           ]
         ]
+      ],
+      "explode": [
+        0,
+        0,
+        -34
       ]
     },
     {
@@ -535,6 +585,11 @@
         }
       ],
       "enter": [
+        0,
+        0,
+        -30
+      ],
+      "explode": [
         0,
         0,
         -30

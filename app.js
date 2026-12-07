@@ -467,7 +467,7 @@ function introFitAt(corners, th, aspect, fov) {
     const need = Math.max(Math.abs(p.dot(right)) / hhalf, Math.abs(p.dot(up)) / vhalf) + p.dot(dir);
     if (need > dist) dist = need;
   }
-  return dist * 1.05;
+  return dist * 1.12;
 }
 
 function introFit(corners, aspect, fov) {
@@ -930,6 +930,10 @@ async function showKicad(i) {
   dl.setAttribute('download', f.src.split('/').pop());
   $('#kc-hint').textContent = f.note || 'zoom · pan · click a part';
   await customElements.whenDefined('kicanvas-embed');
+  /* The pane may have just been revealed: flush layout so KiCanvas measures the
+     final size, otherwise it fits the sheet to a stale viewport and the drawing
+     lands off-centre. */
+  void $('#kicad-pane').getBoundingClientRect();
   /* KiCanvas only reads src when the element is connected: mount a fresh node
      on every change instead of mutating the existing one. */
   const old = $('#kc-embed');
