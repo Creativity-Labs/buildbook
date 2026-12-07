@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buildbook — progetti</title>
+<meta name="description" content="Planner di montaggio: modelli 3D interattivi, distinta base e istruzioni passo per passo. Un progetto per cartella, pubblicato da GitHub.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-txt"><b>Buildbook</b><small>assemblaggi 3D</small></span>
+  </div>
+  <nav class="tabs">
+    <button class="on" data-nav="progetti">Progetti</button>
+  </nav>
+  <div class="head-right">
+    <a class="ghost linkish" id="repo-link" href="#" hidden>Repository ↗</a>
+  </div>
+</header>
+
+<main id="home">
+  <div class="home-wrap">
+    <div class="home-head">
+      <h1>Progetti</h1>
+      <p>Ogni progetto è una cartella in <code>builds/</code>: modelli 3D, distinta, passi di
+        montaggio e schemi. Si apre nel planner, si stampa come scheda.</p>
+    </div>
+
+    <div id="projects" class="projects">
+      <div class="proj skeleton"><div class="proj-cover"></div><div class="proj-body"><div class="bar"></div><div class="bar short"></div></div></div>
+    </div>
+
+    <div class="home-foot">
+      <div>
+        <h3>Aggiungere un progetto</h3>
+        <p>Crea <code>builds/&lt;id&gt;/</code> con <code>build.json</code>, gli STL e aggiungi
+          l'id a <code>builds/index.json</code>. Nessun build step: il sito è già statico.</p>
+      </div>
+      <a class="ghost linkish" href="README.md">Leggi il formato →</a>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="home.js"></script>
+</body>
+</html>

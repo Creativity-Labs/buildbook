@@ -1,0 +1,761 @@
+/* Buildbook — planner di montaggio data-driven.
+   Un progetto = builds/<id>/build.json + STL + schemi.
+   Nessun build step: moduli ES nativi, three.js vendorizzato. */
+
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/OrbitControls.js';
+import { STLLoader } from 'three/addons/STLLoader.js';
+
+const $ = s => document.querySelector(s);
+const BUILD_ID = new URLSearchParams(location.search).get('build') || 'dialbox-sgi';
+const BASE = `builds/${BUILD_ID}/`;
+const LS_KEY = `buildbook:${BUILD_ID}`;
+
+const ZERO = new THREE.Vector3();
+const Y_AXIS = new THREE.Vector3(0, 1, 0);
+const X_AXIS = new THREE.Vector3(1, 0, 0);
+
+const EXPLODE = {
+  body_left: [-60, 0, 0], body_right: [60, 0, 0],
+  lid: [0, 0, 85], knob: [0, -70, 0],
+  elec: [0, 0, -25], body: [0, 0, 0], fit: [0, 0, 0]
+};
+
+const state = {
+  build: null, nodes: [], steps: [], step: 0,
+  xray: false, explode: 0, tween: null,
+  selected: null, pickables: [],
+  lidQ: new THREE.Quaternion(), lidP: new THREE.Vector3(), lidPivot: new THREE.Vector3(),
+  errors: [], loaded: 0, total: 0, ready: false
+};
+
+/* ---------------------------------------------------------------- storage */
+const store = {
+  read() { try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch { return {}; } },
+  write(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch {} }
+};
+let marks = store.read();          // { checks: {...}, bom: {...} }
+
+/* ---------------------------------------------------------------- three */
+const canvas = $('#view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(34, 1, 1, 6000);
+camera.up.set(0, 0, 1);
+camera.position.set(400, -360, 300);
+
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.minDistance = 70;
+controls.maxDistance = 1800;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.target.set(132, 18, 34);
+
+/* luci */
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9b9384, 1.45));
+const key = new THREE.DirectionalLight(0xfff6e8, 2.1);
+key.position.set(330, -420, 560);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -320; key.shadow.camera.right = 320;
+key.shadow.camera.top = 320; key.shadow.camera.bottom = -320;
+key.shadow.camera.near = 1; key.shadow.camera.far = 2000;
+key.shadow.bias = -0.0012;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe6ff, 0.85);
+fill.position.set(-380, -140, 220);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.5);
+rim.position.set(60, 420, 300);
+scene.add(rim);
+
+/* piano */
+const floor = new THREE.Mesh(
+  new THREE.PlaneGeometry(1600, 1600),
+  new THREE.ShadowMaterial({ color: 0x3a3226, opacity: 0.16 })
+);
+floor.position.z = -3;
+floor.receiveShadow = true;
+scene.add(floor);
+
+const grid = new THREE.GridHelper(700, 28, 0xd2c9b8, 0xe4ddd0);
+grid.rotation.x = Math.PI / 2;
+grid.position.z = -2.98;
+grid.material.transparent = true;
+grid.material.opacity = 0.9;
+scene.add(grid);
+
+/* ---------------------------------------------------------------- helpers */
+function stdMat(color, o = {}) {
+  return new THREE.MeshStandardMaterial({
+    color, roughness: o.roughness ?? 0.82, metalness: o.metalness ?? 0,
+    side: THREE.DoubleSide, ...o
+  });
+}
+
+function cyl(rt, rb, h, seg = 20, axis = 'y') {
+  const g = new THREE.CylinderGeometry(rt, rb, h, seg);
+  if (axis === 'z') g.rotateX(Math.PI / 2);
+  if (axis === 'x') g.rotateZ(Math.PI / 2);
+  return g;
+}
+
+function orientTo(obj, dir) {
+  if (!dir) return;
+  const d = new THREE.Vector3(...dir).normalize();
+  obj.quaternion.setFromUnitVectors(Y_AXIS, d);
+}
+
+/* ---------------------------------------------------------------- proxies */
+const STEEL = () => stdMat('#aeb6c0', { metalness: 0.75, roughness: 0.34 });
+const BRASS = () => stdMat('#c9a227', { metalness: 0.6, roughness: 0.34 });
+
+function proxy(kind, o = {}, idx = 0) {
+  const g = new THREE.Group();
+  if (kind === 'insert') {
+    g.add(new THREE.Mesh(cyl(2.1, 2.1, 5, 22), BRASS()));
+  } else if (kind === 'screw') {
+    const r = o.r ?? 1.5, h = o.h ?? 12, hd = o.head ?? 3.3;
+    g.add(new THREE.Mesh(cyl(r, r, h, 14), STEEL()));
+    const head = new THREE.Mesh(cyl(hd, hd, 1.4, 20), STEEL());
+    head.position.y = h / 2 - 0.7;
+    g.add(head);
+    const socket = new THREE.Mesh(cyl(1.15, 1.15, 0.5, 6), stdMat('#3a3f47', { metalness: 0.5, roughness: 0.5 }));
+    socket.position.y = h / 2 + 0.05;
+    g.add(socket);
+  } else if (kind === 'grub') {
+    g.add(new THREE.Mesh(cyl(1.5, 1.5, 4.5, 12), STEEL()));
+  } else if (kind === 'led') {
+    const hue = (idx / 8) * 0.82;
+    const c = new THREE.Color().setHSL(hue, 0.85, 0.55);
+    const m = stdMat(c, { roughness: 0.25, emissive: c.clone().multiplyScalar(0.55) });
+    g.add(new THREE.Mesh(cyl(2.35, 2.35, 1.6, 22, 'z'), m));
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(2.35, 18, 12, 0, Math.PI * 2, 0, Math.PI / 2), m);
+    dome.rotation.x = -Math.PI / 2;
+    dome.scale.set(1, 1, 0.75);
+    dome.position.z = -0.8;
+    g.add(dome);
+  } else if (kind === 'encoder') {
+    /* +Z locale = dentro il coperchio (l'STL del lid e' gia' ruotato di 180) */
+    const pcb = new THREE.Mesh(new THREE.BoxGeometry(25, 20, 1.6), stdMat('#1b5c8f', { roughness: 0.65 }));
+    pcb.position.z = 7;
+    g.add(pcb);
+    const bush = new THREE.Mesh(cyl(3.55, 3.55, 3, 18, 'z'), stdMat('#c8ccd2', { metalness: 0.65, roughness: 0.3 }));
+    bush.position.z = 1.2;
+    g.add(bush);
+    const shaft = new THREE.Mesh(cyl(3, 3, 7, 18, 'z'), stdMat('#2b2f36', { metalness: 0.4, roughness: 0.4 }));
+    shaft.position.z = -2.2;
+    g.add(shaft);
+    const nut = new THREE.Mesh(cyl(4.6, 4.6, 1.8, 6, 'z'), STEEL());
+    nut.position.z = 4.3;
+    g.add(nut);
+  } else if (kind === 'board') {
+    const w = o.w ?? 30, l = o.l ?? 40, h = o.h ?? 1.6;
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(w, l, h), stdMat(o.color ?? '#1c4b36', { roughness: 0.6 })));
+    if (o.usb) {
+      const usb = new THREE.Mesh(new THREE.BoxGeometry(9, 11, 4), stdMat('#c3c8cf', { metalness: 0.8, roughness: 0.3 }));
+      usb.position.set(0, l / 2 - 1, h / 2 + 2);
+      g.add(usb);
+      const chip = new THREE.Mesh(new THREE.BoxGeometry(12, 12, 1.2), stdMat('#20242a', { roughness: 0.5 }));
+      chip.position.set(0, 0, h / 2 + 0.7);
+      g.add(chip);
+    }
+  } else if (kind === 'de9') {
+    g.add(new THREE.Mesh(new THREE.BoxGeometry(31, 5, 12.5), stdMat('#3a3f47', { metalness: 0.5, roughness: 0.45 })));
+    const flange = new THREE.Mesh(new THREE.BoxGeometry(38, 1.6, 16), stdMat('#676d76', { metalness: 0.7, roughness: 0.35 }));
+    flange.position.y = 2.2;
+    g.add(flange);
+  } else if (kind === 'foot') {
+    g.add(new THREE.Mesh(cyl(5, 5, 3, 18, 'z'), stdMat('#26282c', { roughness: 0.95 })));
+  }
+  return g;
+}
+
+/* ---------------------------------------------------------------- build */
+async function boot() {
+  setDiag('carico build.json…');
+  const res = await fetch(BASE + 'build.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error(`build.json: HTTP ${res.status}`);
+  const build = await res.json();
+  state.build = build;
+  state.steps = build.steps;
+
+  document.title = `Buildbook — ${build.title}`;
+  $('#h-title').textContent = build.title;
+  $('#h-blurb').textContent = build.blurb || '';
+  $('#h-rev').textContent = build.rev || '';
+  $('#h-source').textContent = build.source || '';
+  $('#rail-tot').textContent = build.steps.length;
+
+  if (build.lid) {
+    state.lidP.set(...build.lid.position);
+    if (build.lid.pivot) state.lidPivot.set(...build.lid.pivot);
+    state.lidQ.setFromEuler(new THREE.Euler(THREE.MathUtils.degToRad(build.lid.rx), 0, 0));
+  }
+
+  controls.target.set(...build.view.target);
+  camera.position.set(...build.view.pos);
+
+  await addParts(build);
+  addHardware(build);
+
+  state.total = state.nodes.length;
+  $('#loading').classList.add('gone');
+  state.ready = true;
+
+  renderRail();
+  renderBom();
+  renderSchematics();
+  renderPrint();
+  setStep(parseStepFromHash(), { instant: true });
+  updateProgress();
+
+  setDiag('pronto');
+  requestAnimationFrame(loop);
+  initSpacemouse();
+  resize();
+}
+
+function parseStepFromHash() {
+  const m = /step=(\d+)/.exec(location.hash);
+  return m ? Math.max(0, Math.min(state.steps.length - 1, parseInt(m[1], 10) - 1)) : 0;
+}
+
+async function addParts(build) {
+  const loader = new STLLoader();
+  const cache = new Map();
+  const jobs = [];
+  for (const p of build.parts) {
+    jobs.push((async () => {
+      let geo = cache.get(p.file);
+      if (!geo) {
+        geo = await loader.loadAsync(BASE + p.file);
+        geo.computeVertexNormals();
+        cache.set(p.file, geo);
+      }
+      const positions = p.instances || null;
+      const objs = [], bases = [], mats = [];
+      const mat = stdMat(p.color, { roughness: 0.88, metalness: 0.02 });
+      const count = positions ? positions.length : 1;
+      for (let i = 0; i < count; i++) {
+        const m = new THREE.Mesh(geo, mat);
+        m.castShadow = true; m.receiveShadow = true;
+        if (p.transform === 'lid') {
+          m.quaternion.copy(state.lidQ);
+          if (positions) m.position.set(...positions[i]);
+          else m.position.copy(state.lidP);
+        } else if (positions) {
+          m.position.set(...positions[i]);
+        } else if (p.position) {
+          m.position.set(...p.position);
+        }
+        scene.add(m);
+        objs.push(m); bases.push(m.position.clone()); mats.push(mat);
+        state.pickables.push(m);
+      }
+      const node = {
+        id: p.id, name: p.name, info: p.info || '', group: p.group || p.id,
+        from: p.from ?? 1, to: p.to ?? 999,
+        objs, base: bases, mats,
+        cur: ZERO.clone(), tgt: ZERO.clone(), enter: new THREE.Vector3(...(p.enter || [0, 0, 0])),
+        ex: ZERO.clone(), explode: new THREE.Vector3(...(EXPLODE[p.group] || [0, 0, 0])),
+        alpha: 0, visTarget: 0, wasVis: false, isShell: !positions,
+        ...spinFields(objs, p.group)
+      };
+      objs.forEach(o => { o.userData.node = node; });
+      state.nodes.push(node);
+      state.loaded++;
+      setDiag(`carico modelli ${state.loaded}/${build.parts.length}`);
+    })());
+  }
+  await Promise.all(jobs);
+}
+
+function addHardware(build) {
+  for (const h of build.hardware) {
+    const objs = [], bases = [], mats = [];
+    if (h.proxy?.kind === 'wire' && h.links) {
+      const g = new THREE.Group();
+      const palette = ['#d9c46a', '#a8b3bd', '#8fbf8a', '#c98b7a', '#7f9dca', '#c1a3c8'];
+      h.links.forEach((pts, i) => {
+        const curve = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)));
+        const m = stdMat(palette[i % palette.length], { roughness: 0.55 });
+        const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.9, 6, false), m);
+        tube.castShadow = false;
+        g.add(tube);
+        mats.push(m);
+      });
+      scene.add(g);
+      objs.push(g); bases.push(new THREE.Vector3());
+    } else {
+      const list = h.instances || [];
+      list.forEach((inst, i) => {
+        const o = h.proxy || {};
+        const g = proxy(o.kind, o, i);
+        const p = Array.isArray(inst) ? inst : inst.p;
+        g.position.set(...p);
+        if (h.orient === 'lid') g.quaternion.copy(state.lidQ);
+        else if (!Array.isArray(inst) && inst.axis) orientTo(g, inst.axis);
+        else if (h.instancesAxis) orientTo(g, h.instancesAxis);
+        g.traverse(x => {
+          if (x.isMesh) { x.castShadow = true; x.receiveShadow = true; state.pickables.push(x); }
+        });
+        scene.add(g);
+        objs.push(g); bases.push(g.position.clone());
+        g.traverse(x => { if (x.isMesh) mats.push(x.material); });
+      });
+    }
+    const node = {
+      id: h.id, name: h.name, info: h.spec || '', group: h.group || h.id,
+      from: h.from ?? 1, to: h.to ?? 999,
+      objs, base: bases, mats,
+      cur: ZERO.clone(), tgt: ZERO.clone(), enter: new THREE.Vector3(...(h.enter || [0, 0, 0])),
+      ex: ZERO.clone(), explode: new THREE.Vector3(...(EXPLODE[h.group] || [0, 0, 0])),
+      alpha: 0, visTarget: 0, wasVis: false, isShell: false,
+      ...spinFields(objs, h.group)
+    };
+    for (const g of objs) g.traverse(x => { if (x.isMesh) x.userData.node = node; });
+    state.nodes.push(node);
+  }
+}
+
+function spinFields(objs, group) {
+  const q0 = objs.map(o => o.quaternion.clone());
+  return {
+    q0, q0inv: q0.map(q => q.clone().invert()),
+    q: q0.map(q => q.clone()), qT: q0.map(q => q.clone()),
+    pivot: group === 'lid' ? state.lidPivot.clone() : null
+  };
+}
+
+/* ---------------------------------------------------------------- steps */
+function setStep(i, opts = {}) {
+  const n = Math.max(0, Math.min(state.steps.length - 1, i));
+  state.step = n;
+  const step = state.steps[n];
+  const no = n + 1;
+  const go = new Map(Object.entries(step.offsets || {}).map(([k, v]) => [k, new THREE.Vector3(...v)]));
+
+  for (const node of state.nodes) {
+    const vis = no >= node.from && no <= node.to;
+    if (vis && !node.wasVis) node.cur.copy(node.enter);
+    node.wasVis = vis;
+    node.tgt.copy(go.get(node.group) || ZERO);
+    node.visTarget = vis ? 1 : 0;
+
+    const deg = (step.rot || {})[node.group] || 0;
+    if (deg && node.pivot) {
+      const R = new THREE.Quaternion().setFromAxisAngle(X_AXIS, THREE.MathUtils.degToRad(deg));
+      for (let i = 0; i < node.qT.length; i++) node.qT[i].copy(R).multiply(node.q0[i]);
+    } else {
+      for (let i = 0; i < node.qT.length; i++) node.qT[i].copy(node.q0[i]);
+    }
+  }
+
+  if (opts.instant) {
+    for (const node of state.nodes) {
+      node.cur.copy(node.tgt); node.alpha = node.visTarget;
+      for (let i = 0; i < node.q.length; i++) node.q[i].copy(node.qT[i]);
+    }
+    camera.position.set(...(step.camera || state.build.view).pos);
+    controls.target.set(...(step.camera || state.build.view).target);
+    controls.update();
+  } else {
+    flyTo(step.camera || state.build.view);
+  }
+
+  history.replaceState(null, '', `#step=${no}`);
+  renderRail();
+  updateProgress();
+  $('#hud-step').textContent = `Passo ${no} / ${state.steps.length}`;
+  $('#rail-now').textContent = no;
+  $('#rail-tag').textContent = step.tag || '';
+  $('#btn-next').disabled = n === state.steps.length - 1;
+  updateDiag();
+  const shown = state.nodes.filter(x => no >= x.from && no <= x.to).map(x => x.name);
+  $('#hud-parts').textContent = shown.slice(0, 3).join(' · ') + (shown.length > 3 ? ` +${shown.length - 3}` : '');
+}
+
+function flyTo(cam) {
+  state.tween = {
+    t: 0, dur: 0.85,
+    p0: camera.position.clone(), p1: new THREE.Vector3(...cam.pos),
+    t0: controls.target.clone(), t1: new THREE.Vector3(...cam.target)
+  };
+  controls.enabled = false;
+}
+
+/* ---------------------------------------------------------------- loop */
+const clock = new THREE.Clock();
+let fpsAcc = 0, fpsFrames = 0, fps = 0;
+
+function loop() {
+  const raw = clock.getDelta();
+  const dt = Math.min(raw, 0.1);
+  requestAnimationFrame(loop);
+
+  const damp = 1 - Math.exp(-dt * 9);
+  const tq = new THREE.Quaternion(), tv = new THREE.Vector3();
+
+  for (const node of state.nodes) {
+    node.cur.lerp(node.tgt, damp);
+    node.alpha += (node.visTarget - node.alpha) * damp;
+    node.ex.copy(node.explode).multiplyScalar(state.explode);
+
+    const a = node.alpha;
+    const fade = a < 0.995;
+    const xrayOn = node.isShell && state.xray;
+    const trans = fade || xrayOn;
+    const op = a * (xrayOn ? 0.2 : 1);
+
+    for (const m of node.mats) {
+      if (m.opacity !== op) m.opacity = op;
+      if (m.transparent !== trans) { m.transparent = trans; m.needsUpdate = true; }
+      if (m.depthWrite === xrayOn) m.depthWrite = !xrayOn;
+    }
+    const show = a > 0.004;
+    for (let i = 0; i < node.objs.length; i++) {
+      const o = node.objs[i];
+      o.visible = show;
+      if (show) {
+        node.q[i].slerp(node.qT[i], damp);
+        o.quaternion.copy(node.q[i]);
+        o.position.copy(node.base[i]);
+        if (node.pivot) {
+          tq.copy(node.q[i]).multiply(node.q0inv[i]);
+          tv.copy(node.base[i]).sub(node.pivot).applyQuaternion(tq).add(node.pivot);
+          o.position.copy(tv);
+        }
+        o.position.add(node.cur).add(node.ex);
+        if (node.isShell) o.castShadow = !xrayOn;
+      }
+    }
+  }
+
+  if (state.tween) {
+    const tw = state.tween;
+    tw.t += dt / tw.dur;
+    const k = tw.t >= 1 ? 1 : 1 - Math.pow(1 - tw.t, 3);
+    camera.position.lerpVectors(tw.p0, tw.p1, k);
+    controls.target.lerpVectors(tw.t0, tw.t1, k);
+    camera.lookAt(controls.target);
+    if (tw.t >= 1) { state.tween = null; controls.enabled = true; }
+  } else {
+    controls.update();
+  }
+
+  renderer.render(scene, camera);
+
+  fpsAcc += Math.min(raw, 1); fpsFrames++;
+  if (fpsAcc > 0.5) { fps = Math.round(fpsFrames / fpsAcc); fpsAcc = 0; fpsFrames = 0; updateDiag(); }
+}
+
+function resize() {
+  const el = $('#stage');
+  const w = el.clientWidth, h = el.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  /* su schermi stretti allarga il FOV verticale per non tagliare il modello */
+  const baseFov = 34, baseAspect = 1.55;
+  const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * Math.min(1, baseAspect / camera.aspect));
+  camera.fov = Math.min(76, THREE.MathUtils.radToDeg(half * 2));
+  camera.updateProjectionMatrix();
+}
+
+/* ---------------------------------------------------------------- rail */
+function renderRail() {
+  const ol = $('#steps');
+  ol.innerHTML = '';
+  state.steps.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.className = 'step' + (i === state.step ? ' on' : '') + (isDone(i) ? ' done' : '');
+    const head = document.createElement('button');
+    head.className = 'step-head';
+    head.innerHTML = `<span class="num"><span>${String(i + 1).padStart(2, '0')}</span></span>
+      <span class="step-title">${esc(s.title)}</span>
+      <span class="tag">${esc(s.tag || '')}</span>`;
+    head.onclick = () => setStep(i);
+    li.appendChild(head);
+
+    const body = document.createElement('div');
+    body.className = 'step-body';
+    const ul = (s.check || []).map((c, j) => {
+      const key = `s${i}-${j}`;
+      const on = !!marks.checks?.[key];
+      return `<li class="${on ? 'ok' : ''}"><input type="checkbox" data-key="${key}" ${on ? 'checked' : ''}><span>${esc(c)}</span></li>`;
+    }).join('');
+    body.innerHTML = `<p>${esc(s.text)}</p>
+      ${s.tip ? `<p class="tip">${esc(s.tip)}</p>` : ''}
+      ${ul ? `<ul class="checks">${ul}</ul>` : ''}
+      <div class="navrow">
+        <button class="ghost" data-nav="prev" ${i === 0 ? 'disabled' : ''}>← Indietro</button>
+        <button class="primary" data-nav="next" ${i === state.steps.length - 1 ? 'disabled' : ''}>Avanti →</button>
+      </div>`;
+    body.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.onchange = () => {
+        marks.checks = marks.checks || {};
+        marks.checks[cb.dataset.key] = cb.checked;
+        store.write(marks);
+        cb.closest('li').classList.toggle('ok', cb.checked);
+        li.classList.toggle('done', isDone(i));
+        updateProgress();
+      };
+    });
+    body.querySelectorAll('[data-nav]').forEach(b => {
+      b.onclick = () => setStep(i + (b.dataset.nav === 'next' ? 1 : -1));
+    });
+    li.appendChild(body);
+    ol.appendChild(li);
+  });
+}
+
+function isDone(i) {
+  const s = state.steps[i];
+  const checks = s.check || [];
+  if (!checks.length) return false;
+  return checks.every((_, j) => marks.checks?.[`s${i}-${j}`]);
+}
+
+function updateProgress() {
+  if (!state.steps.length) return;
+  const done = state.steps.filter((_, i) => isDone(i)).length;
+  const pct = Math.round((done / state.steps.length) * 100);
+  $('#head-prog-txt').textContent = `${done} / ${state.steps.length}`;
+  $('#head-prog-bar').style.width = pct + '%';
+}
+
+/* ---------------------------------------------------------------- BOM */
+function renderBom() {
+  const wrap = $('#bom');
+  wrap.innerHTML = '';
+  state.build.bom.forEach((sec, si) => {
+    const d = document.createElement('div');
+    d.className = 'bom-sec';
+    const rows = sec.items.map((it, ii) => {
+      const key = `b${si}-${ii}`;
+      const on = !!marks.bom?.[key];
+      return `<tr class="${on ? 'done' : ''}">
+        <td class="c"><input type="checkbox" data-key="${key}" ${on ? 'checked' : ''}></td>
+        <td class="q">${it.qty}×</td>
+        <td class="n">${esc(it.name)}</td>
+        <td class="note">${esc(it.note || '')}</td>
+      </tr>`;
+    }).join('');
+    d.innerHTML = `<h3>${esc(sec.section)}</h3>
+      <table class="bom-table">${rows}</table>`;
+    d.querySelectorAll('input[type=checkbox]').forEach(cb => {
+      cb.onchange = () => {
+        marks.bom = marks.bom || {};
+        marks.bom[cb.dataset.key] = cb.checked;
+        store.write(marks);
+        cb.closest('tr').classList.toggle('done', cb.checked);
+      };
+    });
+    wrap.appendChild(d);
+  });
+}
+
+/* ---------------------------------------------------------------- schemi */
+function renderSchematics() {
+  const wrap = $('#schemi');
+  wrap.innerHTML = '';
+  for (const s of state.build.schematics || []) {
+    const card = document.createElement('div');
+    card.className = 'sch';
+    card.innerHTML = `<div class="thumb"><img src="${BASE}${s.src}" alt="${esc(s.title)}" loading="lazy"></div>
+      <div class="cap"><b>${esc(s.title)}</b><span>${esc(s.note || '')}</span></div>`;
+    card.onclick = () => {
+      const lb = $('#lightbox');
+      $('#lb-img').src = BASE + s.src;
+      lb.showModal();
+    };
+    wrap.appendChild(card);
+  }
+  $('#lb-x').onclick = () => $('#lightbox').close();
+  $('#lightbox').onclick = e => { if (e.target.id === 'lightbox') e.currentTarget.close(); };
+}
+
+/* ---------------------------------------------------------------- print */
+function renderPrint() {
+  const b = state.build;
+  const steps = b.steps.map((s, i) => `<div class="pstep">
+      <b>${i + 1}. ${esc(s.title)}</b>
+      <div>${esc(s.text)}</div>
+      ${s.tip ? `<div><i>${esc(s.tip)}</i></div>` : ''}
+      ${s.check?.length ? `<ul>${s.check.map(c => `<li>☐ ${esc(c)}</li>`).join('')}</ul>` : ''}
+    </div>`).join('');
+  const bom = b.bom.map(sec => `<h2>${esc(sec.section)}</h2>
+      <table>${sec.items.map(it => `<tr><td>${it.qty}×</td><td>${esc(it.name)}</td><td>${esc(it.note || '')}</td></tr>`).join('')}</table>`).join('');
+  $('#print').innerHTML = `<h1>${esc(b.title)} — ${esc(b.rev || '')}</h1>
+    <div class="meta">${esc(b.subtitle || '')} · scheda generata da Buildbook · ${new Date().toLocaleDateString('it-IT')}</div>
+    <h2>Montaggio</h2>${steps}${bom}`;
+}
+
+/* ---------------------------------------------------------------- diag */
+function setDiag(t) { $('#diag-txt').textContent = t; }
+
+function updateDiag() {
+  const info = renderer.info.render;
+  $('#d-fps').textContent = fps;
+  $('#d-draw').textContent = info.calls;
+  $('#d-tris').textContent = (info.triangles / 1000).toFixed(1) + 'k';
+  $('#d-mesh').textContent = state.nodes.filter(n => n.alpha > 0.05).length;
+  const errs = window.__errs || [];
+  $('#d-err').textContent = errs.length;
+  $('#d-log').textContent = errs.slice(-6).join('\n');
+  const d = $('#diag');
+  d.classList.toggle('bad', errs.length > 0);
+  d.classList.toggle('ok', errs.length === 0 && state.ready);
+  d.title = errs.length ? errs[errs.length - 1] : 'Diagnostica runtime';
+  setDiag(`${fps} fps · passo ${state.step + 1}/${state.steps.length}`);
+}
+
+/* ---------------------------------------------------------------- pick */
+const ray = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+let down = null;
+
+function pickAt(ev) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(state.pickables.filter(o => o.visible && o.userData.node?.alpha > 0.5), false)[0];
+  return hit ? hit.object.userData.node : null;
+}
+
+function select(node) {
+  if (state.selected === node) return;
+  if (state.selected) for (const m of state.selected.mats) { m.emissive?.setHex(0x000000); m.emissiveIntensity = 1; }
+  state.selected = node;
+  const card = $('#pick');
+  if (!node) { card.hidden = true; return; }
+  for (const m of node.mats) { m.emissive?.setHex(0x4b3bd6); m.emissiveIntensity = 0.35; }
+  $('#pick-name').textContent = node.name;
+  $('#pick-info').textContent = node.info || '';
+  card.hidden = false;
+}
+
+/* ---------------------------------------------------------------- spacemouse */
+let smState = 'non inizializzato';
+async function initSpacemouse() {
+  if (!window.DrkzSpacemouse) { smState = 'kit assente'; return; }
+  /* l'hub esiste solo dietro il proxy same-origin di nginx (drkz.org).
+     Su GitHub Pages non c'è: si salta senza avviare il polling. */
+  let hub = false;
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 2000);
+    const r = await fetch('/api/spacemouse/status', { cache: 'no-store', signal: ctrl.signal });
+    clearTimeout(t);
+    hub = r.ok;
+  } catch {}
+  if (!hub) {
+    smState = 'host statico';
+    const el = $('#d-sm');
+    if (el) el.textContent = smState;
+    return;
+  }
+  const sm = new window.DrkzSpacemouse({ page: 'buildbook' });
+  sm.onGain(() => smState = 'attivo');
+  sm.onLose(() => smState = 'libero');
+  sm.onFrame(f => {
+    const t = f.t || [0, 0, 0], r = f.r || [0, 0, 0];
+    state.tween = null;
+    const R = 300;
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 1);
+    const k = R * 0.008;
+    controls.target.addScaledVector(right, t[0] * k).addScaledVector(up, -t[1] * k);
+    camera.position.addScaledVector(right, t[0] * k).addScaledVector(up, -t[1] * k);
+    const zoom = 1 + t[2] * 0.02;
+    camera.position.sub(controls.target).multiplyScalar(THREE.MathUtils.clamp(zoom, 0.9, 1.1)).add(controls.target);
+    const sph = new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target));
+    sph.theta -= r[1] * 0.004;
+    sph.phi = THREE.MathUtils.clamp(sph.phi - r[0] * 0.004, 0.08, Math.PI * 0.49);
+    camera.position.copy(controls.target).add(new THREE.Vector3().setFromSpherical(sph));
+    controls.update();
+  });
+  sm.onSteps(s => {
+    if (s.dy) setStep(state.step + (s.dy > 0 ? 1 : -1));
+    if (s.btnSel) flyTo(state.steps[state.step].camera || state.build.view);
+  });
+  smState = 'in attesa';
+  const el = $('#d-sm');
+  if (el) el.textContent = smState;
+}
+
+/* ---------------------------------------------------------------- events */
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+function bindUI() {
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]');
+    if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.tabview').forEach(v => v.classList.toggle('on', v.id === 'tab-' + b.dataset.tab));
+    if (b.dataset.tab === 'montaggio') requestAnimationFrame(resize);
+  });
+
+  $('#btn-next').onclick = () => setStep(state.step + 1);
+  $('#btn-fit').onclick = () => flyTo(state.steps[state.step].camera || state.build.view);
+  $('#btn-xray').onclick = e => {
+    state.xray = !state.xray;
+    e.currentTarget.classList.toggle('on', state.xray);
+  };
+  $('#explode').oninput = e => { state.explode = e.target.value / 100; };
+
+  $('#btn-print').onclick = () => window.print();
+
+  $('#diag').onclick = () => { const p = $('#diag-panel'); p.hidden = !p.hidden; };
+
+  $('#pick-x').onclick = () => select(null);
+
+  canvas.addEventListener('pointerdown', e => {
+    down = { x: e.clientX, y: e.clientY };
+    if (state.tween) { state.tween = null; controls.enabled = true; }
+  }, true);
+  canvas.addEventListener('pointerup', e => {
+    if (!down) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y);
+    down = null;
+    if (moved > 5 || !state.ready) return;
+    select(pickAt(e));
+  });
+
+  window.addEventListener('keydown', e => {
+    if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); setStep(state.step + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); setStep(state.step - 1); }
+    if (e.key === 'x' || e.key === 'X') $('#btn-xray').click();
+    if (e.key === 'e' || e.key === 'E') { const s = $('#explode'); s.value = s.value === '0' ? '100' : '0'; s.dispatchEvent(new Event('input')); }
+  });
+
+  window.addEventListener('hashchange', () => {
+    const i = parseStepFromHash();
+    if (i !== state.step) setStep(i);
+  });
+
+  new ResizeObserver(() => resize()).observe($('#stage'));
+}
+
+/* ---------------------------------------------------------------- go */
+window.__bb = state;
+bindUI();
+resize();
+boot().catch(err => {
+  window.__errs.push(String(err));
+  $('#loading').innerHTML = '<b style="color:#b23b3b">Errore: ' + esc(err.message) + '</b>';
+  console.error(err);
+});

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buildbook — Dial Box SGI</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  window.__errs = [];
+  const showErr = m => {
+    window.__errs.push(m);
+    const el = document.getElementById('boot-err');
+    if (el) { el.hidden = false; el.textContent = m; }
+  };
+  window.addEventListener('error', e => showErr('ERR: ' + e.message + ' @' + String(e.filename || '').split('/').pop() + ':' + e.lineno));
+  window.addEventListener('unhandledrejection', e => showErr('REJ: ' + ((e.reason && e.reason.message) || e.reason)));
+</script>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/"
+} }
+</script>
+<script src="vendor/drkz-spacemouse.js" defer></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-txt"><b>Buildbook</b><small>assemblaggi 3D</small></span>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="montaggio" class="on">Montaggio</button>
+    <button data-tab="distinta">Distinta</button>
+    <button data-tab="schemi">Schemi</button>
+  </nav>
+
+  <div class="head-right">
+    <div class="head-prog" title="Passi completati">
+      <span id="head-prog-txt">0 / 9</span>
+      <i><b id="head-prog-bar"></b></i>
+    </div>
+    <button id="btn-print" class="ghost">Stampa scheda</button>
+  </div>
+</header>
+
+<div class="subhead">
+  <h1 id="h-title">—</h1>
+  <p id="h-blurb"></p>
+  <div class="h-meta"><span id="h-rev"></span><span id="h-source"></span></div>
+</div>
+
+<main>
+  <section id="tab-montaggio" class="tabview on">
+    <aside id="rail">
+      <div class="rail-head">
+        <span class="mono">passo <b id="rail-now">1</b> di <b id="rail-tot">9</b></span>
+        <span class="mono muted" id="rail-tag"></span>
+      </div>
+      <ol id="steps"></ol>
+      <button id="btn-next" class="primary wide">Passo successivo →</button>
+    </aside>
+
+    <div id="stage">
+      <canvas id="view"></canvas>
+      <div id="tools">
+        <button id="btn-xray" title="Rende trasparenti gusci e coperchio">Raggi X</button>
+        <label class="exp">Esploso<input type="range" id="explode" min="0" max="100" value="0"></label>
+        <button id="btn-fit" title="Reinquadra il modello">Inquadra</button>
+      </div>
+      <div id="hud">
+        <span id="hud-step">Passo 1 / 9</span>
+        <span id="hud-parts" class="muted"></span>
+      </div>
+      <div id="pick" hidden>
+        <button id="pick-x" aria-label="Chiudi">×</button>
+        <b id="pick-name"></b>
+        <span id="pick-info"></span>
+      </div>
+      <div id="loading"><span class="spin"></span> Carico i modelli…</div>
+      <div id="boot-err" hidden></div>
+    </div>
+  </section>
+
+  <section id="tab-distinta" class="tabview">
+    <div class="page-head">
+      <h2>Distinta base</h2>
+      <p>Quantità calcolate dal progetto. Le spunte restano su questo browser.</p>
+    </div>
+    <div id="bom"></div>
+  </section>
+
+  <section id="tab-schemi" class="tabview">
+    <div class="page-head">
+      <h2>Schemi e layout</h2>
+      <p>Gli stessi file del repository, letti dal vivo.</p>
+    </div>
+    <div id="schemi"></div>
+  </section>
+</main>
+
+<div id="diag" class="diag" title="Diagnostica runtime">
+  <span id="diag-dot" class="dot"></span>
+  <span id="diag-txt">avvio…</span>
+</div>
+<div id="diag-panel" class="diag-panel" hidden>
+  <div class="diag-row"><span>FPS</span><b id="d-fps">—</b></div>
+  <div class="diag-row"><span>Draw call</span><b id="d-draw">—</b></div>
+  <div class="diag-row"><span>Triangoli</span><b id="d-tris">—</b></div>
+  <div class="diag-row"><span>Mesh visibili</span><b id="d-mesh">—</b></div>
+  <div class="diag-row"><span>SpaceMouse</span><b id="d-sm">—</b></div>
+  <div class="diag-row"><span>Errori</span><b id="d-err">0</b></div>
+  <pre id="d-log"></pre>
+</div>
+
+<div id="print"></div>
+<dialog id="lightbox"><button id="lb-x">×</button><img id="lb-img" alt=""></dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1252 @@
+{
+  "id": "dialbox-sgi",
+  "title": "Dial Box SGI",
+  "subtitle": "8 manopole · 8 LED RGB · ESP32 / Mega 2560",
+  "rev": "rev A",
+  "source": "dialbox-sgi · docs/assembly.md",
+  "blurb": "Emulatore del dial and button box Silicon Graphics: otto encoder KY-040 con pulsante, otto WS2812B, uscita RS-232 9600 8N1 con il protocollo originale.",
+  "view": {
+    "pos": [
+      400,
+      -360,
+      300
+    ],
+    "target": [
+      132,
+      18,
+      34
+    ]
+  },
+  "lid": {
+    "position": [
+      0,
+      -0.776,
+      42.898
+    ],
+    "rx": 195,
+    "pivot": [
+      132,
+      42,
+      53
+    ]
+  },
+  "parts": [
+    {
+      "id": "fit_test",
+      "name": "Provino di tolleranza",
+      "file": "stl/fit_test.stl",
+      "qty": 1,
+      "color": "#cfc7b6",
+      "group": "fit",
+      "from": 1,
+      "to": 1,
+      "position": [
+        306,
+        8,
+        2.5
+      ],
+      "enter": [
+        0,
+        0,
+        40
+      ],
+      "info": "40 × 30 × 5 mm · un foro encoder Ø7,5 e una sede inserto Ø4,2"
+    },
+    {
+      "id": "body_left",
+      "name": "Corpo sinistro",
+      "file": "stl/body_left.stl",
+      "qty": 1,
+      "color": "#dcd5c6",
+      "group": "body_left",
+      "from": 2,
+      "info": "142 × 85 × 62,8 mm · tenone a coda di rondine sul setto"
+    },
+    {
+      "id": "body_right",
+      "name": "Corpo destro",
+      "file": "stl/body_right.stl",
+      "qty": 1,
+      "color": "#d6cfbe",
+      "group": "body_right",
+      "from": 2,
+      "enter": [
+        26,
+        0,
+        0
+      ],
+      "info": "132 × 85 × 62,8 mm · mortasa, baie per PCF8574 e perfboard"
+    },
+    {
+      "id": "lid_left",
+      "name": "Coperchio sinistro",
+      "file": "stl/lid_left.stl",
+      "qty": 1,
+      "color": "#cbc2ac",
+      "group": "lid",
+      "from": 4,
+      "transform": "lid",
+      "enter": [
+        0,
+        0,
+        85
+      ],
+      "info": "pannello inclinato 15° · 4 fori encoder, nervature antirotazione"
+    },
+    {
+      "id": "lid_right",
+      "name": "Coperchio destro",
+      "file": "stl/lid_right.stl",
+      "qty": 1,
+      "color": "#c9c0aa",
+      "group": "lid",
+      "from": 4,
+      "transform": "lid",
+      "enter": [
+        0,
+        0,
+        85
+      ],
+      "info": "132 × 88 × 7 mm · tenoni ciechi di allineamento"
+    },
+    {
+      "id": "knob",
+      "name": "Manopola",
+      "file": "stl/knob.stl",
+      "qty": 8,
+      "color": "#3c4047",
+      "group": "knob",
+      "from": 9,
+      "transform": "lid",
+      "enter": [
+        0,
+        -80,
+        0
+      ],
+      "instances": [
+        [
+          20,
+          41.62,
+          54.67
+        ],
+        [
+          52,
+          41.62,
+          54.67
+        ],
+        [
+          84,
+          41.62,
+          54.67
+        ],
+        [
+          116,
+          41.62,
+          54.67
+        ],
+        [
+          148,
+          41.62,
+          54.67
+        ],
+        [
+          180,
+          41.62,
+          54.67
+        ],
+        [
+          212,
+          41.62,
+          54.67
+        ],
+        [
+          244,
+          41.62,
+          54.67
+        ]
+      ],
+      "info": "Ø28 × 15 mm · albero D da 6 mm, grano M3 sul lato piatto"
+    }
+  ],
+  "hardware": [
+    {
+      "id": "insert",
+      "name": "Inserti termici M3",
+      "spec": "Ø4,2 × 5 mm",
+      "qty": 4,
+      "group": "body",
+      "from": 3,
+      "enter": [
+        0,
+        0,
+        22
+      ],
+      "proxy": {
+        "kind": "insert",
+        "color": "#c9a227"
+      },
+      "instances": [
+        {
+          "p": [
+            66,
+            6.4,
+            39.2
+          ]
+        },
+        {
+          "p": [
+            198,
+            6.4,
+            39.2
+          ]
+        },
+        {
+          "p": [
+            66,
+            78.6,
+            58.5
+          ]
+        },
+        {
+          "p": [
+            198,
+            78.6,
+            58.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "encoder",
+      "name": "Encoder KY-040",
+      "spec": "25 × 20 mm · albero 6 mm D",
+      "qty": 8,
+      "group": "lid",
+      "from": 4,
+      "enter": [
+        0,
+        -60,
+        0
+      ],
+      "proxy": {
+        "kind": "encoder"
+      },
+      "orient": "lid",
+      "instances": [
+        [
+          20,
+          41.62,
+          54.67
+        ],
+        [
+          52,
+          41.62,
+          54.67
+        ],
+        [
+          84,
+          41.62,
+          54.67
+        ],
+        [
+          116,
+          41.62,
+          54.67
+        ],
+        [
+          148,
+          41.62,
+          54.67
+        ],
+        [
+          180,
+          41.62,
+          54.67
+        ],
+        [
+          212,
+          41.62,
+          54.67
+        ],
+        [
+          244,
+          41.62,
+          54.67
+        ]
+      ]
+    },
+    {
+      "id": "led",
+      "name": "WS2812B 5 mm",
+      "spec": "RGB in catena",
+      "qty": 8,
+      "group": "lid",
+      "from": 5,
+      "enter": [
+        0,
+        -60,
+        0
+      ],
+      "proxy": {
+        "kind": "led"
+      },
+      "orient": "lid",
+      "instances": [
+        [
+          20,
+          22.25,
+          49.69
+        ],
+        [
+          52,
+          22.25,
+          49.69
+        ],
+        [
+          84,
+          22.25,
+          49.69
+        ],
+        [
+          116,
+          22.25,
+          49.69
+        ],
+        [
+          148,
+          22.25,
+          49.69
+        ],
+        [
+          180,
+          22.25,
+          49.69
+        ],
+        [
+          212,
+          22.25,
+          49.69
+        ],
+        [
+          244,
+          22.25,
+          49.69
+        ]
+      ]
+    },
+    {
+      "id": "esp32",
+      "name": "ESP32-DevKitC v4",
+      "spec": "38 pin · WROOM-32",
+      "qty": 1,
+      "group": "elec",
+      "from": 6,
+      "enter": [
+        0,
+        0,
+        -40
+      ],
+      "proxy": {
+        "kind": "board",
+        "w": 28,
+        "l": 55,
+        "h": 1.7,
+        "color": "#1c4b36",
+        "usb": true
+      },
+      "instances": [
+        {
+          "p": [
+            34,
+            56,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pcf",
+      "name": "PCF8574",
+      "spec": "modulo 25 × 22 · I²C 0x20",
+      "qty": 1,
+      "group": "elec",
+      "from": 6,
+      "enter": [
+        0,
+        0,
+        -30
+      ],
+      "proxy": {
+        "kind": "board",
+        "w": 25,
+        "l": 22,
+        "h": 1.6,
+        "color": "#1b4d7a"
+      },
+      "instances": [
+        {
+          "p": [
+            70,
+            52,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "max3232",
+      "name": "Perfboard MAX3232",
+      "spec": "50 × 35 mm",
+      "qty": 1,
+      "group": "elec",
+      "from": 6,
+      "enter": [
+        0,
+        0,
+        -30
+      ],
+      "proxy": {
+        "kind": "board",
+        "w": 50,
+        "l": 35,
+        "h": 1.6,
+        "color": "#7a6a2f"
+      },
+      "instances": [
+        {
+          "p": [
+            167,
+            50,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de9",
+      "name": "DE-9 femmina da pannello",
+      "spec": "flangia 30,8 × 12,5",
+      "qty": 1,
+      "group": "elec",
+      "from": 6,
+      "enter": [
+        0,
+        0,
+        -30
+      ],
+      "proxy": {
+        "kind": "de9"
+      },
+      "instances": [
+        {
+          "p": [
+            100,
+            83.5,
+            31
+          ],
+          "axis": [
+            0,
+            -1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feet",
+      "name": "Piedini in gomma",
+      "spec": "Ø10 adesivi",
+      "qty": 4,
+      "group": "body",
+      "from": 2,
+      "enter": [
+        0,
+        0,
+        -25
+      ],
+      "proxy": {
+        "kind": "foot"
+      },
+      "instances": [
+        {
+          "p": [
+            40,
+            20,
+            -1.5
+          ]
+        },
+        {
+          "p": [
+            224,
+            20,
+            -1.5
+          ]
+        },
+        {
+          "p": [
+            40,
+            65,
+            -1.5
+          ]
+        },
+        {
+          "p": [
+            224,
+            65,
+            -1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "screw",
+      "name": "Viti M3 × 12 svasate",
+      "spec": "testa svasata, croce",
+      "qty": 4,
+      "group": "lid",
+      "from": 8,
+      "enter": [
+        0,
+        0,
+        28
+      ],
+      "proxy": {
+        "kind": "screw",
+        "r": 1.5,
+        "h": 12,
+        "head": 3.3
+      },
+      "instances": [
+        {
+          "p": [
+            66,
+            7.17,
+            38.81
+          ],
+          "axis": [
+            0,
+            -0.2588,
+            0.9659
+          ]
+        },
+        {
+          "p": [
+            198,
+            7.17,
+            38.81
+          ],
+          "axis": [
+            0,
+            -0.2588,
+            0.9659
+          ]
+        },
+        {
+          "p": [
+            66,
+            79.72,
+            58.16
+          ],
+          "axis": [
+            0,
+            -0.2588,
+            0.9659
+          ]
+        },
+        {
+          "p": [
+            198,
+            79.72,
+            58.16
+          ],
+          "axis": [
+            0,
+            -0.2588,
+            0.9659
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grub",
+      "name": "Grani M3 × 4–5",
+      "spec": "serraggio manopole",
+      "qty": 8,
+      "group": "knob",
+      "from": 9,
+      "enter": [
+        18,
+        0,
+        0
+      ],
+      "proxy": {
+        "kind": "grub"
+      },
+      "instances": [
+        [
+          34.5,
+          41.62,
+          54.67
+        ],
+        [
+          66.5,
+          41.62,
+          54.67
+        ],
+        [
+          98.5,
+          41.62,
+          54.67
+        ],
+        [
+          130.5,
+          41.62,
+          54.67
+        ],
+        [
+          162.5,
+          41.62,
+          54.67
+        ],
+        [
+          194.5,
+          41.62,
+          54.67
+        ],
+        [
+          226.5,
+          41.62,
+          54.67
+        ],
+        [
+          258.5,
+          41.62,
+          54.67
+        ]
+      ],
+      "instancesAxis": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "harness",
+      "name": "Fasci encoder",
+      "spec": "5 fili · 3V3, GND, A, B, SW",
+      "qty": 8,
+      "group": "elec",
+      "from": 7,
+      "enter": [
+        0,
+        0,
+        -15
+      ],
+      "proxy": {
+        "kind": "wire"
+      },
+      "links": [
+        [
+          [
+            20,
+            41,
+            40
+          ],
+          [
+            20,
+            26,
+            24
+          ],
+          [
+            36,
+            52,
+            11
+          ]
+        ],
+        [
+          [
+            52,
+            41,
+            40
+          ],
+          [
+            52,
+            26,
+            24
+          ],
+          [
+            42,
+            56,
+            11
+          ]
+        ],
+        [
+          [
+            84,
+            41,
+            40
+          ],
+          [
+            84,
+            26,
+            24
+          ],
+          [
+            50,
+            52,
+            11
+          ]
+        ],
+        [
+          [
+            116,
+            41,
+            40
+          ],
+          [
+            116,
+            26,
+            24
+          ],
+          [
+            58,
+            56,
+            11
+          ]
+        ],
+        [
+          [
+            148,
+            41,
+            40
+          ],
+          [
+            148,
+            26,
+            24
+          ],
+          [
+            66,
+            52,
+            11
+          ]
+        ],
+        [
+          [
+            180,
+            41,
+            40
+          ],
+          [
+            180,
+            26,
+            24
+          ],
+          [
+            74,
+            56,
+            11
+          ]
+        ],
+        [
+          [
+            212,
+            41,
+            40
+          ],
+          [
+            212,
+            26,
+            24
+          ],
+          [
+            82,
+            52,
+            11
+          ]
+        ],
+        [
+          [
+            244,
+            41,
+            40
+          ],
+          [
+            244,
+            26,
+            24
+          ],
+          [
+            90,
+            56,
+            11
+          ]
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "n": 1,
+      "title": "Provino di tolleranza",
+      "tag": "verifica",
+      "text": "Stampa fit_test.stl (circa 10 minuti) prima di impegnare 20 ore di stampa. Verifica le due tolleranze che decidono se il guscio si chiude: il foro encoder da Ø7,5 e la sede inserto da Ø4,2.",
+      "tip": "Se il bushing M7 non entra, allarga con punta da 7,6 mm. Se l'inserto balla, riduci la sede di 0,1 mm nel sorgente parametrico.",
+      "check": [
+        "Bushing M7 entra nel foro Ø7,5 senza forzare",
+        "Inserto M3 entra nella sede Ø4,2 a filo con la superficie"
+      ],
+      "camera": {
+        "pos": [
+          388,
+          -84,
+          74
+        ],
+        "target": [
+          306,
+          9,
+          5
+        ]
+      }
+    },
+    {
+      "n": 2,
+      "title": "Giunzione del corpo",
+      "tag": "meccanica",
+      "text": "Le due metà del corpo si uniscono con un tenone a coda di rondine: colla sulle facce di taglio, tenone della sinistra nella mortasa della destra, bordo inferiore allineato. Il passaggio cavi al centro del setto resta aperto.",
+      "tip": "Non riempire di colla il passaggio cavi: servirà per far passare i fasci dal coperchio al corpo.",
+      "check": [
+        "Bordo inferiore a filo per tutta la lunghezza",
+        "Passaggio cavi centrale libero"
+      ],
+      "offsets": {
+        "body_right": [
+          26,
+          0,
+          0
+        ]
+      },
+      "camera": {
+        "pos": [
+          390,
+          -330,
+          250
+        ],
+        "target": [
+          132,
+          22,
+          36
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "title": "Inserti termici",
+      "tag": "meccanica",
+      "text": "4 inserti M3 nei boss interni, 2 per metà. Saldatore a 200 °C con punta larga, pressione verticale: l'inserto deve affondare a filo, senza sporgere né sopra né sotto.",
+      "tip": "Appoggia il corpo sul fianco e premi dall'interno: la vite poi tira l'inserto contro la parete invece di estrarlo.",
+      "check": [
+        "4 inserti a filo con la sommità del boss",
+        "Nessun inserto sporge sul lato esterno"
+      ],
+      "camera": {
+        "pos": [
+          330,
+          -300,
+          300
+        ],
+        "target": [
+          132,
+          28,
+          42
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "title": "Encoder sul coperchio",
+      "tag": "coperchio",
+      "text": "8 KY-040 sul coperchio: bushing dal lato esterno, dado dal lato interno, PCB tra le nervature antirotazione. Unisci le due metà del lid sui due tenoni ciechi.",
+      "tip": "Verifica i nomi dei pin sul modulo: l'ordine fisico cambia tra produttori. CLK = A, DT = B, SW = pulsante.",
+      "check": [
+        "8 encoder centrati nei fori, dado serrato",
+        "Le due metà del lid sono allineate e i tenoni in sede"
+      ],
+      "offsets": {
+        "lid": [
+          0,
+          0,
+          85
+        ]
+      },
+      "camera": {
+        "pos": [
+          370,
+          -380,
+          360
+        ],
+        "target": [
+          132,
+          10,
+          95
+        ]
+      },
+      "rot": {
+        "lid": 180
+      }
+    },
+    {
+      "n": 5,
+      "title": "LED WS2812B",
+      "tag": "coperchio",
+      "text": "8 LED nei fori Ø5,2, davanti alle manopole. Catena 5V → GND → DIN/DOUT in ordine; sull'ESP32 il 74AHCT125 tra GPIO12 e il primo DIN.",
+      "tip": "I 3,3 V del GPIO non sono affidabili per un WS2812 a 5 V: senza level shifter i colori diventano casuali.",
+      "check": [
+        "LED in ordine 1→8, DIN verso DOUT",
+        "74AHCT125 alimentato a 5 V, 1OE a GND"
+      ],
+      "offsets": {
+        "lid": [
+          0,
+          0,
+          85
+        ]
+      },
+      "camera": {
+        "pos": [
+          340,
+          -360,
+          340
+        ],
+        "target": [
+          132,
+          18,
+          98
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "title": "Elettronica interna",
+      "tag": "elettronica",
+      "text": "PCF8574 nella baia sinistra, MAX3232 sulla perfboard nella baia destra, DevKitC nella culla con USB verso il foro posteriore. DE-9 femmina dal lato interno del pannello.",
+      "tip": "La flangia del DE-9 va contro la parete: taglio 17 × 9,8 mm, fori a ±12,7 mm dal centro.",
+      "check": [
+        "DevKitC bloccata dalla fascetta, USB allineata al foro",
+        "DE-9 avvitato, flangia a contatto con la parete"
+      ],
+      "offsets": {
+        "lid": [
+          0,
+          0,
+          85
+        ]
+      },
+      "camera": {
+        "pos": [
+          300,
+          -250,
+          300
+        ],
+        "target": [
+          132,
+          45,
+          30
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "title": "Cablaggio",
+      "tag": "elettronica",
+      "text": "8 fasci da 5 fili (3V3, GND, A, B, SW) dagli encoder al PCF8574 e all'ESP32. Prima di chiudere esegui T1 (encoder) e T2 (RS-232) con il monitor USB.",
+      "tip": "Cavo DE-9 diritto, non null-modem. Etichettalo: è l'errore che costa più tempo.",
+      "check": [
+        "T1: +4 raw e +1 detent per scatto, orario = incremento",
+        "T2: report dial 0 ogni 100 ms, ±5 V su TD-GND"
+      ],
+      "offsets": {
+        "lid": [
+          0,
+          0,
+          85
+        ]
+      },
+      "camera": {
+        "pos": [
+          280,
+          -220,
+          290
+        ],
+        "target": [
+          132,
+          42,
+          30
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "title": "Chiusura",
+      "tag": "meccanica",
+      "text": "Appoggia il coperchio sul bordo inclinato e avvita le 4 viti M3 × 12 a testa svasata. Stringi a croce, senza coppia: sono inserti in plastica.",
+      "tip": "Se il coperchio non appoggia, controlla che nessun fascio passi sul bordo.",
+      "check": [
+        "4 viti a filo nella svasatura",
+        "Coperchio a contatto su tutto il perimetro"
+      ],
+      "offsets": {
+        "lid": [
+          0,
+          0,
+          0
+        ]
+      },
+      "camera": {
+        "pos": [
+          390,
+          -340,
+          300
+        ],
+        "target": [
+          132,
+          20,
+          45
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "title": "Manopole e collaudo",
+      "tag": "finale",
+      "text": "8 manopole sull'albero D da 6 mm, grano M3 × 4–5 sul lato piatto. Infine i 4 piedini in gomma e il collaudo completo T3–T5.",
+      "tip": "Serra il grano sul lato piatto dell'albero, non sulla rotondità: altrimenti la manopola slitta.",
+      "check": [
+        "Manopole senza gioco assiale",
+        "Indice a ore 12 con il dial a metà corsa"
+      ],
+      "camera": {
+        "pos": [
+          400,
+          -380,
+          300
+        ],
+        "target": [
+          132,
+          18,
+          34
+        ]
+      }
+    }
+  ],
+  "bom": [
+    {
+      "section": "Parti stampate",
+      "items": [
+        {
+          "qty": 1,
+          "name": "body_left.stl",
+          "note": "corpo sinistro · PETG"
+        },
+        {
+          "qty": 1,
+          "name": "body_right.stl",
+          "note": "corpo destro · PETG"
+        },
+        {
+          "qty": 1,
+          "name": "lid_left.stl",
+          "note": "coperchio sinistro · PETG"
+        },
+        {
+          "qty": 1,
+          "name": "lid_right.stl",
+          "note": "coperchio destro · PETG"
+        },
+        {
+          "qty": 8,
+          "name": "knob.stl",
+          "note": "manopole · PETG, 30% infill"
+        },
+        {
+          "qty": 1,
+          "name": "fit_test.stl",
+          "note": "provino, da stampare per primo"
+        }
+      ]
+    },
+    {
+      "section": "Minuteria",
+      "items": [
+        {
+          "qty": 4,
+          "name": "Inserto termico M3 × 5",
+          "note": "Ø4,2 · nei 4 boss"
+        },
+        {
+          "qty": 4,
+          "name": "Vite M3 × 12 svasata",
+          "note": "chiusura coperchio"
+        },
+        {
+          "qty": 8,
+          "name": "Grano M3 × 4–5",
+          "note": "serraggio manopole"
+        },
+        {
+          "qty": 4,
+          "name": "Piedino in gomma Ø10",
+          "note": "adesivo"
+        },
+        {
+          "qty": 1,
+          "name": "Colla CA o epossidica",
+          "note": "giunzione corpo e lid"
+        },
+        {
+          "qty": 1,
+          "name": "Fascetta 100 mm",
+          "note": "opzionale, fissa la DevKitC"
+        }
+      ]
+    },
+    {
+      "section": "Elettronica",
+      "items": [
+        {
+          "qty": 8,
+          "name": "KY-040 encoder",
+          "note": "pulsante integrato, pull-up onboard"
+        },
+        {
+          "qty": 1,
+          "name": "ESP32-DevKitC v4",
+          "note": "WROOM-32, 38 pin · no WROVER"
+        },
+        {
+          "qty": 1,
+          "name": "MAX3232CPE",
+          "note": "DIP-16, 3,3 V"
+        },
+        {
+          "qty": 1,
+          "name": "DE-9 femmina da pannello",
+          "note": "DCE, flangia 30,8 × 12,5"
+        },
+        {
+          "qty": 1,
+          "name": "PCF8574 modulo",
+          "note": "I²C 0x20 · solo ESP32"
+        },
+        {
+          "qty": 1,
+          "name": "Perfboard 50 × 35",
+          "note": "MAX3232 e passivi"
+        },
+        {
+          "qty": 8,
+          "name": "WS2812B 5 mm",
+          "note": "through-hole, catena"
+        },
+        {
+          "qty": 1,
+          "name": "74AHCT125",
+          "note": "level shifter 3,3 → 5 V · solo ESP32"
+        },
+        {
+          "qty": 6,
+          "name": "100 nF ceramico",
+          "note": "charge-pump e decoupling"
+        },
+        {
+          "qty": 2,
+          "name": "4,7 kΩ",
+          "note": "pull-up I²C"
+        },
+        {
+          "qty": 1,
+          "name": "100 Ω",
+          "note": "serie T1OUT"
+        },
+        {
+          "qty": 1,
+          "name": "330 Ω",
+          "note": "serie dati WS2812"
+        },
+        {
+          "qty": 2,
+          "name": "1 kΩ",
+          "note": "serie CTS / DCD"
+        },
+        {
+          "qty": 1,
+          "name": "10 µF elettrolitico",
+          "note": "bulk 3V3"
+        },
+        {
+          "qty": 1,
+          "name": "470 µF elettrolitico",
+          "note": "bulk 5 V vicino al primo LED"
+        }
+      ]
+    },
+    {
+      "section": "Cavi e alimentazione",
+      "items": [
+        {
+          "qty": 1,
+          "name": "Alimentatore USB 5 V / 1 A",
+          "note": "oppure USB del PC solo per banco"
+        },
+        {
+          "qty": 1,
+          "name": "Cavo DE-9 M-M diritto",
+          "note": "NON null-modem"
+        },
+        {
+          "qty": 1,
+          "name": "Adattatore DE-9 F → Mini-DIN-8",
+          "note": "solo Indy / Indigo2"
+        },
+        {
+          "qty": 1,
+          "name": "Filo 24 AWG · 5 colori",
+          "note": "8 fasci da ~20 cm"
+        }
+      ]
+    }
+  ],
+  "schematics": [
+    {
+      "title": "Schema elettrico",
+      "src": "docs/schematic.svg",
+      "note": "rev A · pin map e livelli RS-232"
+    },
+    {
+      "title": "Architettura",
+      "src": "docs/architettura.svg",
+      "note": "ESP32 / Mega 2560 · blocchi e alimentazione"
+    },
+    {
+      "title": "Catena LED",
+      "src": "docs/led_chain.svg",
+      "note": "DIN → DOUT, 74AHCT125 sul primo LED"
+    },
+    {
+      "title": "Esploso CAD",
+      "src": "renders/exploded.png",
+      "note": "dal sorgente parametrico"
+    },
+    {
+      "title": "Assieme",
+      "src": "renders/assembled.png",
+      "note": "render del CAD"
+    }
+  ],
+  "cover": "renders/assembled.png",
+  "tags": [
+    "3D",
+    "elettronica",
+    "SGI"
+  ]
+}
