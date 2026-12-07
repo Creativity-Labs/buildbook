@@ -2,10 +2,10 @@
 
 This project has two repositories:
 
-- **Creativity-Labs/SGIDialBoXX** (this repo): firmware, parametric CAD
-  (`enclosure/vertical/build_vertical.py`), STLs (`enclosure/stl/`),
-  `hardware/BOM.csv`, schematics (`hardware/*.svg`), long-form docs
-  (`docs/assembly.md`).
+- **Creativity-Labs/SGIDialBoXX** (this repo): firmware, CAD source
+  (`enclosure/3mf/SGI-DialBox-10mm-aperture-laterali.3mf`), STLs
+  (`enclosure/stl/`), `hardware/BOM.csv`, schematics (`hardware/*.svg`),
+  long-form docs (`docs/assembly.md`).
 - **Creativity-Labs/buildbook**: static assembly planner. The dial box project
   lives in `builds/dialbox-sgi/build.json` and is published at
   <https://creativity-labs.github.io/buildbook/>.
@@ -23,13 +23,12 @@ dimensions, wiring, part quantities or assembly order.
 1. Copy changed STLs into `stl/` with the same filenames.
 2. `parts[]`: one entry per printed part family (file, qty, color, group, from,
    info). Repeated parts use `instances[]`.
-3. Placement: printed parts are already in **assembly coordinates**. The current
-   design is the vertical 2×4 panel: there are no lid STLs. Knobs are local
-   geometry plus `instances[]` at the eight panel positions. The `lid` block
-   (`position`, `rx: -90`, `pivot`) is only the panel-normal group transform
-   used by the `encoder` and `led` proxies (`orient: "lid"`); it does not
-   transform printed parts. If the panel normal or any position changes,
-   recompute every instance from the CAD — do not eyeball it.
+3. Placement: printed parts are already in **assembly coordinates** (shell
+   0…33, cap −2.4…0, knob parts 0…17 placed at z = 23.4). The design is the flat
+   2×4 shell: there are no lid STLs. The `lid` block (`rx: 180`) is only used to
+   flip the `led` proxy dome upward (`orient: "lid"`); it does not transform
+   printed parts. If a position changes, recompute every instance from the
+   3MF — do not eyeball it.
 4. `hardware[]`: proxies (`insert`, `screw`, `grub`, `led`, `encoder`, `board`,
    `de9`, `foot`, `wire`) with qty, from, enter, instances `{p, axis}`.
 5. `steps[]`: title, text, tip, check[], offsets, rot, camera. Text describes what

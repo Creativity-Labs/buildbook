@@ -1,20 +1,20 @@
 {
   "id": "dialbox-sgi",
   "title": "SGI Dial Box",
-  "subtitle": "8 knobs · vertical 2×4 · 8 RGB LEDs · PEC11R",
-  "rev": "rev C",
-  "source": "SGIDialBoXX · enclosure/vertical · docs/assembly.md",
-  "blurb": "Silicon Graphics dial and button box emulator: eight encoders with push button, eight WS2812B LEDs under the lenses, RS-232 9600 8N1. Vertical 2×4 layout matching the reference photo.",
+  "subtitle": "8 knobs · recessed 2×4 · 8 RGB LEDs · PEC11R",
+  "rev": "rev D",
+  "source": "SGIDialBoXX · enclosure/3mf · docs/assembly.md",
+  "blurb": "Silicon Graphics dial and button box: eight PEC11R encoders with push, eight WS2812B LEDs, RS-232 9600 8N1. Recessed 2×4 knob field in a 108 × 180 × 33 mm shell; TPU grip rings over translucent PETG light guides.",
   "view": {
     "pos": [
-      420,
-      -430,
-      330
+      260,
+      -300,
+      240
     ],
     "target": [
-      91,
       0,
-      160
+      0,
+      18
     ]
   },
   "lid": {
@@ -23,505 +23,364 @@
       0,
       0
     ],
-    "rx": -90,
+    "rx": 180,
     "pivot": [
-      91,
       0,
-      150
+      0,
+      0
     ]
   },
   "downloads": [
     {
       "label": "All STLs (ZIP)",
       "href": "dialbox-sgi-stl.zip",
-      "note": "8 files, assembly coordinates"
+      "note": "4 STLs in assembly coordinates + README"
     }
   ],
   "parts": [
     {
-      "id": "fit_test",
-      "name": "Tolerance coupon",
-      "file": "stl/fit_test.stl",
+      "id": "shell",
+      "name": "Shell",
+      "file": "stl/shell.stl",
       "qty": 1,
-      "color": "#cfc7b6",
-      "group": "fit",
+      "color": "#d6d6d6",
+      "group": "case",
       "from": 1,
-      "position": [
-        210,
-        0,
-        0
-      ],
-      "info": "40 × 30 × 5 mm · encoder hole Ø7.5 and M3 insert pocket"
+      "info": "108 × 180 × 33 mm · 8 encoder tubes, recessed knob pocket, 10 mm side apertures"
     },
     {
-      "id": "panel_upper",
-      "name": "Upper panel",
-      "file": "stl/panel_upper.stl",
+      "id": "cap",
+      "name": "Lower cap",
+      "file": "stl/cap.stl",
       "qty": 1,
-      "color": "#dedede",
-      "group": "panel",
-      "from": 2,
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "info": "182 × 119 × 4 mm · 4 encoder holes, 4 LED pockets, 2 screws",
-      "explode": [
-        0,
-        -70,
-        0
-      ]
-    },
-    {
-      "id": "panel_lower",
-      "name": "Lower panel",
-      "file": "stl/panel_lower.stl",
-      "qty": 1,
-      "color": "#d7d7d7",
-      "group": "panel",
-      "from": 2,
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "info": "182 × 186 × 4 mm · 4 encoder holes, 4 LED pockets, 2 screws",
-      "explode": [
-        0,
-        -70,
-        0
-      ]
-    },
-    {
-      "id": "case_upper",
-      "name": "Upper case",
-      "file": "stl/case_upper.stl",
-      "qty": 1,
-      "color": "#cfcfcf",
+      "color": "#c7c7c7",
       "group": "case",
-      "from": 2,
-      "position": [
+      "from": 6,
+      "enter": [
         0,
         0,
-        0
+        -40
       ],
-      "info": "182 × 110 × 119 mm · open front shell",
-      "explode": [
-        0,
-        0,
-        70
-      ]
+      "info": "108 × 180 × 4.8 mm · closes the four corner bosses"
     },
     {
-      "id": "case_lower",
-      "name": "Lower case",
-      "file": "stl/case_lower.stl",
-      "qty": 1,
-      "color": "#c8c8c8",
-      "group": "case",
-      "from": 2,
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "info": "182 × 110 × 186 mm · DE-9, USB, vents",
-      "explode": [
-        0,
-        0,
-        -45
-      ]
-    },
-    {
-      "id": "stand",
-      "name": "Stand",
-      "file": "stl/stand.stl",
-      "qty": 1,
-      "color": "#bdbdbd",
-      "group": "stand",
-      "from": 2,
-      "position": [
-        0,
-        0,
-        0
-      ],
-      "info": "182 × 150 × 8 mm · locating base",
-      "explode": [
-        0,
-        0,
-        -85
-      ]
-    },
-    {
-      "id": "knob_petg",
-      "name": "PETG knob body",
-      "file": "stl/knob_petg.stl",
+      "id": "knob_boss",
+      "name": "PETG light guide",
+      "file": "stl/knob_boss.stl",
       "qty": 8,
-      "color": "#dfeef5",
+      "color": "#dff1fb",
       "group": "knob",
-      "from": 9,
+      "from": 7,
       "instances": [
         [
-          40.0,
-          -1.5,
-          270.0
+          -30.0,
+          -64.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          270.0
+          30.0,
+          -64.5,
+          23.4
         ],
         [
-          40.0,
-          -1.5,
-          214.0
+          -30.0,
+          -21.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          214.0
+          30.0,
+          -21.5,
+          23.4
         ],
         [
-          40.0,
-          -1.5,
-          158.0
+          -30.0,
+          21.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          158.0
+          30.0,
+          21.5,
+          23.4
         ],
         [
-          40.0,
-          -1.5,
-          102.0
+          -30.0,
+          64.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          102.0
+          30.0,
+          64.5,
+          23.4
         ]
       ],
-      "info": "Ø44 body + Ø30 lens · translucent PETG · M3 grub screw",
-      "explode": [
+      "enter": [
         0,
-        -140,
-        0
-      ]
+        0,
+        60
+      ],
+      "info": "Ø20 × 7 mm · translucent PETG · lower hub, bore Ø8"
     },
     {
-      "id": "knob_tpu",
-      "name": "TPU knob ring",
-      "file": "stl/knob_tpu.stl",
+      "id": "knob_grip",
+      "name": "TPU grip ring",
+      "file": "stl/knob_grip.stl",
       "qty": 8,
-      "color": "#30343a",
+      "color": "#2f2f2f",
       "group": "knob",
-      "from": 9,
+      "from": 7,
       "instances": [
         [
-          40.0,
-          -1.5,
-          270.0
+          -30.0,
+          -64.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          270.0
+          30.0,
+          -64.5,
+          23.4
         ],
         [
-          40.0,
-          -1.5,
-          214.0
+          -30.0,
+          -21.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          214.0
+          30.0,
+          -21.5,
+          23.4
         ],
         [
-          40.0,
-          -1.5,
-          158.0
+          -30.0,
+          21.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          158.0
+          30.0,
+          21.5,
+          23.4
         ],
         [
-          40.0,
-          -1.5,
-          102.0
+          -30.0,
+          64.5,
+          23.4
         ],
         [
-          144.0,
-          -1.5,
-          102.0
+          30.0,
+          64.5,
+          23.4
         ]
       ],
-      "info": "Ø50 / 30 × 12 mm · TPU 95A · grip ring",
-      "explode": [
+      "enter": [
         0,
-        -140,
-        0
-      ]
+        0,
+        60
+      ],
+      "info": "Ø40 × 10 mm · TPU 95A · serrated touch surface"
     }
   ],
   "hardware": [
-    {
-      "id": "insert",
-      "name": "M3 heat-set inserts",
-      "spec": "Ø4.2 × 5 mm",
-      "qty": 4,
-      "group": "panel",
-      "from": 3,
-      "proxy": {
-        "kind": "insert"
-      },
-      "instances": [
-        {
-          "p": [
-            12,
-            8,
-            12
-          ]
-        },
-        {
-          "p": [
-            170.0,
-            8,
-            12
-          ]
-        },
-        {
-          "p": [
-            12,
-            8,
-            293.0
-          ]
-        },
-        {
-          "p": [
-            170.0,
-            8,
-            293.0
-          ]
-        }
-      ],
-      "explode": [
-        0,
-        -60,
-        0
-      ]
-    },
     {
       "id": "encoder",
       "name": "PEC11R encoder",
       "spec": "24 detent · push · M7 × 0.5",
       "qty": 8,
-      "group": "panel",
-      "from": 4,
-      "orient": "lid",
+      "group": "enc",
+      "from": 3,
       "proxy": {
         "kind": "encoder"
       },
       "instances": [
         {
           "p": [
-            40.0,
-            4.0,
-            270.0
+            -30.0,
+            -64.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            144.0,
-            4.0,
-            270.0
+            30.0,
+            -64.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            40.0,
-            4.0,
-            214.0
+            -30.0,
+            -21.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            144.0,
-            4.0,
-            214.0
+            30.0,
+            -21.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            40.0,
-            4.0,
-            158.0
+            -30.0,
+            21.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            144.0,
-            4.0,
-            158.0
+            30.0,
+            21.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            40.0,
-            4.0,
-            102.0
+            -30.0,
+            64.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         },
         {
           "p": [
-            144.0,
-            4.0,
-            102.0
+            30.0,
+            64.5,
+            2.4
+          ],
+          "axis": [
+            0,
+            0,
+            1
           ]
         }
-      ],
-      "explode": [
-        0,
-        -60,
-        0
       ]
     },
     {
       "id": "led",
       "name": "WS2812B LED",
-      "spec": "5 mm · chain",
+      "spec": "5 mm · chain · 5 V",
       "qty": 8,
-      "group": "panel",
-      "from": 5,
-      "orient": "lid",
+      "group": "led",
+      "from": 4,
       "proxy": {
         "kind": "led"
       },
       "instances": [
         {
           "p": [
-            40.0,
-            -0.6,
-            261.5
+            -30.0,
+            -48.0,
+            3.2
           ]
         },
         {
           "p": [
-            144.0,
-            -0.6,
-            261.5
+            30.0,
+            -48.0,
+            3.2
           ]
         },
         {
           "p": [
-            40.0,
-            -0.6,
-            205.5
+            -30.0,
+            -5.0,
+            3.2
           ]
         },
         {
           "p": [
-            144.0,
-            -0.6,
-            205.5
+            30.0,
+            -5.0,
+            3.2
           ]
         },
         {
           "p": [
-            40.0,
-            -0.6,
-            149.5
+            -30.0,
+            38.0,
+            3.2
           ]
         },
         {
           "p": [
-            144.0,
-            -0.6,
-            149.5
+            30.0,
+            38.0,
+            3.2
           ]
         },
         {
           "p": [
-            40.0,
-            -0.6,
-            93.5
+            -30.0,
+            81.0,
+            3.2
           ]
         },
         {
           "p": [
-            144.0,
-            -0.6,
-            93.5
+            30.0,
+            81.0,
+            3.2
           ]
         }
       ],
-      "explode": [
-        0,
-        -110,
-        0
-      ]
+      "orient": "lid"
     },
     {
       "id": "esp32",
-      "name": "ESP32-DevKitC",
-      "spec": "28 × 54 mm",
+      "name": "ESP32-WROOM module",
+      "spec": "18 × 25 mm · bare module",
       "qty": 1,
-      "group": "case",
-      "from": 6,
+      "group": "elec",
+      "from": 5,
       "proxy": {
         "kind": "board",
-        "w": 28,
-        "l": 54,
-        "h": 1.6,
+        "w": 18,
+        "l": 25,
+        "h": 3.2,
         "color": "#1b5c8f",
-        "usb": true
+        "usb": false
       },
       "instances": [
         {
           "p": [
-            40,
-            82,
-            3
+            0,
+            55,
+            7
           ]
         }
-      ],
-      "explode": [
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "id": "max3232",
-      "name": "MAX3232 / perfboard",
-      "spec": "50 × 35 mm",
-      "qty": 1,
-      "group": "case",
-      "from": 6,
-      "proxy": {
-        "kind": "board",
-        "w": 50,
-        "l": 35,
-        "h": 1.6,
-        "color": "#2e7d4f"
-      },
-      "instances": [
-        {
-          "p": [
-            150,
-            92,
-            3
-          ]
-        }
-      ],
-      "explode": [
-        0,
-        0,
-        0
       ]
     },
     {
@@ -529,8 +388,8 @@
       "name": "PCF8574",
       "spec": "30 × 22 mm",
       "qty": 1,
-      "group": "case",
-      "from": 6,
+      "group": "elec",
+      "from": 5,
       "proxy": {
         "kind": "board",
         "w": 30,
@@ -541,398 +400,383 @@
       "instances": [
         {
           "p": [
-            70,
-            92,
-            3
+            0,
+            10,
+            7
           ]
         }
-      ],
-      "explode": [
-        0,
-        0,
-        0
+      ]
+    },
+    {
+      "id": "max3232",
+      "name": "MAX3232 board",
+      "spec": "50 × 35 mm",
+      "qty": 1,
+      "group": "elec",
+      "from": 5,
+      "proxy": {
+        "kind": "board",
+        "w": 50,
+        "l": 35,
+        "h": 1.6,
+        "color": "#2e7d4f"
+      },
+      "instances": [
+        {
+          "p": [
+            0,
+            -45,
+            7
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cable",
+      "name": "RS-232 cable",
+      "spec": "4 wires · side aperture",
+      "qty": 1,
+      "group": "elec",
+      "from": 5,
+      "proxy": {
+        "kind": "wire"
+      },
+      "links": [
+        [
+          [
+            0,
+            -62,
+            7
+          ],
+          [
+            40,
+            -62,
+            6
+          ],
+          [
+            51,
+            -43,
+            6
+          ],
+          [
+            62,
+            -43,
+            6
+          ]
+        ]
       ]
     },
     {
       "id": "de9",
-      "name": "DE-9 female",
-      "spec": "DCE · EIA-232",
+      "name": "DE-9 adapter",
+      "spec": "DCE · external",
       "qty": 1,
-      "group": "case",
-      "from": 7,
+      "group": "elec",
+      "from": 5,
       "proxy": {
         "kind": "de9"
       },
       "instances": [
         {
           "p": [
-            100,
-            114,
-            45
+            78,
+            -43,
+            6
           ],
           "axis": [
-            0,
             1,
+            0,
             0
           ]
         }
-      ],
-      "explode": [
-        0,
-        50,
-        0
       ]
     },
     {
       "id": "screw",
-      "name": "M3 × 12 screws",
-      "spec": "countersunk",
+      "name": "M3 × 10 screw",
+      "spec": "pan head · self-tapping",
       "qty": 4,
-      "group": "panel",
-      "from": 8,
+      "group": "case",
+      "from": 6,
       "proxy": {
         "kind": "screw",
         "r": 1.5,
-        "h": 12,
+        "h": 10,
         "head": 3.3
       },
       "instances": [
         {
           "p": [
-            12,
-            2,
-            12
+            -44.0,
+            -82.0,
+            2.8
           ],
           "axis": [
             0,
-            -1,
-            0
+            0,
+            -1
           ]
         },
         {
           "p": [
-            170.0,
-            2,
-            12
+            44.0,
+            -82.0,
+            2.8
           ],
           "axis": [
             0,
-            -1,
-            0
+            0,
+            -1
           ]
         },
         {
           "p": [
-            12,
-            2,
-            293.0
+            -44.0,
+            82.0,
+            2.8
           ],
           "axis": [
             0,
-            -1,
-            0
+            0,
+            -1
           ]
         },
         {
           "p": [
-            170.0,
-            2,
-            293.0
+            44.0,
+            82.0,
+            2.8
           ],
           "axis": [
             0,
-            -1,
-            0
+            0,
+            -1
           ]
         }
       ],
-      "explode": [
-        0,
-        -75,
-        0
-      ]
-    },
-    {
-      "id": "foot",
-      "name": "Rubber feet",
-      "spec": "Ø10 mm",
-      "qty": 4,
-      "group": "stand",
-      "from": 9,
-      "proxy": {
-        "kind": "foot"
-      },
-      "instances": [
-        {
-          "p": [
-            20,
-            10,
-            -9.5
-          ]
-        },
-        {
-          "p": [
-            162.0,
-            10,
-            -9.5
-          ]
-        },
-        {
-          "p": [
-            20,
-            100,
-            -9.5
-          ]
-        },
-        {
-          "p": [
-            162.0,
-            100,
-            -9.5
-          ]
-        }
-      ],
-      "explode": [
+      "enter": [
         0,
         0,
-        -85
+        -30
       ]
     }
   ],
   "steps": [
     {
       "n": 1,
-      "title": "Tolerance coupon",
+      "title": "Print the shell and cap",
       "tag": "print",
-      "text": "Print fit_test.stl. The encoder hole must accept the M7 × 0.5 bushing and the M3 insert must fit its pocket.",
-      "tip": "If the bushing is tight, open the hole to 7.6 mm; if the insert is loose, reduce it to 4.1 mm.",
+      "text": "Print shell.stl and cap.stl in PETG. The shell prints with the open back on the bed: the eight encoder tubes and the recessed knob pocket grow upward without supports.",
+      "tip": "0.2 mm layers, 3 perimeters, 20% infill. The 2.4 mm walls and the 10 mm side apertures are structural: do not sand them.",
       "check": [
-        "Encoder hole Ø7.5 through",
-        "M3 insert pocket Ø4.2"
+        "Shell and cap printed",
+        "No supports",
+        "Side apertures open"
       ],
+      "offsets": {},
       "camera": {
         "pos": [
-          300,
-          -300,
-          120
+          250,
+          -280,
+          220
         ],
         "target": [
-          210,
           0,
-          15
+          0,
+          18
         ]
       }
     },
     {
       "n": 2,
-      "title": "Print panels, case and stand",
+      "title": "Print the knobs",
       "tag": "print",
-      "text": "Print panel_upper, panel_lower, case_upper, case_lower and stand. Panels and case are split at mid-height to fit a 220 mm bed.",
-      "tip": "Print panels with the front face down and the case with the bottom or back down: no supports.",
+      "text": "Print 8 knob_boss.stl in translucent PETG and 8 knob_grip.stl in TPU 95A. The boss is the light guide; the serrated ring is the grip.",
+      "tip": "Print the boss with its flat interface on the bed. TPU at 20–25 mm/s, no supports. Keep the Ø8 bore clear.",
       "check": [
-        "4 main parts + stand",
-        "No supports"
+        "8 PETG bosses",
+        "8 TPU rings",
+        "Bore Ø8 free"
       ],
+      "offsets": {},
       "camera": {
         "pos": [
-          420,
-          -430,
-          330
+          160,
+          -180,
+          120
         ],
         "target": [
-          91,
           0,
-          160
+          0,
+          30
         ]
       }
     },
     {
       "n": 3,
-      "title": "Inserts and case glue-up",
+      "title": "Install the encoders",
       "tag": "mechanics",
-      "text": "Install the 4 M3 inserts in the front bosses. Glue case_upper and case_lower at z = 186, aligning the edges.",
-      "tip": "Use the stand as a jig to keep both case halves aligned while the glue sets.",
+      "text": "Drop the 8 PEC11R into the tubes from the back, with the threaded bushing through the Ø7.2 hole in each tube floor. Fit the nut inside; the shaft points up into the knob pocket.",
+      "tip": "The tube is the encoder housing: the body sits inside it, the M7 × 0.5 bushing passes through the 2.4 mm floor. Do not force the pins.",
       "check": [
-        "4 inserts flush",
-        "Case halves aligned"
+        "8 encoders seated",
+        "Nuts tight",
+        "Shafts vertical"
       ],
       "offsets": {
-        "case": [
+        "enc": [
           0,
-          35,
-          0
+          0,
+          40
         ]
       },
       "camera": {
         "pos": [
-          400,
-          -360,
-          300
+          220,
+          -250,
+          240
         ],
         "target": [
-          91,
           0,
-          150
+          0,
+          20
         ]
       }
     },
     {
       "n": 4,
-      "title": "Encoders on the panels",
-      "tag": "mechanics",
-      "text": "Fit 8 PEC11R encoders: M7 × 0.5 bushing through the panel, nut on the inside. The shaft stays outside.",
-      "tip": "Tighten by hand; the panel is PETG.",
+      "title": "Fit the LEDs",
+      "tag": "electronics",
+      "text": "Push the 8 WS2812B 5 mm LEDs into the Ø5.6 holes 16.5 mm from each encoder, dome toward the pocket. Chain DOUT to DIN and add 470 µF across 5 V.",
+      "tip": "The LED sits under the knob ring. Keep the dome clear, insulate the legs, and match the anode/cathode marks on all eight.",
       "check": [
-        "8 encoders aligned",
-        "No play on the panel"
+        "8 LEDs at the same height",
+        "5V/GND/DIN chain continuous"
       ],
       "offsets": {
-        "panel": [
+        "led": [
           0,
-          -45,
-          0
+          0,
+          30
         ]
       },
       "camera": {
         "pos": [
-          330,
-          -320,
-          300
+          200,
+          -230,
+          220
         ],
         "target": [
-          91,
-          -5,
-          190
+          0,
+          10,
+          18
         ]
       }
     },
     {
       "n": 5,
-      "title": "LEDs under the knobs",
+      "title": "Electronics on the floor",
       "tag": "electronics",
-      "text": "Glue the 8 WS2812B LEDs into the Ø5.8 pockets on the front panel, 8.5 mm from each encoder center; chain DOUT to DIN.",
-      "tip": "The LED must sit inside the PETG body cavity: light goes to the center lens, not the TPU ring.",
+      "text": "Mount the ESP32 module, PCF8574 and MAX3232 on the 33 mm deep floor behind the encoder tubes. Keep the stack under 9 mm and solder the RS-232 wires to a 4-wire cable.",
+      "tip": "A DevKitC with headers does not fit in this shell: use a bare WROOM module or a custom board. The Mega 2560 variant needs its own external case.",
       "check": [
-        "8 LEDs centered",
-        "5V/GND/DIN chain continuous"
+        "Stack under 9 mm",
+        "Nothing above the tubes",
+        "Cable reaches a side aperture"
       ],
       "offsets": {
-        "panel": [
+        "elec": [
           0,
-          -45,
-          0
+          0,
+          20
         ]
       },
       "camera": {
         "pos": [
-          260,
-          -300,
-          260
+          190,
+          -220,
+          220
         ],
         "target": [
-          91,
-          -5,
-          190
+          0,
+          0,
+          16
         ]
       }
     },
     {
       "n": 6,
-      "title": "Electronics in the case",
-      "tag": "electronics",
-      "text": "Mount the ESP32, MAX3232 and PCF8574 on the case floor with standoffs or thick double-sided tape. Route the encoder and LED harnesses to the connectors.",
-      "tip": "Leave 15 mm behind the panel for wire bends and shaft travel.",
+      "title": "Close the cap",
+      "tag": "mechanics",
+      "text": "Route the RS-232 cable through one of the 19 × 10 mm side apertures, then close the cap with four M3 × 10 screws into the corner bosses.",
+      "tip": "Snug only: the pilot is Ø2.6 in PETG. Work diagonally and stop when the cap is flush.",
       "check": [
-        "Boards secure",
-        "No pinched wires"
+        "Cable free",
+        "Cap flush",
+        "4 screws seated"
       ],
+      "offsets": {},
       "camera": {
         "pos": [
-          330,
-          -330,
-          140
+          210,
+          -230,
+          -170
         ],
         "target": [
-          91,
-          70,
-          40
+          0,
+          0,
+          6
         ]
       }
     },
     {
       "n": 7,
-      "title": "DE-9 and connectors",
-      "tag": "electronics",
-      "text": "Mount the DE-9 on the lower case back (25 × 19 mm cutout, flange holes at 25.4 mm). USB and vents go on the back.",
-      "tip": "Use a straight DE-9 cable: the box is DCE, the SGI is DTE.",
+      "title": "Press the knobs",
+      "tag": "final",
+      "text": "Press each knob onto its shaft: PETG boss first, bore down, then the TPU ring on top. Leave 1.5 mm between the boss and the tube floor so the push switch can travel.",
+      "tip": "The bore is Ø8 on a 6 mm D-shaft: fit a 6→8 mm sleeve or ream the bore to 6 mm. Do not glue until the click is verified.",
       "check": [
-        "DE-9 screwed",
-        "Straight cable verified"
+        "8 knobs at the same height",
+        "1.5 mm travel",
+        "All 8 click"
       ],
+      "offsets": {},
       "camera": {
         "pos": [
-          280,
-          350,
-          160
+          240,
+          -260,
+          200
         ],
         "target": [
-          100,
-          114,
-          45
+          0,
+          0,
+          26
         ]
       }
     },
     {
       "n": 8,
-      "title": "Close the panels",
-      "tag": "mechanics",
-      "text": "Place panel_upper and panel_lower on the case front and drive the 4 M3 × 12 screws into the countersinks.",
-      "tip": "Before closing, test the bare shaft click with a screwdriver.",
-      "check": [
-        "4 screws flush",
-        "Panel seated around the perimeter"
-      ],
-      "camera": {
-        "pos": [
-          320,
-          -360,
-          300
-        ],
-        "target": [
-          91,
-          0,
-          160
-        ]
-      }
-    },
-    {
-      "n": 9,
-      "title": "Knobs and final check",
+      "title": "Test the box",
       "tag": "final",
-      "text": "Slide the 8 PETG bodies onto the D-shaft with a 1.5 mm gap from the panel, tighten the M3 grub screw at 6.5 mm from the base, then press the TPU rings. Fit the feet and run T1–T5.",
-      "tip": "The grub screw must bite the shaft, not the bushing, or the click will not reach the switch.",
+      "text": "Power the board and run T1/T2: every detent must produce one step, every push one event, every LED must follow its dial. Then connect the external DE-9 adapter to the SGI with a straight cable.",
+      "tip": "9600 8N1, DCE wiring. If a dial counts backwards, invert A/B in firmware; if a button sticks, raise that knob by 0.5 mm.",
       "check": [
-        "1.5 mm knob travel",
-        "Click on all 8 buttons",
-        "LEDs change color"
+        "8 dials count",
+        "8 buttons",
+        "8 LEDs",
+        "9600 8N1 on TD/RD"
       ],
-      "offsets": {
-        "knob": [
-          0,
-          -70,
-          0
-        ]
-      },
+      "offsets": {},
       "camera": {
         "pos": [
-          420,
-          -430,
-          330
+          260,
+          -300,
+          220
         ],
         "target": [
-          91,
           0,
-          160
+          0,
+          20
         ]
       }
     }
@@ -943,43 +787,23 @@
       "items": [
         {
           "qty": 1,
-          "name": "panel_upper.stl",
-          "note": "upper panel · PETG"
+          "name": "shell.stl",
+          "note": "shell · PETG"
         },
         {
           "qty": 1,
-          "name": "panel_lower.stl",
-          "note": "lower panel · PETG"
-        },
-        {
-          "qty": 1,
-          "name": "case_upper.stl",
-          "note": "upper case · PETG"
-        },
-        {
-          "qty": 1,
-          "name": "case_lower.stl",
-          "note": "lower case · PETG"
-        },
-        {
-          "qty": 1,
-          "name": "stand.stl",
-          "note": "stand · PETG"
+          "name": "cap.stl",
+          "note": "cap · PETG"
         },
         {
           "qty": 8,
-          "name": "knob_petg.stl",
-          "note": "body + lens · translucent PETG, 100% infill"
+          "name": "knob_boss.stl",
+          "note": "light guide · translucent PETG"
         },
         {
           "qty": 8,
-          "name": "knob_tpu.stl",
-          "note": "ring · TPU 95A"
-        },
-        {
-          "qty": 1,
-          "name": "fit_test.stl",
-          "note": "tolerance coupon, print first"
+          "name": "knob_grip.stl",
+          "note": "grip ring · TPU 95A"
         }
       ]
     },
@@ -998,38 +822,28 @@
         },
         {
           "qty": 4,
-          "name": "M3 heat-set insert Ø4.2 × 5",
-          "note": "panel bosses"
-        },
-        {
-          "qty": 4,
-          "name": "M3 × 12 countersunk screw",
-          "note": "panel closure"
+          "name": "M3 × 10 pan head",
+          "note": "cap to corner bosses"
         },
         {
           "qty": 8,
-          "name": "M3 × 4–5 grub screw",
-          "note": "PETG knob bodies"
-        },
-        {
-          "qty": 4,
-          "name": "Rubber foot Ø10",
-          "note": "stand"
+          "name": "Shaft sleeve Ø8/Ø6",
+          "note": "knob bore to 6 mm D-shaft"
         },
         {
           "qty": 1,
           "name": "Wire kit 2.0 mm",
-          "note": "PEC11R pin pitch 2.0 mm"
+          "note": "encoder harness · PEC11R pin pitch 2.0 mm"
         },
         {
           "qty": 1,
-          "name": "Translucent PETG 250 g",
-          "note": "knob bodies"
+          "name": "Translucent PETG 200 g",
+          "note": "knob light guides"
         },
         {
           "qty": 1,
-          "name": "TPU 95A 100 g",
-          "note": "knob rings"
+          "name": "TPU 95A 80 g",
+          "note": "knob grip rings"
         }
       ]
     },
@@ -1038,8 +852,8 @@
       "items": [
         {
           "qty": 1,
-          "name": "ESP32-DevKitC v4 (or Mega 2560)",
-          "note": "8 encoders + 8 buttons"
+          "name": "ESP32-WROOM-32 module",
+          "note": "bare module; Mega 2560 in external case"
         },
         {
           "qty": 1,
@@ -1058,8 +872,8 @@
         },
         {
           "qty": 1,
-          "name": "DE-9 female panel connector",
-          "note": "DCE"
+          "name": "DE-9 female connector",
+          "note": "external DCE adapter"
         },
         {
           "qty": 1,
