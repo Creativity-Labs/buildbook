@@ -34,6 +34,13 @@ server is required (`file://` will not load modules or STLs).
   `https://3dfx.drkz.org/?url=<encoded stl url>` link (GitHub Pages or any
   `*.drkz.org` host; other hosts are refused).
 
+## Project covers
+
+Home cards use `build.json.cover` when present, otherwise
+`builds/<id>/preview.jpg` (4:3), then `preview.png`, then
+`renders/assembled.png`. The Dial Box cover was captured from the planner's own
+3D view (assembled, slightly exploded) so it matches the site theme.
+
 ## KiCad
 
 Projects can ship KiCad sources in `builds/<id>/kicad/` with an `index.json`

@@ -37,10 +37,14 @@ function card(build, meta) {
   const pct = total ? Math.round((done / total) * 100) : 0;
   const el = document.createElement('article');
   el.className = 'proj';
-  const cover = build.cover && meta.coverBase ? meta.coverBase + build.cover : '';
+  /* Cover: build.cover wins; otherwise the conventional preview.jpg, then
+     preview.png, then the exported render. */
+  const base = meta.coverBase || '';
+  const cover = build.cover ? base + build.cover : `${base}preview.jpg`;
+  const fallback = [`${base}preview.png`, `${base}renders/assembled.png`];
   el.innerHTML = `
     <a class="proj-cover" href="planner.html?build=${encodeURIComponent(build.id)}" aria-label="${esc(build.title)}">
-      ${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : ''}
+      <img src="${esc(cover)}" alt="" loading="lazy">
       <span class="proj-badge">${esc(build.rev || 'rev')}</span>
     </a>
     <div class="proj-body">
@@ -54,7 +58,13 @@ function card(build, meta) {
       </div>
     </div>`;
   const img = el.querySelector('img');
-  if (img) img.addEventListener('error', () => img.remove());
+  if (img) {
+    let next = 0;
+    img.addEventListener('error', () => {
+      if (next < fallback.length) img.src = fallback[next++];
+      else img.remove();
+    });
+  }
   return el;
 }
 
