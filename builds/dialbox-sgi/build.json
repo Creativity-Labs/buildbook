@@ -467,31 +467,6 @@
       ]
     },
     {
-      "id": "de9",
-      "name": "DE-9 adapter",
-      "spec": "DCE · external",
-      "qty": 1,
-      "group": "elec",
-      "from": 5,
-      "proxy": {
-        "kind": "de9"
-      },
-      "instances": [
-        {
-          "p": [
-            78,
-            -43,
-            6
-          ],
-          "axis": [
-            1,
-            0,
-            0
-          ]
-        }
-      ]
-    },
-    {
       "id": "screw",
       "name": "M3 × 10 screw",
       "spec": "pan head · self-tapping",
