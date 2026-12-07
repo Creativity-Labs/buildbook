@@ -18,13 +18,17 @@ function progressOf(build) {
   return { done, total: (build.steps || []).length };
 }
 
-/* link al repo quando siamo su github.io: /<owner>/<repo>/… */
+/* link al repo quando siamo su github.io.
+   Project site: <owner>.github.io/<repo>/… → owner sta nell'host, repo nel path.
+   User site:    <owner>.github.io/…         → si linka il profilo. */
 function repoLink() {
   const a = $('#repo-link');
-  if (!/(^|\.)github\.io$/.test(location.hostname)) return;
-  const [owner, repo] = location.pathname.split('/').filter(Boolean);
-  if (!owner || !repo) return;
-  a.href = `https://github.com/${owner}/${repo}`;
+  const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname);
+  if (!m) return;
+  const owner = m[1];
+  const repo = location.pathname.split('/').filter(Boolean)[0];
+  a.href = repo ? `https://github.com/${owner}/${repo}` : `https://github.com/${owner}`;
+  a.textContent = repo ? 'Repository ↗' : 'GitHub ↗';
   a.hidden = false;
 }
 
