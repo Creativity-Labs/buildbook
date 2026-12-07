@@ -56,7 +56,7 @@
   <section id="tab-assembly" class="tabview on">
     <aside id="rail">
       <div class="rail-head">
-        <span class="mono">step <b id="rail-now">1</b> of <b id="rail-tot">9</b></span>
+        <span class="mono" id="rail-count">step <b>1</b> of <b>9</b></span>
         <span class="mono muted" id="rail-tag"></span>
       </div>
       <ol id="steps"></ol>
@@ -69,6 +69,10 @@
         <button id="btn-xray" title="Make shells transparent">X-ray</button>
         <label class="exp">Exploded<input type="range" id="explode" min="0" max="100" value="0"></label>
         <button id="btn-fit" title="Frame the model">Frame</button>
+      </div>
+      <div id="intro" hidden>
+        <button id="btn-start" class="primary">▶ Start building</button>
+        <small></small>
       </div>
       <div id="hud">
         <span id="hud-step">Step 1 / 9</span>

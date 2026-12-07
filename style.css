@@ -188,6 +188,22 @@ main { flex: 1 1 auto; min-height: 0; position: relative; }
 #hud > span { white-space: nowrap; }
 #hud-parts { overflow: hidden; text-overflow: ellipsis; }
 
+#intro {
+  position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%);
+  z-index: 7; display: flex; flex-direction: column; align-items: center; gap: 9px;
+}
+#intro .primary {
+  padding: 11px 22px; border-radius: 999px; font-size: 14px;
+  box-shadow: 0 12px 30px rgba(74, 48, 224, .26);
+}
+#intro small {
+  font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+  letter-spacing: .09em; color: var(--muted);
+  background: rgba(255, 255, 255, .82); border: 1px solid var(--line);
+  border-radius: 20px; padding: 3px 9px;
+}
+#tools.dim { opacity: .35; pointer-events: none; }
+
 #pick[hidden] { display: none; }
 #pick {
   position: absolute; right: 14px; bottom: 56px; z-index: 6;
@@ -307,6 +323,8 @@ main { flex: 1 1 auto; min-height: 0; position: relative; }
   #tools { top: 8px; right: 8px; padding: 4px; gap: 4px; }
   .exp input { width: 58px; }
   #hud-parts { display: none; }
+  #intro { bottom: 8px; }
+  #intro .primary { padding: 9px 16px; font-size: 13px; }
 }
 @media (max-width: 860px) {
   body { overflow: auto; }

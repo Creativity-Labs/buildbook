@@ -17,13 +17,15 @@ const X_AXIS = new THREE.Vector3(1, 0, 0);
 
 const EXPLODE = {
   body_left: [-60, 0, 0], body_right: [60, 0, 0],
-  lid: [0, 0, 85], knob: [0, -70, 0],
+  lid: [0, 0, 85], knob: [0, 0, 150],
   elec: [0, 0, -25], body: [0, 0, 0], fit: [0, 0, 0]
 };
 
 const state = {
   build: null, nodes: [], steps: [], step: 0,
   xray: false, explode: 0, tween: null,
+  overview: true, exf: 0,
+  intro: { active: false, t: 0, theta: 0, ex: 0, radius: 500, center: new THREE.Vector3() },
   selected: null, pickables: [],
   lidQ: new THREE.Quaternion(), lidP: new THREE.Vector3(), lidPivot: new THREE.Vector3(),
   errors: [], loaded: 0, total: 0, ready: false
@@ -194,7 +196,6 @@ async function boot() {
   $('#h-blurb').textContent = build.blurb || '';
   $('#h-rev').textContent = build.rev || '';
   $('#h-source').textContent = build.source || '';
-  $('#rail-tot').textContent = build.steps.length;
 
   if (build.lid) {
     state.lidP.set(...build.lid.position);
@@ -216,7 +217,8 @@ async function boot() {
   renderBom();
   renderSchematics();
   renderPrint();
-  setStep(parseStepFromHash(), { instant: true });
+  if (/step=\d+/.test(location.hash)) setStep(parseStepFromHash(), { instant: true });
+  else startIntro();
   updateProgress();
 
   setDiag('ready');
@@ -339,6 +341,7 @@ function spinFields(objs, group) {
 
 /* ---------------------------------------------------------------- steps */
 function setStep(i, opts = {}) {
+  leaveOverview();
   const n = Math.max(0, Math.min(state.steps.length - 1, i));
   state.step = n;
   const step = state.steps[n];
@@ -377,12 +380,18 @@ function setStep(i, opts = {}) {
   renderRail();
   updateProgress();
   $('#hud-step').textContent = `Step ${no} / ${state.steps.length}`;
-  $('#rail-now').textContent = no;
+  railHead(false, no);
   $('#rail-tag').textContent = step.tag || '';
   $('#btn-next').disabled = n === state.steps.length - 1;
   updateDiag();
   const shown = state.nodes.filter(x => no >= x.from && no <= x.to).map(x => x.name);
   $('#hud-parts').textContent = shown.slice(0, 3).join(' · ') + (shown.length > 3 ? ` +${shown.length - 3}` : '');
+}
+
+function railHead(overview, no) {
+  $('#rail-count').innerHTML = overview
+    ? `overview · <b>${state.steps.length}</b> steps`
+    : `step <b>${no}</b> of <b>${state.steps.length}</b>`;
 }
 
 function flyTo(cam) {
@@ -392,6 +401,125 @@ function flyTo(cam) {
     t0: controls.target.clone(), t1: new THREE.Vector3(...cam.target)
   };
   controls.enabled = false;
+}
+
+/* ---------------------------------------------------------------- overview */
+const INTRO = { phi: 64, holdA: 1.4, out: 2.6, holdB: 2.2, back: 2.6, holdC: 0.8 };
+const INTRO_TOTAL = INTRO.holdA + INTRO.out + INTRO.holdB + INTRO.back + INTRO.holdC;
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+function introExplode(t) {
+  let x = t;
+  if (x < INTRO.holdA) return 0;
+  x -= INTRO.holdA; if (x < INTRO.out) return ease(x / INTRO.out);
+  x -= INTRO.out; if (x < INTRO.holdB) return 1;
+  x -= INTRO.holdB; if (x < INTRO.back) return 1 - ease(x / INTRO.back);
+  return 0;
+}
+
+/* Distance that keeps every bounding-box corner inside the frustum for any
+   azimuth at the overview elevation: no cropping while it turns. */
+function introFitAt(corners, th, aspect, fov) {
+  const vhalf = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+  const hhalf = vhalf * Math.max(aspect, 0.6);
+  const phi = THREE.MathUtils.degToRad(INTRO.phi);
+  const up0 = new THREE.Vector3(0, 0, 1);
+  const dir = new THREE.Vector3(
+    Math.sin(phi) * Math.cos(th),
+    Math.sin(phi) * Math.sin(th),
+    Math.cos(phi)
+  );
+  const fwd = dir.clone().negate();
+  const right = new THREE.Vector3().crossVectors(fwd, up0).normalize();
+  const up = new THREE.Vector3().crossVectors(right, fwd).normalize();
+  let dist = 0;
+  for (const p of corners) {
+    const need = Math.max(Math.abs(p.dot(right)) / hhalf, Math.abs(p.dot(up)) / vhalf) + p.dot(dir);
+    if (need > dist) dist = need;
+  }
+  return dist * 1.05;
+}
+
+function introFit(corners, aspect, fov) {
+  let dist = 0;
+  for (let k = 0; k < 24; k++) {
+    dist = Math.max(dist, introFitAt(corners, (k / 24) * Math.PI * 2, aspect, fov));
+  }
+  return dist;
+}
+
+/* Overview: whole product, all parts, camera orbiting, exploded view that
+   builds itself back up, on a loop. Ends as soon as a step is chosen. */
+function startIntro() {
+  const box = new THREE.Box3();
+  for (const n of state.nodes) {
+    const inFinal = n.from <= state.steps.length && n.to >= state.steps.length;
+    n.wasVis = inFinal;
+    n.visTarget = inFinal ? 1 : 0;
+    n.alpha = inFinal ? 1 : 0;
+    n.cur.set(0, 0, 0);
+    n.tgt.set(0, 0, 0);
+    for (let i = 0; i < n.q.length; i++) n.q[i].copy(n.q0[i]);
+    for (let i = 0; i < n.qT.length; i++) n.qT[i].copy(n.q0[i]);
+    if (inFinal) {
+      for (let i = 0; i < n.objs.length; i++) {
+        box.expandByPoint(new THREE.Vector3().copy(n.base[i]).add(n.explode));
+      }
+    }
+  }
+  state.intro.center.copy(box.getCenter(new THREE.Vector3()));
+  state.intro.corners = [];
+  for (const x of [box.min.x, box.max.x])
+    for (const y of [box.min.y, box.max.y])
+      for (const z of [box.min.z, box.max.z])
+        state.intro.corners.push(new THREE.Vector3(x, y, z).sub(state.intro.center));
+  state.intro.radius = introFit(state.intro.corners, camera.aspect, camera.fov);
+  state.intro.theta = -0.95;
+  state.intro.t = 0;
+  state.intro.ex = 0;
+  state.intro.active = true;
+  state.overview = true;
+  state.exf = 0;
+  state.tween = null;
+
+  controls.target.copy(state.intro.center);
+  controls.enabled = false;
+
+  const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (reduced) {
+    state.intro.active = false;
+    camera.position.set(...state.build.view.pos);
+    controls.target.set(...state.build.view.target);
+    controls.update();
+    controls.enabled = true;
+  }
+
+  $('#intro').hidden = false;
+  $('#intro small').textContent = `overview · ${state.steps.length} steps`;
+  $('#btn-next').textContent = 'Start building →';
+  $('#btn-next').disabled = false;
+  $('#btn-next').style.display = 'none';
+  $('#tools').classList.toggle('dim', !reduced);
+  $('#hud-step').textContent = 'Overview';
+  $('#hud-parts').textContent = state.build.subtitle || '';
+  $('#rail-tag').textContent = 'overview';
+  railHead(true);
+  renderRail();
+}
+
+function stopIntro() {
+  if (!state.intro.active) return;
+  state.intro.active = false;
+  $('#tools').classList.remove('dim');
+  controls.enabled = true;
+}
+
+function leaveOverview() {
+  state.overview = false;
+  $('#intro').hidden = true;
+  $('#btn-next').textContent = 'Next step →';
+  $('#btn-next').style.display = '';
+  stopIntro();
 }
 
 /* ---------------------------------------------------------------- loop */
@@ -406,10 +534,33 @@ function loop() {
   const damp = 1 - Math.exp(-dt * 9);
   const tq = new THREE.Quaternion(), tv = new THREE.Vector3();
 
+  if (state.intro.active) {
+    const it = Math.min(raw, 0.25);
+    state.intro.t += it;
+    state.intro.ex = introExplode(state.intro.t % INTRO_TOTAL);
+    state.intro.theta += it * 0.19;
+    const want = introFitAt(state.intro.corners, state.intro.theta, camera.aspect, camera.fov);
+    state.intro.radius += (want - state.intro.radius) * (1 - Math.exp(-it * 1.6));
+    const r = state.intro.radius;
+    const phi = THREE.MathUtils.degToRad(INTRO.phi);
+    const th = state.intro.theta;
+    const c = state.intro.center;
+    camera.position.set(
+      c.x + r * Math.sin(phi) * Math.cos(th),
+      c.y + r * Math.sin(phi) * Math.sin(th),
+      c.z + r * Math.cos(phi)
+    );
+    camera.lookAt(c);
+    controls.target.copy(c);
+  }
+
+  const exTarget = state.intro.active ? state.intro.ex : state.explode;
+  state.exf += (exTarget - state.exf) * (1 - Math.exp(-dt * (state.intro.active ? 7 : 12)));
+
   for (const node of state.nodes) {
     node.cur.lerp(node.tgt, damp);
     node.alpha += (node.visTarget - node.alpha) * damp;
-    node.ex.copy(node.explode).multiplyScalar(state.explode);
+    node.ex.copy(node.explode).multiplyScalar(state.exf);
 
     const a = node.alpha;
     const fade = a < 0.995;
@@ -441,7 +592,9 @@ function loop() {
     }
   }
 
-  if (state.tween) {
+  if (state.intro.active) {
+    /* camera driven by the overview */
+  } else if (state.tween) {
     const tw = state.tween;
     tw.t += dt / tw.dur;
     const k = tw.t >= 1 ? 1 : 1 - Math.pow(1 - tw.t, 3);
@@ -470,6 +623,9 @@ function resize() {
   const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(baseFov / 2)) * Math.min(1, baseAspect / camera.aspect));
   camera.fov = Math.min(76, THREE.MathUtils.radToDeg(half * 2));
   camera.updateProjectionMatrix();
+  if (state.intro.active && state.intro.corners) {
+    state.intro.radius = introFit(state.intro.corners, camera.aspect, camera.fov);
+  }
 }
 
 /* ---------------------------------------------------------------- rail */
@@ -478,7 +634,7 @@ function renderRail() {
   ol.innerHTML = '';
   state.steps.forEach((s, i) => {
     const li = document.createElement('li');
-    li.className = 'step' + (i === state.step ? ' on' : '') + (isDone(i) ? ' done' : '');
+    li.className = 'step' + (i === state.step && !state.overview ? ' on' : '') + (isDone(i) ? ' done' : '');
     const head = document.createElement('button');
     head.className = 'step-head';
     head.innerHTML = `<span class="num"><span>${String(i + 1).padStart(2, '0')}</span></span>
@@ -627,8 +783,8 @@ function updateDiag() {
   const d = $('#diag');
   d.classList.toggle('bad', errs.length > 0);
   d.classList.toggle('ok', errs.length === 0 && state.ready);
-  d.title = errs.length ? errs[errs.length - 1] : 'Diagnostica runtime';
-  setDiag(`${fps} fps · step ${state.step + 1}/${state.steps.length}`);
+  d.title = errs.length ? errs[errs.length - 1] : 'Runtime diagnostics';
+  setDiag(state.overview ? `${fps} fps · overview` : `${fps} fps · step ${state.step + 1}/${state.steps.length}`);
 }
 
 /* ---------------------------------------------------------------- pick */
@@ -681,6 +837,7 @@ async function initSpacemouse() {
   sm.onLose(() => smState = 'idle');
   sm.onFrame(f => {
     const t = f.t || [0, 0, 0], r = f.r || [0, 0, 0];
+    stopIntro();
     state.tween = null;
     const R = 300;
     const right = new THREE.Vector3().setFromMatrixColumn(camera.matrix, 0);
@@ -697,7 +854,7 @@ async function initSpacemouse() {
     controls.update();
   });
   sm.onSteps(s => {
-    if (s.dy) setStep(state.step + (s.dy > 0 ? 1 : -1));
+    if (s.dy) setStep(state.overview ? 0 : state.step + (s.dy > 0 ? 1 : -1));
     if (s.btnSel) flyTo(state.steps[state.step].camera || state.build.view);
   });
   smState = 'waiting';
@@ -719,13 +876,14 @@ function bindUI() {
     if (b.dataset.tab === 'assembly') requestAnimationFrame(resize);
   });
 
-  $('#btn-next').onclick = () => setStep(state.step + 1);
-  $('#btn-fit').onclick = () => flyTo(state.steps[state.step].camera || state.build.view);
+  $('#btn-next').onclick = () => setStep(state.overview ? 0 : state.step + 1);
+  $('#btn-fit').onclick = () => { if (!state.overview) flyTo(state.steps[state.step].camera || state.build.view); };
+  $('#btn-start').onclick = () => setStep(0);
   $('#btn-xray').onclick = e => {
     state.xray = !state.xray;
     e.currentTarget.classList.toggle('on', state.xray);
   };
-  $('#explode').oninput = e => { state.explode = e.target.value / 100; };
+  $('#explode').oninput = e => { stopIntro(); state.explode = e.target.value / 100; };
 
   $('#btn-print').onclick = () => window.print();
 
@@ -735,6 +893,7 @@ function bindUI() {
 
   canvas.addEventListener('pointerdown', e => {
     down = { x: e.clientX, y: e.clientY };
+    stopIntro();
     if (state.tween) { state.tween = null; controls.enabled = true; }
   }, true);
   canvas.addEventListener('pointerup', e => {
@@ -747,8 +906,9 @@ function bindUI() {
 
   window.addEventListener('keydown', e => {
     if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); setStep(state.step + 1); }
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); setStep(state.step - 1); }
+    if (e.key === 'Enter' && state.overview) { e.preventDefault(); setStep(0); return; }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); setStep(state.overview ? 0 : state.step + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); if (!state.overview) setStep(state.step - 1); }
     if (e.key === 'x' || e.key === 'X') $('#btn-xray').click();
     if (e.key === 'e' || e.key === 'E') { const s = $('#explode'); s.value = s.value === '0' ? '100' : '0'; s.dispatchEvent(new Event('input')); }
   });
