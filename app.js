@@ -433,7 +433,7 @@ function flyTo(cam) {
 }
 
 /* ---------------------------------------------------------------- overview */
-const INTRO = { phi: 64, speed: 0.42, ramp: 0.16 };
+const INTRO = { phi: 64, speed: 0.65, ramp: 0.16 };
 /* One full 360° turn per level, in this order: assembled, 50%, exploded,
    50%, assembled — then it repeats. `ramp` is the fraction of a turn used to
    ease the explosion between two levels. */
@@ -546,6 +546,8 @@ function settleOverview() {
   state.intro.active = false;
   state.intro.ex = 0;
   state.exf = 0;
+  $('#explode').value = 0;
+  $('#hud-parts').textContent = 'motion off — click Overview to replay';
   camera.position.set(...state.build.view.pos);
   controls.target.set(...state.build.view.target);
   controls.update();
@@ -586,6 +588,15 @@ function loop() {
     const turns = (state.intro.theta - state.intro.theta0) / (Math.PI * 2);
     state.intro.ex = introExplodeAt(turns);
     state.intro.xray = introXrayAt(turns);
+    /* live feedback: slider + HUD follow the overview */
+    const exPct = Math.round(state.intro.ex * 100);
+    const xrPct = Math.round(state.intro.xray * 100);
+    if (exPct !== state.intro.exPct) {
+      state.intro.exPct = exPct;
+      $('#explode').value = exPct;
+      $('#hud-parts').textContent = `explode ${exPct}% · x-ray ${xrPct}%`;
+      $('#btn-xray').classList.toggle('on', xrPct > 50);
+    }
     /* Fixed distance: the camera never zooms while the model turns and explodes. */
     const r = state.intro.radius;
     const phi = THREE.MathUtils.degToRad(INTRO.phi);
