@@ -24,8 +24,8 @@ server is required (`file://` will not load modules or STLs).
 
 - Click a printed part in the 3D assembly: the card offers **View 3D** (in-page
   viewer) and **3dfx ↗** (opens <https://3dfx.drkz.org> with that STL).
-- Bill of materials: every `.stl` row has a **3D** button; the filename still
-  downloads the file.
+- Bill of materials: every `.stl` row has a **3D** button (in-page) and a
+  **3dfx** button (external viewer); the filename still downloads the file.
 - The in-page viewer is derived from 3dfx: Z-up, orbit/zoom, wireframe, spin,
   mm bounding box and triangle count.
 - The 3dfx hand-over uses `postMessage` (`?src=buildbook` → `3dfx:ready` →

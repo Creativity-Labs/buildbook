@@ -791,7 +791,8 @@ function renderBom() {
         <td class="q">${it.qty}×</td>
         <td class="n">${it.name.endsWith('.stl')
           ? `<a href="${BASE}stl/${encodeURIComponent(it.name)}" download>${esc(it.name)}</a>` +
-            ` <button class="bom-view" data-name="${esc(it.name)}" title="View in 3D">3D</button>`
+            ` <button class="bom-view" data-name="${esc(it.name)}" title="View in 3D">3D</button>` +
+            ` <button class="bom-view bom-3dfx" data-name="${esc(it.name)}" title="Open in 3dfx">3dfx</button>`
           : esc(it.name)}</td>
         <td class="note">${esc(it.note || '')}</td>
       </tr>`;
@@ -799,7 +800,9 @@ function renderBom() {
     d.innerHTML = `<h3>${esc(sec.section)}</h3>
       <table class="bom-table">${rows}</table>`;
     d.querySelectorAll('.bom-view').forEach(b => {
-      b.onclick = () => stlView.show(`stl/${b.dataset.name}`, b.dataset.name);
+      b.onclick = () => b.classList.contains('bom-3dfx')
+        ? openIn3dfx(`stl/${b.dataset.name}`, b.dataset.name)
+        : stlView.show(`stl/${b.dataset.name}`, b.dataset.name);
     });
     d.querySelectorAll('input[type=checkbox]').forEach(cb => {
       cb.onchange = () => {
