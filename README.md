@@ -20,6 +20,20 @@ server is required (`file://` will not load modules or STLs).
 - `/` — project home (`home.js`, reads `builds/index.json`)
 - `/planner.html?build=<id>` — project planner
 
+## Viewing a single part
+
+- Click a printed part in the 3D assembly: the card offers **View 3D** (in-page
+  viewer) and **3dfx ↗** (opens <https://3dfx.drkz.org> with that STL).
+- Bill of materials: every `.stl` row has a **3D** button; the filename still
+  downloads the file.
+- The in-page viewer is derived from 3dfx: Z-up, orbit/zoom, wireframe, spin,
+  mm bounding box and triangle count.
+- The 3dfx hand-over uses `postMessage` (`?src=buildbook` → `3dfx:ready` →
+  `buildbook:load`), so it also works when Buildbook runs on localhost, which
+  the 3dfx server cannot reach. 3dfx also accepts a direct
+  `https://3dfx.drkz.org/?url=<encoded stl url>` link (GitHub Pages or any
+  `*.drkz.org` host; other hosts are refused).
+
 ## Layout
 
 ```

@@ -262,7 +262,7 @@ async function addParts(build) {
         state.pickables.push(m);
       }
       const node = {
-        id: p.id, name: p.name, info: p.info || '', group: p.group || p.id,
+        id: p.id, name: p.name, info: p.info || '', group: p.group || p.id, file: p.file || '',
         from: p.from ?? 1, to: p.to ?? 999,
         objs, base: bases, mats,
         cur: ZERO.clone(), tgt: ZERO.clone(), enter: new THREE.Vector3(...(p.enter || [0, 0, 0])),
@@ -790,13 +790,17 @@ function renderBom() {
         <td class="c"><input type="checkbox" data-key="${key}" ${on ? 'checked' : ''}></td>
         <td class="q">${it.qty}×</td>
         <td class="n">${it.name.endsWith('.stl')
-          ? `<a href="${BASE}stl/${encodeURIComponent(it.name)}" download>${esc(it.name)}</a>`
+          ? `<a href="${BASE}stl/${encodeURIComponent(it.name)}" download>${esc(it.name)}</a>` +
+            ` <button class="bom-view" data-name="${esc(it.name)}" title="View in 3D">3D</button>`
           : esc(it.name)}</td>
         <td class="note">${esc(it.note || '')}</td>
       </tr>`;
     }).join('');
     d.innerHTML = `<h3>${esc(sec.section)}</h3>
       <table class="bom-table">${rows}</table>`;
+    d.querySelectorAll('.bom-view').forEach(b => {
+      b.onclick = () => stlView.show(`stl/${b.dataset.name}`, b.dataset.name);
+    });
     d.querySelectorAll('input[type=checkbox]').forEach(cb => {
       cb.onchange = () => {
         marks.bom = marks.bom || {};
@@ -887,7 +891,130 @@ function select(node) {
   for (const m of node.mats) { m.emissive?.setHex(0x4b3bd6); m.emissiveIntensity = 0.35; }
   $('#pick-name').textContent = node.name;
   $('#pick-info').textContent = node.info || '';
+  $('#pick-actions').hidden = !node.file;
   card.hidden = false;
+}
+
+/* ------------------------------------------------------------ STL viewer */
+/* Single-part viewer derived from 3dfx: same Z-up world, orbit controls,
+   wireframe, spin, mm dimensions. Loads the STL that the assembly already uses. */
+const stlView = {
+  renderer: null, scene: null, camera: null, controls: null, grid: null,
+  mesh: null, mat: null, file: '', name: '',
+  ensure() {
+    if (this.renderer) return;
+    const cv = $('#stl-canvas');
+    this.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0x070b08);
+    this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100000);
+    this.camera.up.set(0, 0, 1);
+    this.controls = new OrbitControls(this.camera, cv);
+    this.controls.enableDamping = true;
+    this.controls.autoRotate = true;
+    this.controls.autoRotateSpeed = 1.4;
+    this.scene.add(new THREE.HemisphereLight(0xd7ffe0, 0x0d1a12, 1.15));
+    const key = new THREE.DirectionalLight(0xffffff, 1.5);
+    key.position.set(320, -420, 520);
+    this.scene.add(key);
+    const rim = new THREE.DirectionalLight(0x39ff14, 0.35);
+    rim.position.set(-420, 320, -220);
+    this.scene.add(rim);
+    this.grid = new THREE.GridHelper(400, 40, 0x1f5a2e, 0x123322);
+    this.grid.rotation.x = Math.PI / 2;
+    this.scene.add(this.grid);
+    const tick = () => {
+      requestAnimationFrame(tick);
+      if (!$('#stl-dlg').open) return;
+      this.controls.update();
+      this.renderer.render(this.scene, this.camera);
+    };
+    tick();
+  },
+  resize() {
+    const cv = $('#stl-canvas');
+    const w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    this.camera.aspect = w / h;
+    this.camera.updateProjectionMatrix();
+  },
+  async load(file, name) {
+    this.ensure();
+    const token = (this.token = (this.token || 0) + 1);
+    this.file = file; this.name = name;
+    const url = `${BASE}${file}`;
+    const dl = $('#stl-dl');
+    dl.href = url; dl.setAttribute('download', name);
+    $('#stl-title').textContent = name;
+    $('#stl-meta').textContent = 'loading…';
+    let buf;
+    try { buf = await (await fetch(url)).arrayBuffer(); }
+    catch (err) { $('#stl-meta').textContent = 'load failed'; throw err; }
+    if (token !== this.token) return;            /* another part opened meanwhile */
+    const geo = new STLLoader().parse(buf);
+    geo.center();
+    geo.computeVertexNormals();
+    if (this.mesh) { this.scene.remove(this.mesh); this.mesh.geometry.dispose(); this.mesh.material.dispose(); }
+    this.mat = new THREE.MeshStandardMaterial({ color: 0xb9c7bd, metalness: 0.22, roughness: 0.55 });
+    this.mesh = new THREE.Mesh(geo, this.mat);
+    this.scene.add(this.mesh);
+    const s = geo.boundingBox.getSize(new THREE.Vector3());
+    const max = Math.max(s.x, s.y, s.z) || 100;
+    const k = (max * 1.5) / 400;
+    this.grid.scale.setScalar(k);
+    this.grid.position.set(0, 0, -s.z / 2);
+    const tris = (geo.index ? geo.index.count : geo.attributes.position.count) / 3;
+    $('#stl-meta').textContent =
+      `${s.x.toFixed(1)} × ${s.y.toFixed(1)} × ${s.z.toFixed(1)} mm · ` +
+      `${Math.round(tris).toLocaleString()} triangles · ${(buf.byteLength / 1024).toFixed(0)} KB`;
+  },
+  fit() {
+    if (!this.mesh) return;
+    const s = this.mesh.geometry.boundingBox.getSize(new THREE.Vector3());
+    const max = Math.max(s.x, s.y, s.z) || 100;
+    const d = (max / 2) / Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2) * 1.35;
+    this.camera.position.set(d * 0.72, -d * 0.88, d * 0.55);
+    this.controls.target.set(0, 0, 0);
+    this.controls.update();
+  },
+  async show(file, name) {
+    if (!file) return;
+    this.ensure();
+    const dlg = $('#stl-dlg');
+    if (!dlg.open) dlg.showModal();
+    this.resize();
+    try { await this.load(file, name); this.fit(); } catch (err) { console.error(err); }
+  }
+};
+
+/* Open a part in 3dfx.drkz.org. The STL is handed over with postMessage, so it
+   works from localhost too (the 3dfx server cannot reach this machine). */
+const DFX_ORIGIN = 'https://3dfx.drkz.org';
+function openIn3dfx(file, name) {
+  if (!file) return;
+  const url = new URL(`${BASE}${file}`, location.href).href;
+  const fallback = () => window.open(`${DFX_ORIGIN}/?url=${encodeURIComponent(url)}`, '_blank');
+  let w = null;
+  try { w = window.open(`${DFX_ORIGIN}/?src=buildbook`, '_blank'); } catch (e) { w = null; }
+  if (!w) return fallback();
+  let done = false;
+  const onMsg = async ev => {
+    if (ev.source !== w || ev.origin !== DFX_ORIGIN) return;
+    if (!ev.data || ev.data.type !== '3dfx:ready' || done) return;
+    done = true;
+    window.removeEventListener('message', onMsg);
+    try {
+      const buf = await (await fetch(url)).arrayBuffer();
+      w.postMessage({ type: 'buildbook:load', name, buffer: buf }, DFX_ORIGIN, [buf]);
+    } catch (err) {
+      try { w.location.href = `${DFX_ORIGIN}/?url=${encodeURIComponent(url)}`; } catch (e2) { fallback(); }
+    }
+  };
+  window.addEventListener('message', onMsg);
+  setTimeout(() => window.removeEventListener('message', onMsg), 20000);
 }
 
 /* ---------------------------------------------------------------- spacemouse */
@@ -968,6 +1095,23 @@ function bindUI() {
   $('#diag').onclick = () => { const p = $('#diag-panel'); p.hidden = !p.hidden; };
 
   $('#pick-x').onclick = () => select(null);
+  $('#pick-view').onclick = () => state.selected?.file && stlView.show(state.selected.file, state.selected.name);
+  $('#pick-3dfx').onclick = () => state.selected?.file && openIn3dfx(state.selected.file, state.selected.name);
+
+  $('#stl-x').onclick = () => $('#stl-dlg').close();
+  $('#stl-fit').onclick = () => stlView.fit();
+  $('#stl-wire').onclick = e => {
+    if (!stlView.mat) return;
+    stlView.mat.wireframe = !stlView.mat.wireframe;
+    e.currentTarget.classList.toggle('on', stlView.mat.wireframe);
+  };
+  $('#stl-spin').onclick = e => {
+    if (!stlView.controls) return;
+    stlView.controls.autoRotate = !stlView.controls.autoRotate;
+    e.currentTarget.classList.toggle('on', stlView.controls.autoRotate);
+  };
+  $('#stl-3dfx').onclick = e => { e.preventDefault(); openIn3dfx(stlView.file, stlView.name); };
+  new ResizeObserver(() => { if (stlView.renderer) stlView.resize(); }).observe($('#stl-canvas'));
 
   canvas.addEventListener('pointerdown', e => {
     down = { x: e.clientX, y: e.clientY };

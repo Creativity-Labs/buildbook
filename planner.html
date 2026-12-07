@@ -83,6 +83,10 @@
         <button id="pick-x" aria-label="Close">×</button>
         <b id="pick-name"></b>
         <span id="pick-info"></span>
+        <div id="pick-actions" class="pick-actions" hidden>
+          <button id="pick-view">View 3D</button>
+          <button id="pick-3dfx" class="ghost" title="Open in the 3dfx viewer">3dfx ↗</button>
+        </div>
       </div>
       <div id="loading"><span class="spin"></span> Loading models…</div>
       <div id="boot-err" hidden></div>
@@ -119,6 +123,26 @@
   <div class="diag-row"><span>Errors</span><b id="d-err">0</b></div>
   <pre id="d-log"></pre>
 </div>
+
+<dialog id="stl-dlg" class="stl-dlg">
+  <header>
+    <b id="stl-title">—</b>
+    <span id="stl-meta" class="mono muted"></span>
+    <button id="stl-x" aria-label="Close">×</button>
+  </header>
+  <div class="stl-body">
+    <canvas id="stl-canvas"></canvas>
+    <div id="stl-note" class="mono">drag to orbit · scroll to zoom</div>
+  </div>
+  <footer>
+    <button id="stl-fit" class="ghost">Frame</button>
+    <button id="stl-wire" class="ghost">Wireframe</button>
+    <button id="stl-spin" class="ghost on">Spin</button>
+    <span class="grow"></span>
+    <a id="stl-dl" class="dl-mini" download>Download</a>
+    <a id="stl-3dfx" class="btn-3dfx">Open in 3dfx ↗</a>
+  </footer>
+</dialog>
 
 <div id="print"></div>
 <dialog id="lightbox"><button id="lb-x">×</button><img id="lb-img" alt=""></dialog>
