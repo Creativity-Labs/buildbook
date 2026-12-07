@@ -23,8 +23,8 @@ dimensions, wiring, part quantities or assembly order.
 1. Copy changed STLs into `stl/` with the same filenames.
 2. `parts[]`: one entry per printed part family (file, qty, color, group, from,
    info). Repeated parts use `instances[]`.
-3. Placement: printed parts are already in **assembly coordinates** (shell
-   0…33, cap −2.4…0, knob parts 0…17 placed at z = 23.4). The design is the flat
+3. Placement: printed parts are already in **assembly coordinates**
+   (cap 0…4.8, shell 2.4…35.4, knob parts at z = 18.4, flush with the front). The design is the flat
    2×4 shell: there are no lid STLs. The `lid` block (`rx: 180`) is only used to
    flip the `led` proxy dome upward (`orient: "lid"`); it does not transform
    printed parts. If a position changes, recompute every instance from the

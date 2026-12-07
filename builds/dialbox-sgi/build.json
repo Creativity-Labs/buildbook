@@ -46,7 +46,7 @@
       "color": "#d6d6d6",
       "group": "case",
       "from": 1,
-      "info": "108 × 180 × 33 mm · 8 encoder tubes, recessed knob pocket, 10 mm side apertures"
+      "info": "108 × 180 × 33 mm · front face at z = 35.4 in the assembly; 8 encoder tubes, recessed pockets, 10 mm side apertures"
     },
     {
       "id": "cap",
@@ -61,7 +61,7 @@
         0,
         -40
       ],
-      "info": "108 × 180 × 4.8 mm · closes the four corner bosses"
+      "info": "108 × 180 × 4.8 mm · closes the back at z = 0; plate 2.4 mm + 2.4 mm rim"
     },
     {
       "id": "knob_boss",
@@ -75,42 +75,42 @@
         [
           -30.0,
           -64.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           -64.5,
-          23.4
+          18.4
         ],
         [
           -30.0,
           -21.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           -21.5,
-          23.4
+          18.4
         ],
         [
           -30.0,
           21.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           21.5,
-          23.4
+          18.4
         ],
         [
           -30.0,
           64.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           64.5,
-          23.4
+          18.4
         ]
       ],
       "enter": [
@@ -118,7 +118,7 @@
         0,
         60
       ],
-      "info": "Ø20 × 7 mm · translucent PETG · lower hub, bore Ø8"
+      "info": "Ø20 × 7 mm · translucent PETG · lower hub inside the tube, bore Ø8"
     },
     {
       "id": "knob_grip",
@@ -132,42 +132,42 @@
         [
           -30.0,
           -64.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           -64.5,
-          23.4
+          18.4
         ],
         [
           -30.0,
           -21.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           -21.5,
-          23.4
+          18.4
         ],
         [
           -30.0,
           21.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           21.5,
-          23.4
+          18.4
         ],
         [
           -30.0,
           64.5,
-          23.4
+          18.4
         ],
         [
           30.0,
           64.5,
-          23.4
+          18.4
         ]
       ],
       "enter": [
@@ -175,7 +175,7 @@
         0,
         60
       ],
-      "info": "Ø40 × 10 mm · TPU 95A · serrated touch surface"
+      "info": "Ø40 × 10 mm · TPU 95A · sits flush with the front face"
     }
   ],
   "hardware": [
@@ -194,96 +194,96 @@
           "p": [
             -30.0,
             -64.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             30.0,
             -64.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             -30.0,
             -21.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             30.0,
             -21.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             -30.0,
             21.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             30.0,
             21.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             -30.0,
             64.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         },
         {
           "p": [
             30.0,
             64.5,
-            2.4
+            18.4
           ],
           "axis": [
             0,
             0,
-            1
+            -1
           ]
         }
       ]
@@ -303,56 +303,56 @@
           "p": [
             -30.0,
             -48.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             30.0,
             -48.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             -30.0,
             -5.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             30.0,
             -5.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             -30.0,
             38.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             30.0,
             38.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             -30.0,
             81.0,
-            3.2
+            33.4
           ]
         },
         {
           "p": [
             30.0,
             81.0,
-            3.2
+            33.4
           ]
         }
       ],
@@ -449,19 +449,24 @@
             7
           ],
           [
-            40,
+            0,
             -62,
-            6
+            25
+          ],
+          [
+            45,
+            -62,
+            25
           ],
           [
             51,
             -43,
-            6
+            25
           ],
           [
             62,
             -43,
-            6
+            25
           ]
         ]
       ]
@@ -484,7 +489,7 @@
           "p": [
             -44.0,
             -82.0,
-            2.8
+            5.0
           ],
           "axis": [
             0,
@@ -496,7 +501,7 @@
           "p": [
             44.0,
             -82.0,
-            2.8
+            5.0
           ],
           "axis": [
             0,
@@ -508,7 +513,7 @@
           "p": [
             -44.0,
             82.0,
-            2.8
+            5.0
           ],
           "axis": [
             0,
@@ -520,7 +525,7 @@
           "p": [
             44.0,
             82.0,
-            2.8
+            5.0
           ],
           "axis": [
             0,
@@ -591,8 +596,8 @@
       "n": 3,
       "title": "Install the encoders",
       "tag": "mechanics",
-      "text": "Drop the 8 PEC11R into the tubes from the back, with the threaded bushing through the Ø7.2 hole in each tube floor. Fit the nut inside; the shaft points up into the knob pocket.",
-      "tip": "The tube is the encoder housing: the body sits inside it, the M7 × 0.5 bushing passes through the 2.4 mm floor. Do not force the pins.",
+      "text": "Slide the 8 PEC11R into the tubes from the back, body first, with the threaded bushing through the Ø7.2 hole. Fit the nut; the shaft points up toward the front face, where the knob will drop in.",
+      "tip": "The encoder sits at the back of its tube, not on the front plate. Keep the shaft centered: the knob bore is Ø8 and must slide down over it.",
       "check": [
         "8 encoders seated",
         "Nuts tight",
@@ -683,7 +688,7 @@
       "n": 6,
       "title": "Close the cap",
       "tag": "mechanics",
-      "text": "Route the RS-232 cable through one of the 19 × 10 mm side apertures, then close the cap with four M3 × 10 screws into the corner bosses.",
+      "text": "Route the RS-232 cable through one of the 19 × 10 mm side apertures, then close the back with the cap at z = 0 using four M3 × 10 screws into the corner bosses.",
       "tip": "Snug only: the pilot is Ø2.6 in PETG. Work diagonally and stop when the cap is flush.",
       "check": [
         "Cable free",
@@ -708,8 +713,8 @@
       "n": 7,
       "title": "Press the knobs",
       "tag": "final",
-      "text": "Press each knob onto its shaft: PETG boss first, bore down, then the TPU ring on top. Leave 1.5 mm between the boss and the tube floor so the push switch can travel.",
-      "tip": "The bore is Ø8 on a 6 mm D-shaft: fit a 6→8 mm sleeve or ream the bore to 6 mm. Do not glue until the click is verified.",
+      "text": "Drop each knob onto its shaft from the front: PETG boss first, bore down, then the TPU ring. The ring must sit flush with the front face at z = 35.4, with about 1.5 mm of travel above the encoder body.",
+      "tip": "The bore is Ø8 on a 6 mm D-shaft: fit a 6→8 mm sleeve or ream the bore to 6 mm. Check the click before gluing the ring to the boss.",
       "check": [
         "8 knobs at the same height",
         "1.5 mm travel",

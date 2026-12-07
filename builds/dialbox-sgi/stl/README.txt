@@ -9,5 +9,6 @@ The knob is split at its original z = 10 mm step so the two materials can be
 printed separately. Boss and ring share the same origin and meet on a flat
 annulus; glue them after cleaning the bore.
 
-Assembly uses the shell's own coordinates with the knob face up:
-cap at z = -2.4, shell 0..33, knob boss bottom at z = 23.4.
+Assembly (matches 3dpu.drkz.org/sgidialboxx-v1):
+cap at z = 0..4.8, shell 2.4..35.4, knob parts at z = 18.4 (ring top flush
+with the front face at 35.4).
