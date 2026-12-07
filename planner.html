@@ -36,6 +36,7 @@
     <button data-tab="assembly" class="on">Assembly</button>
     <button data-tab="bom">Bill of materials</button>
     <button data-tab="schematics">Schematics</button>
+    <button data-tab="layout">Layout</button>
   </nav>
 
   <div id="chain" class="chain" aria-label="Steps"></div>
@@ -121,6 +122,21 @@
       <div id="kc-holder"></div>
     </div>
     <div id="schematics" hidden></div>
+  </section>
+
+  <section id="tab-layout" class="tabview">
+    <div class="page-head">
+      <h2>PCB layout</h2>
+      <p>The board as drawn in KiCad: copper, silkscreen, drills. Drag to pan, scroll or pinch to zoom.</p>
+    </div>
+    <div class="kicad-pane">
+      <div class="kicad-bar">
+        <select id="lay-file" aria-label="Board document"></select>
+        <span id="lay-hint" class="mono muted">click once, then scroll to zoom</span>
+        <a id="lay-dl" class="dl-mini" download>⬇ .kicad_pcb</a>
+      </div>
+      <div id="lay-holder" class="kc-holder"></div>
+    </div>
   </section>
 </main>
 

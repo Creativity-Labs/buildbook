@@ -239,7 +239,9 @@ async function boot() {
   renderRail();
   renderChain();
   initProjectPicker();
+  state.models = await loadModels();
   renderBom();
+  syncLayoutTab();
   renderSchematics();
   renderPrint();
   if (/step=\d+/.test(location.hash)) setStep(parseStepFromHash(), { instant: true });
@@ -829,6 +831,15 @@ function computeExplode() {
 }
 
 /* ---------------------------------------------------------------- BOM */
+/* Optional 3D models for BOM rows: builds/<id>/models/index.json */
+async function loadModels() {
+  try {
+    const r = await fetch(`${BASE}models/index.json`, { cache: 'no-cache' });
+    if (!r.ok) return {};
+    return (await r.json()).models || {};
+  } catch { return {}; }
+}
+
 function renderBom() {
   const wrap = $('#bom');
   wrap.innerHTML = '';
@@ -853,16 +864,21 @@ function renderBom() {
           ? `<a href="${BASE}stl/${encodeURIComponent(it.name)}" download>${esc(it.name)}</a>` +
             ` <button class="bom-view" data-name="${esc(it.name)}" title="View in 3D">3D</button>` +
             ` <button class="bom-view bom-3dfx" data-name="${esc(it.name)}" title="Open in 3dfx">3dfx</button>`
-          : esc(it.name)}</td>
+          : esc(it.name) +
+            (state.models?.[it.name]
+              ? ` <button class="bom-view bom-model" data-name="${esc(it.name)}" data-file="${esc(state.models[it.name].file)}" title="${esc(state.models[it.name].label || '3D model')}">3D</button>`
+              : '')}</td>
         <td class="note">${esc(it.note || '')}</td>
       </tr>`;
     }).join('');
     d.innerHTML = `<h3>${esc(sec.section)}</h3>
       <table class="bom-table">${rows}</table>`;
     d.querySelectorAll('.bom-view').forEach(b => {
-      b.onclick = () => b.classList.contains('bom-3dfx')
-        ? openIn3dfx(`stl/${b.dataset.name}`, b.dataset.name)
-        : stlView.show(`stl/${b.dataset.name}`, b.dataset.name);
+      b.onclick = () => {
+        if (b.classList.contains('bom-model')) return stlView.show(`models/${b.dataset.file}`, b.dataset.name);
+        if (b.classList.contains('bom-3dfx')) return openIn3dfx(`stl/${b.dataset.name}`, b.dataset.name);
+        stlView.show(`stl/${b.dataset.name}`, b.dataset.name);
+      };
     });
     d.querySelectorAll('input[type=checkbox]').forEach(cb => {
       cb.onchange = () => {
@@ -901,49 +917,86 @@ function renderSchematics() {
 /* KiCad sources live in builds/<id>/kicad/ with an index.json manifest.
    The manifest keeps build.json untouched and lets a project ship just a
    schematic, or schematic + board. */
-let kcReady = false, kcFiles = [];
+let kcAll = null, kcSch = [], kcReady = false;
+let layFiles = [], layReady = false;
+
+async function kicadFiles() {
+  if (kcAll) return kcAll;
+  try {
+    const r = await fetch(`${BASE}kicad/index.json`, { cache: 'no-cache' });
+    kcAll = r.ok ? ((await r.json()).files || []) : [];
+  } catch { kcAll = []; }
+  return kcAll;
+}
+
+/* KiCanvas reads src when the element connects and fits the drawing to the box
+   it finds: mount a fresh node into a plain, already-sized holder. */
+async function mountKicanvas(holderSel, src) {
+  await customElements.whenDefined('kicanvas-embed');
+  const holder = $(holderSel);
+  if (!holder) return;
+  void holder.getBoundingClientRect();
+  holder.replaceChildren();
+  const el = document.createElement('kicanvas-embed');
+  el.setAttribute('controls', 'full');
+  el.setAttribute('src', src);
+  holder.appendChild(el);
+}
 
 async function initKicad() {
   if (kcReady) return;
   kcReady = true;
-  try {
-    const r = await fetch(`${BASE}kicad/index.json`, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    kcFiles = (await r.json()).files || [];
-  } catch { kcFiles = []; }
-  if (!kcFiles.length) {
-    $('#kc-hint').textContent = 'no KiCad sources for this project';
+  kcSch = (await kicadFiles()).filter(f => f.type !== 'board');
+  if (!kcSch.length) {
+    $('#kc-hint').textContent = 'no KiCad schematic for this project';
     setSchMode('images');
     return;
   }
   const sel = $('#kc-file');
-  sel.innerHTML = kcFiles.map((f, i) => `<option value="${i}">${esc(f.name)}</option>`).join('');
+  sel.innerHTML = kcSch.map((f, i) => `<option value="${i}">${esc(f.name)}</option>`).join('');
   sel.onchange = () => showKicad(+sel.value);
   showKicad(0);
 }
 
 async function showKicad(i) {
-  const f = kcFiles[i];
+  const f = kcSch[i];
   if (!f) return;
   const src = new URL(`${BASE}kicad/${f.src}`, location.href).href;
   const dl = $('#kc-dl');
   dl.href = src;
   dl.setAttribute('download', f.src.split('/').pop());
   $('#kc-hint').textContent = f.note || 'zoom · pan · click a part';
-  await customElements.whenDefined('kicanvas-embed');
-  /* The pane may have just been revealed: flush layout so KiCanvas measures the
-     final size, otherwise it fits the sheet to a stale viewport and the drawing
-     lands off-centre. */
-  void $('#kicad-pane').getBoundingClientRect();
-  /* KiCanvas reads src when the element connects and fits the drawing to the
-     box it finds: mount a fresh node into the plain holder, which is laid out
-     and sized, instead of replacing a node that was born hidden. */
-  const holder = $('#kc-holder');
-  holder.replaceChildren();
-  const el = document.createElement('kicanvas-embed');
-  el.setAttribute('controls', 'full');
-  el.setAttribute('src', src);
-  holder.appendChild(el);
+  mountKicanvas('#kc-holder', src);
+}
+
+/* Layout tab: the .kicad_pcb files (copper, silkscreen, drills). */
+async function initLayout() {
+  if (layReady) return;
+  layReady = true;
+  layFiles = (await kicadFiles()).filter(f => f.type === 'board');
+  if (!layFiles.length) return;
+  const sel = $('#lay-file');
+  sel.innerHTML = layFiles.map((f, i) => `<option value="${i}">${esc(f.name)}</option>`).join('');
+  sel.onchange = () => showLayout(+sel.value);
+  showLayout(0);
+}
+
+function showLayout(i) {
+  const f = layFiles[i];
+  if (!f) return;
+  const src = new URL(`${BASE}kicad/${f.src}`, location.href).href;
+  const dl = $('#lay-dl');
+  dl.href = src;
+  dl.setAttribute('download', f.src.split('/').pop());
+  $('#lay-hint').textContent = f.note || 'layers on the right';
+  mountKicanvas('#lay-holder', src);
+}
+
+/* The Layout tab only exists when the project ships a board file. */
+async function syncLayoutTab() {
+  const files = await kicadFiles();
+  const tab = $('#tabs [data-tab="layout"]');
+  if (tab) tab.hidden = !files.some(f => f.type === 'board');
 }
 
 function setSchMode(mode) {
@@ -1103,7 +1156,11 @@ const stlView = {
         tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
         if (o.material) o.material.side = THREE.DoubleSide;
       });
-      const bb0 = new THREE.Box3().setFromObject(obj);
+      /* glTF is metres, KiCad is millimetres: cascadio divides by 1000. Bring
+         the model back to mm so it matches the STL parts and the grid. */
+      let bb0 = new THREE.Box3().setFromObject(obj);
+      const m0 = Math.max(...bb0.getSize(new THREE.Vector3()).toArray());
+      if (m0 > 0 && m0 < 5) { obj.scale.multiplyScalar(1000); bb0 = new THREE.Box3().setFromObject(obj); }
       obj.position.sub(bb0.getCenter(new THREE.Vector3()));   /* centre on origin */
     } else {
       const geo = new STLLoader().parse(buf);
@@ -1233,6 +1290,7 @@ function bindUI() {
     document.querySelectorAll('.tabview').forEach(v => v.classList.toggle('on', v.id === 'tab-' + b.dataset.tab));
     if (b.dataset.tab === 'assembly') requestAnimationFrame(resize);
     if (b.dataset.tab === 'schematics' && !$('#kicad-pane').hidden) initKicad();
+    if (b.dataset.tab === 'layout') initLayout();
   });
 
   $('#sch-mode').addEventListener('click', e => {

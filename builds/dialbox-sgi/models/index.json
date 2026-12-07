@@ -1,0 +1,40 @@
+{
+  "note": "3D models for the BOM rows. glb = KiCad Packages3D (CC-BY-SA), stl = generated from the datasheet.",
+  "models": {
+    "PEC11R-4215F-S0024": {
+      "file": "pec11r.stl",
+      "label": "PEC11R-4215F-S0024 · 12.4 × 12.4 × 7 mm body, M7 bushing, 6 mm D-shaft 15 mm",
+      "source": "generated (gen_pec11r.py)"
+    },
+    "WS2812B 5 mm": {
+      "file": "ws2812b-5mm.glb",
+      "label": "WS2812B · PLCC4 5.0 × 5.0 mm",
+      "source": "KiCad Packages3D"
+    },
+    "ESP32-WROOM-32 module": {
+      "file": "esp32-wroom-32.glb",
+      "label": "ESP32-WROOM-32",
+      "source": "KiCad Packages3D"
+    },
+    "MAX3232CPE": {
+      "file": "max3232.glb",
+      "label": "MAX3232 · SOIC-16",
+      "source": "KiCad Packages3D"
+    },
+    "PCF8574": {
+      "file": "pcf8574.glb",
+      "label": "PCF8574 · DIP-16",
+      "source": "KiCad Packages3D"
+    },
+    "74AHCT125": {
+      "file": "74ahct125.glb",
+      "label": "74AHCT125 · DIP-14",
+      "source": "KiCad Packages3D"
+    },
+    "DE-9 female connector": {
+      "file": "de9-female.glb",
+      "label": "DE-9 female, vertical, mounting holes",
+      "source": "KiCad Packages3D"
+    }
+  }
+}
