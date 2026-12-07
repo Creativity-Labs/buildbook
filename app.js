@@ -403,17 +403,21 @@ function flyTo(cam) {
 }
 
 /* ---------------------------------------------------------------- overview */
-const INTRO = { phi: 64, holdA: 1.4, out: 2.6, holdB: 2.2, back: 2.6, holdC: 0.8 };
-const INTRO_TOTAL = INTRO.holdA + INTRO.out + INTRO.holdB + INTRO.back + INTRO.holdC;
+const INTRO = { phi: 64, speed: 0.32, ramp: 0.16 };
+/* One full 360° turn per level, in this order: assembled, 50%, exploded,
+   50%, assembled — then it repeats. `ramp` is the fraction of a turn used to
+   ease the explosion between two levels. */
+const INTRO_LEVELS = [0, 0.5, 1, 0.5, 0];
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
-function introExplode(t) {
-  let x = t;
-  if (x < INTRO.holdA) return 0;
-  x -= INTRO.holdA; if (x < INTRO.out) return ease(x / INTRO.out);
-  x -= INTRO.out; if (x < INTRO.holdB) return 1;
-  x -= INTRO.holdB; if (x < INTRO.back) return 1 - ease(x / INTRO.back);
-  return 0;
+function introExplodeAt(turns) {
+  const n = INTRO_LEVELS.length;
+  const t = Math.floor(turns);
+  const u = turns - t;
+  const i = ((t % n) + n) % n;
+  const from = INTRO_LEVELS[(i - 1 + n) % n];
+  const to = INTRO_LEVELS[i];
+  return from + (to - from) * ease(Math.min(1, u / INTRO.ramp));
 }
 
 /* Distance that keeps every bounding-box corner inside the frustum for any
@@ -473,6 +477,7 @@ function startIntro() {
         state.intro.corners.push(new THREE.Vector3(x, y, z).sub(state.intro.center));
   state.intro.radius = introFit(state.intro.corners, camera.aspect, camera.fov);
   state.intro.theta = -0.95;
+  state.intro.theta0 = state.intro.theta;
   state.intro.t = 0;
   state.intro.ex = 0;
   state.intro.active = true;
@@ -535,9 +540,8 @@ function loop() {
 
   if (state.intro.active) {
     const it = Math.min(raw, 0.25);
-    state.intro.t += it;
-    state.intro.ex = introExplode(state.intro.t % INTRO_TOTAL);
-    state.intro.theta += it * 0.19;
+    state.intro.theta += it * INTRO.speed;
+    state.intro.ex = introExplodeAt((state.intro.theta - state.intro.theta0) / (Math.PI * 2));
     const want = introFitAt(state.intro.corners, state.intro.theta, camera.aspect, camera.fov);
     state.intro.radius += (want - state.intro.radius) * (1 - Math.exp(-it * 1.6));
     const r = state.intro.radius;
