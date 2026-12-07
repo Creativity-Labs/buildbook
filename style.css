@@ -89,6 +89,7 @@ a { color: var(--accent-ink); }
   width: 6px; height: 6px; border-radius: 50%; background: var(--ok);
   box-shadow: 0 0 6px rgba(57,255,20,.7);
 }
+.chain .node.home { font-size: 13px; line-height: 1; }
 .chain .node.cur {
   background: var(--accent); border-color: var(--accent); color: #04120a; font-weight: 700;
   box-shadow: 0 0 0 3px rgba(57,255,20,.16), 0 0 14px rgba(57,255,20,.55);
@@ -193,6 +194,8 @@ main { flex: 1 1 auto; min-height: 0; position: relative; }
 .step-title { font-weight: 550; font-size: 13.5px; line-height: 1.25; }
 .tag { font-family: var(--mono); font-size: 9.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border: 1px solid var(--line); border-radius: 20px; padding: 2px 7px; }
 .step.on .tag { color: var(--accent-ink); border-color: #1f5a2e; background: var(--accent-soft); }
+#steps .step.overview .num { font-size: 13px; }
+#steps .step.overview.on .num { background: var(--accent); border-color: var(--accent); color: #05100a; }
 
 .step-body {
   display: none;
@@ -266,6 +269,11 @@ main { flex: 1 1 auto; min-height: 0; position: relative; }
   color: var(--muted); background: rgba(8, 14, 10, .74);
 }
 #intro .mini.on { color: var(--accent); border-color: #2f7a44; }
+#intro .mini .mdot {
+  display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--muted); margin-right: 5px; vertical-align: 1px;
+}
+#intro .mini.on .mdot { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
 #tools.dim { opacity: .35; pointer-events: none; }
 
 #pick[hidden] { display: none; }

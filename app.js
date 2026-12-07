@@ -36,7 +36,28 @@ let marks = store.read();          // { checks: {...}, bom: {...} }
    asks for reduced motion; the operator gets an explicit motion toggle (the
    choice is remembered). */
 const MOTION_KEY = 'buildbook:motion';
+/* One-time reset: the first motion button showed the state ("motion: on") so
+   clicking it looked like "turn on" but actually turned the animation off.
+   Drop that stored value once, then let the clear toggle govern. */
+try {
+  if (!localStorage.getItem('buildbook:motion2')) {
+    localStorage.removeItem(MOTION_KEY);
+    localStorage.setItem('buildbook:motion2', '1');
+  }
+} catch {}
 const motionOn = () => { try { return localStorage.getItem(MOTION_KEY) !== 'off'; } catch { return true; } };
+function setMotion(on) {
+  try { localStorage.setItem(MOTION_KEY, on ? 'on' : 'off'); } catch {}
+  syncMotionUI();
+}
+function syncMotionUI() {
+  const b = $('#btn-motion');
+  if (!b) return;
+  const on = motionOn();
+  b.classList.toggle('on', on);
+  b.innerHTML = `<span class="mdot"></span> motion ${on ? 'on' : 'off'}`;
+  b.title = on ? 'Pause the 360° overview' : 'Play the 360° overview';
+}
 
 /* ---------------------------------------------------------------- three */
 const canvas = $('#view');
@@ -459,7 +480,8 @@ function introFit(corners, aspect, fov) {
 
 /* Overview: whole product, all parts, camera orbiting, exploded view that
    builds itself back up, on a loop. Ends as soon as a step is chosen. */
-function startIntro() {
+function startIntro(force) {
+  if (force) setMotion(true);
   const box = new THREE.Box3();
   for (const n of state.nodes) {
     const inFinal = n.from <= state.steps.length && n.to >= state.steps.length && n.group !== 'fit';
@@ -646,6 +668,19 @@ function resize() {
 function renderRail() {
   const ol = $('#steps');
   ol.innerHTML = '';
+
+  /* Step 0: overview (360° + explode), click to replay. */
+  const li0 = document.createElement('li');
+  li0.className = 'step overview' + (state.overview ? ' on' : '');
+  const h0 = document.createElement('button');
+  h0.className = 'step-head';
+  h0.innerHTML = `<span class="num"><span>00</span></span>
+    <span class="step-title">Overview — 360° + explode</span>
+    <span class="tag">${state.overview && state.intro.active ? 'playing' : 'replay'}</span>`;
+  h0.onclick = () => startIntro(true);
+  li0.appendChild(h0);
+  ol.appendChild(li0);
+
   state.steps.forEach((s, i) => {
     const li = document.createElement('li');
     li.className = 'step' + (i === state.step && !state.overview ? ' on' : '') + (isDone(i) ? ' done' : '');
@@ -704,8 +739,17 @@ function renderChain() {
   const el = $('#chain');
   if (!el || !state.steps.length) return;
   el.innerHTML = '';
+
+  /* Step 0: the overview (360° + explode). Always available. */
+  const home = document.createElement('button');
+  home.className = 'node home' + (state.overview ? ' cur' : '');
+  home.textContent = '⟳';
+  home.title = 'Overview: 360° + explode';
+  home.onclick = () => startIntro(true);
+  el.appendChild(home);
+
   state.steps.forEach((s, i) => {
-    if (i) {
+    if (i >= 0) {
       const lnk = document.createElement('i');
       lnk.className = 'lnk' + (i <= state.step && !state.overview ? ' past' : '');
       el.appendChild(lnk);
@@ -1161,20 +1205,13 @@ function bindUI() {
   $('#btn-fit').onclick = () => { if (!state.overview) flyTo(state.steps[state.step].camera || state.build.view); };
   $('#btn-start').onclick = () => setStep(0);
 
-  const syncMotion = () => {
-    const on = motionOn();
-    const b = $('#btn-motion');
-    b.classList.toggle('on', on);
-    b.textContent = `motion: ${on ? 'on' : 'off'}`;
-  };
   $('#btn-motion').onclick = e => {
     e.stopPropagation();
     const on = !motionOn();
-    try { localStorage.setItem(MOTION_KEY, on ? 'on' : 'off'); } catch {}
-    syncMotion();
-    startIntro();
+    setMotion(on);
+    startIntro(on);
   };
-  syncMotion();
+  syncMotionUI();
   $('#btn-xray').onclick = e => {
     state.xray = !state.xray;
     e.currentTarget.classList.toggle('on', state.xray);
@@ -1222,6 +1259,7 @@ function bindUI() {
     if (e.key === 'Enter' && state.overview) { e.preventDefault(); setStep(0); return; }
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); setStep(state.overview ? 0 : state.step + 1); }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); if (!state.overview) setStep(state.step - 1); }
+    if (e.key === '0' || e.key === 'Home') { e.preventDefault(); startIntro(true); return; }
     if (e.key === 'x' || e.key === 'X') $('#btn-xray').click();
     if (e.key === 'e' || e.key === 'E') { const s = $('#explode'); s.value = s.value === '0' ? '100' : '0'; s.dispatchEvent(new Event('input')); }
   });
