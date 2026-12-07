@@ -1,0 +1,419 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1620" viewBox="0 0 1700 1620">
+<rect x="0" y="0" width="1700" height="1620" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="34" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="27" font-weight="bold" text-anchor="start" fill="#14202b">SGI Dial Box Emulator — 8× PEC11R → RS-232</text>
+<text x="34" y="68" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="normal" text-anchor="start" fill="#5b6b7a">Variante PEC11R · A/B/C + SW1/SW2 · pull-up esterni · LED: led_chain.svg</text>
+<text x="1666" y="66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="end" fill="#5b6b7a">2026-12-07 · Foglio 1/1</text>
+<text x="1666" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#5b6b7a">Rev B</text>
+<line x1="34" y1="84" x2="1666" y2="84" stroke="#c9d2d8" stroke-width="1.2" stroke-linecap="round"/>
+<text x="34" y="110" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1d6b4f">INGRESSI — 8 encoder PEC11R (passivi)</text>
+<rect x="70" y="128" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="152" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC1  ·  PEC11R</text>
+<text x="84" y="170" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="190" x2="372" y2="190" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="186" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="212" x2="372" y2="212" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="208" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="228" x2="372" y2="228" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="224" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="228" x2="384" y2="228" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="223" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="246" x2="372" y2="246" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="242" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="246" x2="384" y2="246" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="241" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="264" x2="372" y2="264" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="260" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="264" x2="384" y2="264" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="259" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN1</text>
+<rect x="70" y="288" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="312" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC2  ·  PEC11R</text>
+<text x="84" y="330" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="350" x2="372" y2="350" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="346" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="372" x2="372" y2="372" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="368" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="388" x2="372" y2="388" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="384" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="388" x2="384" y2="388" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="383" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="406" x2="372" y2="406" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="402" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="406" x2="384" y2="406" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="401" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="424" x2="372" y2="424" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="420" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="424" x2="384" y2="424" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="419" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN2</text>
+<rect x="70" y="448" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="472" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC3  ·  PEC11R</text>
+<text x="84" y="490" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="510" x2="372" y2="510" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="506" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="532" x2="372" y2="532" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="528" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="548" x2="372" y2="548" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="544" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="548" x2="384" y2="548" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="543" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="566" x2="372" y2="566" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="562" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="566" x2="384" y2="566" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="561" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="584" x2="372" y2="584" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="580" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="584" x2="384" y2="584" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="579" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN3</text>
+<rect x="70" y="608" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="632" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC4  ·  PEC11R</text>
+<text x="84" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="670" x2="372" y2="670" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="666" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="692" x2="372" y2="692" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="688" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="708" x2="372" y2="708" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="704" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="708" x2="384" y2="708" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="703" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="726" x2="372" y2="726" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="722" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="726" x2="384" y2="726" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="721" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="744" x2="372" y2="744" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="740" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="744" x2="384" y2="744" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="739" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN4</text>
+<rect x="70" y="768" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="792" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC5  ·  PEC11R</text>
+<text x="84" y="810" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="830" x2="372" y2="830" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="826" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="852" x2="372" y2="852" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="848" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="868" x2="372" y2="868" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="864" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="868" x2="384" y2="868" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="863" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="886" x2="372" y2="886" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="882" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="886" x2="384" y2="886" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="881" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="904" x2="372" y2="904" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="900" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="904" x2="384" y2="904" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="899" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN5</text>
+<rect x="70" y="928" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="952" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC6  ·  PEC11R</text>
+<text x="84" y="970" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="990" x2="372" y2="990" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="986" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="1012" x2="372" y2="1012" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1008" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="1028" x2="372" y2="1028" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1024" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="1028" x2="384" y2="1028" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1023" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="1046" x2="372" y2="1046" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1042" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="1046" x2="384" y2="1046" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1041" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="1064" x2="372" y2="1064" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1060" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="1064" x2="384" y2="1064" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1059" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN6</text>
+<rect x="70" y="1088" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="1112" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC7  ·  PEC11R</text>
+<text x="84" y="1130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="1150" x2="372" y2="1150" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1146" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="1172" x2="372" y2="1172" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1168" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="1188" x2="372" y2="1188" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1184" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="1188" x2="384" y2="1188" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1183" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="1206" x2="372" y2="1206" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1202" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="1206" x2="384" y2="1206" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1201" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="1224" x2="372" y2="1224" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1220" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="1224" x2="384" y2="1224" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1219" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN7</text>
+<rect x="70" y="1248" width="280" height="150" rx="7" fill="#f2f7f4" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="84" y="1272" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="bold" text-anchor="start" fill="#1d6b4f">ENC8  ·  PEC11R</text>
+<text x="84" y="1290" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">A/B/C + SW1/SW2</text>
+<line x1="350" y1="1310" x2="372" y2="1310" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1306" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">A</text>
+<line x1="350" y1="1332" x2="372" y2="1332" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1328" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#14202b">B</text>
+<line x1="350" y1="1348" x2="372" y2="1348" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1344" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">C</text>
+<line x1="372" y1="1348" x2="384" y2="1348" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1343" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="1366" x2="372" y2="1366" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1362" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW1</text>
+<line x1="372" y1="1366" x2="384" y2="1366" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1361" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="350" y1="1384" x2="372" y2="1384" stroke="#1d6b4f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="340" y="1380" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="end" fill="#14202b">SW2</text>
+<line x1="372" y1="1384" x2="384" y2="1384" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="384" y="1379" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">BTN8</text>
+<rect x="470" y="104" width="370" height="1420" rx="10" fill="#f1f5f9" stroke="#1b4f72" stroke-width="1.8"/>
+<text x="486" y="130" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#1b4f72">U1 · ESP32-DevKitC v4</text>
+<text x="486" y="148" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">ESP32-WROOM-32 · 38 pin</text>
+<line x1="372" y1="190" x2="468" y2="190" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="190" x2="480" y2="190" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="194" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO32</text>
+<text x="562" y="194" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="212" x2="468" y2="212" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="212" x2="480" y2="212" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="216" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO33</text>
+<text x="562" y="216" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="350" x2="468" y2="350" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="350" x2="480" y2="350" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="354" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO25</text>
+<text x="562" y="354" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="372" x2="468" y2="372" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="372" x2="480" y2="372" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="376" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO26</text>
+<text x="562" y="376" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="510" x2="468" y2="510" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="510" x2="480" y2="510" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="514" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO27</text>
+<text x="562" y="514" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="532" x2="468" y2="532" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="532" x2="480" y2="532" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="536" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO14</text>
+<text x="562" y="536" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="670" x2="468" y2="670" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="670" x2="480" y2="670" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="674" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO13</text>
+<text x="562" y="674" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="692" x2="468" y2="692" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="692" x2="480" y2="692" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="696" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO4</text>
+<text x="562" y="696" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="830" x2="468" y2="830" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="830" x2="480" y2="830" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="834" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO18</text>
+<text x="562" y="834" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="852" x2="468" y2="852" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="852" x2="480" y2="852" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="856" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO19</text>
+<text x="562" y="856" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="990" x2="468" y2="990" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="990" x2="480" y2="990" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="994" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO34</text>
+<text x="562" y="994" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="1012" x2="468" y2="1012" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="1012" x2="480" y2="1012" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="1016" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO35</text>
+<text x="562" y="1016" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="1150" x2="468" y2="1150" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="1150" x2="480" y2="1150" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="1154" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO36</text>
+<text x="562" y="1154" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="1172" x2="468" y2="1172" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="1172" x2="480" y2="1172" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="1176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO39</text>
+<text x="562" y="1176" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="1310" x2="468" y2="1310" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="1310" x2="480" y2="1310" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="1314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO23</text>
+<text x="562" y="1314" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="372" y1="1332" x2="468" y2="1332" stroke="#1d6b4f" stroke-width="1.3" stroke-linecap="round"/>
+<line x1="468" y1="1332" x2="480" y2="1332" stroke="#1b4f72" stroke-width="1.4" stroke-linecap="round"/>
+<text x="488" y="1336" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">GPIO15</text>
+<text x="562" y="1336" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#7a8b99">INPUT</text>
+<line x1="830" y1="200" x2="842" y2="200" stroke="#a61b1b" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="204" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">3V3</text>
+<text x="820" y="218" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">out</text>
+<line x1="842" y1="200" x2="854" y2="200" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="195" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">3V3</text>
+<line x1="830" y1="244" x2="842" y2="244" stroke="#222222" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="248" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GND</text>
+<text x="820" y="262" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">out</text>
+<line x1="842" y1="244" x2="854" y2="244" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="239" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<line x1="830" y1="330" x2="842" y2="330" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="334" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GPIO21</text>
+<text x="820" y="348" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">I2C SDA</text>
+<line x1="842" y1="330" x2="854" y2="330" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="325" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">SDA</text>
+<line x1="830" y1="374" x2="842" y2="374" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="378" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GPIO22</text>
+<text x="820" y="392" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">I2C SCL</text>
+<line x1="842" y1="374" x2="854" y2="374" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="369" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">SCL</text>
+<line x1="830" y1="460" x2="842" y2="460" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="464" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GPIO17</text>
+<text x="820" y="478" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">UART2 TXD</text>
+<line x1="842" y1="460" x2="854" y2="460" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="455" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">SGI_TX</text>
+<line x1="830" y1="504" x2="842" y2="504" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="508" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GPIO16</text>
+<text x="820" y="522" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">UART2 RXD</text>
+<line x1="842" y1="504" x2="854" y2="504" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="499" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">SGI_RX</text>
+<line x1="830" y1="590" x2="842" y2="590" stroke="#b7791f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="594" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GPIO2</text>
+<text x="820" y="608" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">status</text>
+<line x1="842" y1="590" x2="854" y2="590" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="585" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">LED</text>
+<line x1="830" y1="634" x2="842" y2="634" stroke="#b7791f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="820" y="638" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">GPIO12</text>
+<text x="820" y="652" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">WS2812</text>
+<line x1="842" y1="634" x2="854" y2="634" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="854" y="629" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">LED_DATA</text>
+<text x="488" y="1506" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">USB: debug + alimentazione</text>
+<text x="1000" y="174" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#8b3a13">U2 · MAX3232 (3.3 V)</text>
+<rect x="1000" y="190" width="260" height="300" rx="7" fill="#fbf3ee" stroke="#8b3a13" stroke-width="1.4"/>
+<text x="1014" y="214" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6b7a">RS-232 transceiver</text>
+<line x1="1000" y1="260" x2="980" y2="260" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1010" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#5b6b7a">11</text>
+<text x="1030" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">T1IN</text>
+<line x1="1000" y1="330" x2="980" y2="330" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1010" y="334" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#5b6b7a">12</text>
+<text x="1030" y="334" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">R1OUT</text>
+<line x1="1000" y1="400" x2="980" y2="400" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1010" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="start" fill="#5b6b7a">10</text>
+<text x="1030" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#14202b">T2IN</text>
+<line x1="1260" y1="260" x2="1280" y2="260" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1230" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">T1OUT</text>
+<text x="1250" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#5b6b7a">14</text>
+<line x1="1260" y1="330" x2="1280" y2="330" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1230" y="334" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">R1IN</text>
+<text x="1250" y="334" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#5b6b7a">13</text>
+<line x1="1260" y1="400" x2="1280" y2="400" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1230" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="end" fill="#14202b">T2OUT</text>
+<text x="1250" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="end" fill="#5b6b7a">7</text>
+<line x1="1024" y1="490" x2="1024" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1024" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">1</text>
+<text x="1024" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">C1+</text>
+<line x1="1053" y1="490" x2="1053" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1053" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">3</text>
+<text x="1053" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">C1-</text>
+<line x1="1082" y1="490" x2="1082" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1082" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">4</text>
+<text x="1082" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">C2+</text>
+<line x1="1111" y1="490" x2="1111" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1111" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">5</text>
+<text x="1111" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">C2-</text>
+<line x1="1140" y1="490" x2="1140" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1140" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">2</text>
+<text x="1140" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">V+</text>
+<line x1="1169" y1="490" x2="1169" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1169" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">6</text>
+<text x="1169" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">V-</text>
+<line x1="1198" y1="490" x2="1198" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1198" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">16</text>
+<text x="1198" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">VCC</text>
+<line x1="1227" y1="490" x2="1227" y2="508" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1227" y="523" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#5b6b7a">15</text>
+<text x="1227" y="538" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#20475f">GND</text>
+<line x1="966" y1="260" x2="978" y2="260" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="255" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">SGI_TX</text>
+<line x1="966" y1="330" x2="978" y2="330" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="325" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">SGI_RX</text>
+<line x1="966" y1="400" x2="978" y2="400" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="395" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">3V3</text>
+<text x="1000" y="570" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="start" fill="#8b3a13">Condensatori charge-pump (ceramici 100 nF):</text>
+<line x1="1040" y1="606" x2="1040" y2="628" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><line x1="1027" y1="628" x2="1053" y2="628" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1027" y1="652" x2="1053" y2="652" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1040" y1="652" x2="1040" y2="674" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><text x="1060" y="634" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#5b6b7a">C1</text><text x="1060" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">100n</text><text x="1040" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">C1+</text><text x="1040" y="688" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">C1-</text>
+<line x1="1122" y1="606" x2="1122" y2="628" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><line x1="1109" y1="628" x2="1135" y2="628" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1109" y1="652" x2="1135" y2="652" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1122" y1="652" x2="1122" y2="674" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><text x="1142" y="634" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#5b6b7a">C2</text><text x="1142" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">100n</text><text x="1122" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">C2+</text><text x="1122" y="688" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">C2-</text>
+<line x1="1204" y1="606" x2="1204" y2="628" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><line x1="1191" y1="628" x2="1217" y2="628" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1191" y1="652" x2="1217" y2="652" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1204" y1="652" x2="1204" y2="674" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><text x="1224" y="634" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#5b6b7a">C3</text><text x="1224" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">100n</text><text x="1204" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">V+</text><text x="1204" y="688" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">GND</text>
+<line x1="1286" y1="606" x2="1286" y2="628" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><line x1="1273" y1="628" x2="1299" y2="628" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1273" y1="652" x2="1299" y2="652" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="1286" y1="652" x2="1286" y2="674" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><text x="1306" y="634" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#5b6b7a">C4</text><text x="1306" y="650" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">100n</text><text x="1286" y="598" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">V-</text><text x="1286" y="688" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">GND</text>
+<text x="1000" y="764" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#7b4bb7">U3 · PCF8574 (0x20) — 8 pulsanti</text>
+<rect x="1000" y="780" width="260" height="270" rx="7" fill="#f7f2fb" stroke="#7b4bb7" stroke-width="1.4"/>
+<text x="1014" y="804" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6b7a">I2C I/O expander</text>
+<line x1="1000" y1="830" x2="980" y2="830" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="834" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P0</text>
+<line x1="966" y1="830" x2="978" y2="830" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="825" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN1</text>
+<line x1="1000" y1="857" x2="980" y2="857" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="861" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P1</text>
+<line x1="966" y1="857" x2="978" y2="857" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="852" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN2</text>
+<line x1="1000" y1="884" x2="980" y2="884" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="888" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P2</text>
+<line x1="966" y1="884" x2="978" y2="884" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="879" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN3</text>
+<line x1="1000" y1="911" x2="980" y2="911" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="915" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P3</text>
+<line x1="966" y1="911" x2="978" y2="911" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="906" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN4</text>
+<line x1="1000" y1="938" x2="980" y2="938" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="942" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P4</text>
+<line x1="966" y1="938" x2="978" y2="938" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="933" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN5</text>
+<line x1="1000" y1="965" x2="980" y2="965" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="969" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P5</text>
+<line x1="966" y1="965" x2="978" y2="965" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="960" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN6</text>
+<line x1="1000" y1="992" x2="980" y2="992" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="996" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P6</text>
+<line x1="966" y1="992" x2="978" y2="992" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="987" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN7</text>
+<line x1="1000" y1="1019" x2="980" y2="1019" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1012" y="1023" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#14202b">P7</text>
+<line x1="966" y1="1019" x2="978" y2="1019" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="966" y="1014" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">BTN8</text>
+<line x1="1260" y1="835" x2="1280" y2="835" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1248" y="839" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#14202b">SDA</text>
+<text x="1210" y="839" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">1</text>
+<line x1="1260" y1="873" x2="1280" y2="873" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1248" y="877" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#14202b">SCL</text>
+<text x="1210" y="877" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">2</text>
+<line x1="1260" y1="911" x2="1280" y2="911" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1248" y="915" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#14202b">VDD</text>
+<text x="1210" y="915" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">3</text>
+<line x1="1260" y1="949" x2="1280" y2="949" stroke="#7b4bb7" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1248" y="953" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="end" fill="#14202b">GND</text>
+<text x="1210" y="953" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="8.5" font-weight="normal" text-anchor="end" fill="#5b6b7a">4</text>
+<line x1="1282" y1="835" x2="1294" y2="835" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="1294" y="830" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">SDA</text>
+<line x1="1282" y1="873" x2="1294" y2="873" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="1294" y="868" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">SCL</text>
+<line x1="1282" y1="911" x2="1294" y2="911" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="1294" y="906" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">3V3</text>
+<line x1="1282" y1="949" x2="1294" y2="949" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="1294" y="944" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#20475f">GND</text>
+<text x="1014" y="1034" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">P0–P7 ← SW degli encoder (attivo basso)</text>
+<text x="1470" y="160" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="start" fill="#8b3a13">J1 · DE-9 femmina (DCE)</text>
+<rect x="1470" y="176" width="210" height="430" rx="7" fill="#fbf3ee" stroke="#8b3a13" stroke-width="1.4"/>
+<line x1="1470" y1="210" x2="1448" y2="210" stroke="#8a969f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="214" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">1</text>
+<text x="1514" y="214" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8a969f">NC</text>
+<text x="1560" y="214" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">non connesso</text>
+<line x1="1470" y1="254" x2="1448" y2="254" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">2</text>
+<text x="1514" y="258" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8b3a13">RD</text>
+<line x1="1470" y1="298" x2="1448" y2="298" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="302" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">3</text>
+<text x="1514" y="302" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8b3a13">TD</text>
+<line x1="1470" y1="342" x2="1448" y2="342" stroke="#8a969f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="346" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">4</text>
+<text x="1514" y="346" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8a969f">RTS</text>
+<line x1="1470" y1="386" x2="1448" y2="386" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="390" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">5</text>
+<text x="1514" y="390" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8b3a13">CTS</text>
+<line x1="1470" y1="430" x2="1448" y2="430" stroke="#8a969f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="434" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">6</text>
+<text x="1514" y="434" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8a969f">NC</text>
+<text x="1560" y="434" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="start" fill="#5b6b7a">non connesso</text>
+<line x1="1470" y1="474" x2="1448" y2="474" stroke="#222222" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="478" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">7</text>
+<text x="1514" y="478" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#222222">SG</text>
+<line x1="1470" y1="518" x2="1448" y2="518" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="522" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">8</text>
+<text x="1514" y="522" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8b3a13">DCD</text>
+<line x1="1470" y1="562" x2="1448" y2="562" stroke="#8a969f" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1486" y="566" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="start" fill="#5b6b7a">9</text>
+<text x="1514" y="566" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#8a969f">DTR</text>
+<text x="1575.0" y="628" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="normal" text-anchor="middle" fill="#5b6b7a">vista frontale, numerazione pin</text>
+<text x="1575.0" y="644" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#a61b1b">cavo DE-9 diritto (NON null-modem)</text>
+<line x1="1280" y1="260" x2="1310" y2="260" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="1310" y="248" width="44" height="24" rx="3" fill="#ffffff" stroke="#14202b" stroke-width="1.2"/>
+<text x="1332" y="264" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#14202b">100Ω</text>
+<line x1="1354" y1="260" x2="1354" y2="298" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1354" y1="298" x2="1448" y2="298" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<text x="1362" y="250" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="bold" text-anchor="start" fill="#5b6b7a">R1</text>
+<line x1="1448" y1="254" x2="1390" y2="254" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1390" y1="254" x2="1390" y2="330" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1390" y1="330" x2="1280" y2="330" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1280" y1="400" x2="1300" y2="400" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1300" y1="400" x2="1300" y2="386" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1300" y1="386" x2="1388" y2="386" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="1388" y="374" width="36" height="24" rx="3" fill="#ffffff" stroke="#14202b" stroke-width="1.2"/>
+<text x="1406" y="390" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#14202b">1k</text>
+<line x1="1424" y1="386" x2="1448" y2="386" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1300" y1="386" x2="1300" y2="518" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1300" y1="518" x2="1388" y2="518" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<rect x="1388" y="506" width="36" height="24" rx="3" fill="#ffffff" stroke="#14202b" stroke-width="1.2"/>
+<text x="1406" y="522" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="9" font-weight="normal" text-anchor="middle" fill="#14202b">1k</text>
+<line x1="1424" y1="518" x2="1448" y2="518" stroke="#8b3a13" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1448" y1="474" x2="1420" y2="474" stroke="#222222" stroke-width="1.4" stroke-linecap="round"/>
+<line x1="1420" y1="474" x2="1432" y2="474" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/><text x="1420" y="469" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="end" fill="#20475f">GND</text>
+<text x="1000" y="1100" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="13" font-weight="bold" text-anchor="start" fill="#a61b1b">ALIMENTAZIONE</text>
+<rect x="1000" y="1116" width="430" height="120" rx="7" fill="#fdf4f4" stroke="#a61b1b" stroke-width="1.4"/>
+<text x="1016" y="1140" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#14202b">USB 5 V  →  U1 (5V/VIN)  →  3V3 onboard</text>
+<text x="1016" y="1164" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6b7a">3V3: encoder (8×), U2, U3 · 5V: 8× WS2812B</text>
+<text x="1016" y="1188" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6b7a">C5 100 nF + C6 10 µF su 3V3</text>
+<text x="1016" y="1212" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#5b6b7a">Consumo &lt; 450 mA con LED al 38 % (Wi-Fi off)</text>
+<rect x="1000" y="1260" width="660" height="214" rx="8" fill="#fffaf0" stroke="#b7791f" stroke-width="1.4"/>
+<text x="1016" y="1286" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#8a5a12">NOTE DI MONTAGGIO</text>
+<text x="1016" y="1312" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• Etichette di rete: i pin con lo stesso nome sono collegati.</text>
+<text x="1016" y="1333" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• GPIO34–39 solo input: usano i 10 k esterni (vedi pull-up).</text>
+<text x="1016" y="1354" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• PCF8574: SDA/SCL con pull-up 4,7 k; indirizzo 0x20 (A0–A2 a GND).</text>
+<text x="1016" y="1375" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• Cavo DE-9 diritto verso SGI (pin 2 TD, 3 RD, 7 SG). Mai null-modem.</text>
+<text x="1016" y="1396" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• WS2812B: 330 Ω sul dati, 470 µF sul 5 V; ESP32 con 74AHCT125.</text>
+<text x="1016" y="1417" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• MAX3232 3.3 V: uscita ±5.5 V, compatibile EIA-232/423 SGI.</text>
+<text x="1016" y="1438" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• Non usare un WROVER: GPIO16/17 sono PSRAM.</text>
+<text x="1016" y="1459" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• GPIO15 (ENC8_B): se basso all'avvio si perde solo il log di boot.</text>
+<text x="1016" y="1480" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="normal" text-anchor="start" fill="#14202b">• WS2812B sotto le manopole, dentro la cavità del corpo PETG.</text>
+<rect x="1000" y="1480" width="660" height="120" rx="8" fill="#eef7f1" stroke="#1d6b4f" stroke-width="1.4"/>
+<text x="1016" y="1506" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#1d6b4f">PULL-UP PER OGNI ENCODER (PEC11R)</text>
+<text x="1016" y="1532" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#14202b">A → 10 kΩ → 3V3   ·   A → 100 nF → GND</text>
+<text x="1016" y="1552" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#14202b">B → 10 kΩ → 3V3   ·   B → 100 nF → GND</text>
+<text x="1016" y="1572" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#14202b">SW2 → 10 kΩ → 3V3   ·   C e SW1 → GND</text>
+<text x="1016" y="1592" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#14202b">Mega 2560: gli stessi pull-up a 5 V</text>
+<text x="34" y="1560" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#5b6b7a">LEGENDA</text>
+<line x1="34" y1="1578" x2="64" y2="1578" stroke="#7d8b99" stroke-width="1.1" stroke-linecap="round"/>
+<text x="72" y="1582" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">etichetta di rete (connessione per nome)</text>
+<line x1="34" y1="1602" x2="64" y2="1602" stroke="#1d6b4f" stroke-width="2" stroke-linecap="round"/>
+<text x="72" y="1606" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">bus encoder / segnali digitali 3.3 V</text>
+<line x1="34" y1="1626" x2="64" y2="1626" stroke="#8b3a13" stroke-width="2" stroke-linecap="round"/>
+<text x="72" y="1630" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">linea RS-232 (lato MAX3232/DE-9)</text>
+</svg>

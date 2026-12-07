@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="500" viewBox="0 0 1520 500">
-<rect x="0" y="0" width="1520" height="500" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="520" viewBox="0 0 1520 520">
+<rect x="0" y="0" width="1520" height="520" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
 <text x="34" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" text-anchor="start" fill="#14202b">LED RGB — catena WS2812B (8 pixel)</text>
 <text x="34" y="66" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="start" fill="#5b6b7a">Una sola linea dati: GPIO12 sull'ESP32 (via 74AHCT125), D30 sul Mega 2560</text>
 <text x="1486" y="44" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="14" font-weight="bold" text-anchor="end" fill="#5b6b7a">Rev B</text>
@@ -125,4 +125,5 @@
 <line x1="40" y1="366" x2="40" y2="388" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><line x1="27" y1="388" x2="53" y2="388" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="27" y1="412" x2="53" y2="412" stroke="#14202b" stroke-width="2.4" stroke-linecap="round"/><line x1="40" y1="412" x2="40" y2="434" stroke="#14202b" stroke-width="1.4" stroke-linecap="round"/><text x="60" y="394" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="bold" text-anchor="start" fill="#5b6b7a">C13</text><text x="60" y="410" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">470 µF</text><text x="40" y="358" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">+5V</text><text x="40" y="448" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="bold" text-anchor="middle" fill="#20475f">GND</text>
 <text x="40" y="468" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">ESP32: 74AHCT125 (3.3 V → 5 V) tra GPIO12 e il primo DIN. Mega 2560: collegamento diretto.</text>
 <text x="40" y="486" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">Assorbimento max 60 mA per LED a bianco pieno; il firmware limita la luminosità al 38 %.</text>
+<text x="40" y="504" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="10" font-weight="normal" text-anchor="start" fill="#5b6b7a">Fisicamente: un LED sotto ogni manopola, dentro la cavità del corpo PETG.</text>
 </svg>
