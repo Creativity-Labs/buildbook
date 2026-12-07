@@ -433,10 +433,9 @@ function flyTo(cam) {
 }
 
 /* ---------------------------------------------------------------- overview */
-const INTRO = { phi: 64, speed: 0.65, ramp: 0.16 };
-/* The level changes every 90°: a full 360° is one complete cycle
-   0% → 50% → 100% → 50% → (back to 0). `ramp` is the fraction of a quarter
-   turn used to ease between two levels. */
+const INTRO = { phi: 64, speed: 0.65 };
+/* One full 360° is one complete cycle: 0% → 50% → 100% → 50% → 0%, with the
+   value interpolated *continuously* across each 90° quarter (no steps). */
 const INTRO_STEP = Math.PI / 2;
 const INTRO_LEVELS = [0, 0.5, 1, 0.5];
 /* Shell transparency follows the same quarters: opaque, half, see-through, half. */
@@ -445,12 +444,12 @@ const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
 function introLevelAt(angle, levels) {
   const n = levels.length;
-  const t = Math.floor(angle / INTRO_STEP);
-  const u = (angle - t * INTRO_STEP) / INTRO_STEP;
-  const i = ((t % n) + n) % n;
-  const from = t === 0 ? levels[0] : levels[(i - 1 + n) % n];
-  const to = levels[i];
-  return from + (to - from) * ease(Math.min(1, u / INTRO.ramp));
+  const q = angle / INTRO_STEP;            /* quarter turn, fractional */
+  const i = Math.floor(q);
+  const u = q - i;                          /* 0..1 inside this quarter */
+  const from = levels[((i % n) + n) % n];
+  const to = levels[(((i + 1) % n) + n) % n];
+  return from + (to - from) * u;            /* constant speed, fully progressive */
 }
 
 const introExplodeAt = angle => introLevelAt(angle, INTRO_LEVELS);
